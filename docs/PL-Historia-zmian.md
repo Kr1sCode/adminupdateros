@@ -1,0 +1,82 @@
+# Historia zmian
+
+**Numery wersji zaczynają się od `0.` od 0.3.5.1** (przed 1.0). Wcześniejsze wydania przenumerowano: 3.0.0 → 0.3.0.0, 3.0.1 → 0.3.0.1, 3.1.0 → 0.3.1.0, 3.1.1 → 0.3.1.1, 3.4.2 → 0.3.4.2, 3.4.3 → 0.3.4.3, 3.5.0 → 0.3.5.0.
+
+Pełne opisy i paczki: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Każda paczka jest podpisana (Ed25519); panel instaluje tylko podpisane wydania.
+
+## Jeszcze niewydane (na `main`) — AdminUpdaterOS
+- **Tryb urządzenia**: na [AdminUpdaterOS](PL-AdminUpdaterOS.md) panel nigdy nie instaluje własnych paczek i nie sprawdza własnych aktualizacji — Ustawienia → Wersja wyjaśnia, że aktualizowany jest cały obraz systemu (z konsoli urządzenia); pomocnik z prawami roota też odmawia tam instalacji paczek.
+- **[AdminUpdaterOS](PL-AdminUpdaterOS.md)**, zamknięta maszyna wirtualna dla Proxmox VE i Hyper-V z tym panelem, ma własne wydania: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+
+## 0.4.0.4 — 2026-12-15 (utwardzenie Dockera)
+- **W działającym kontenerze nie ma procesu root**: woluminy przygotowuje root, potem `setpriv` przełącza na `adminupdater` i dopiero wtedy startuje `tini` jako PID 1 (wcześniej PID 1 zostawał rootem z 5 uprawnieniami).
+- Test obrazu z CI w labie: podpis cosign, utwardzony compose (tylko odczyt, `cap_drop: ALL`), HTTPS + odcisk w logu, pierwsze konto → kod aktywacji TOTP, dane po restarcie, zatrzymanie w 1 s, 6/6 procesów jako `adminupdater`.
+
+## 0.4.0.3 — 2026-12-15 (Hyper-V, przetestowane na prawdziwym gościu Windows)
+- **Naprawiony skrypt poświadczeń gości**: brak BOM UTF-8 → Windows PowerShell 5.1 nie umiał go przeczytać. Teraz z BOM, pilnuje test.
+- **Skrypt instalacyjny hosta dostarcza `adminupdater-guestcred.ps1`** do `C:\ProgramData\AdminUpdater\` (kontrola SHA-256, tylko Administratorzy/SYSTEM), odświeżany przy każdym „Zatwierdź wersję”.
+- **Wysyłka hasłem przez standardowe wejście** — bez limitu 32 767 znaków wiersza poleceń.
+- Dokumentacja: rozdział [Hosty Hyper-V](PL-Hosty-Hyper-V.md) opisuje całą mechanikę.
+- Lab na prawdziwym gościu Windows Server 2025: pełna aktualizacja z punktem kontrolnym, podniesieniem RAM w biegu, aktualizacją zbiorczą, restartem, testem działania i powrotem RAM — 10/10.
+
+## 0.4.0.2 — 2026-12-15 (poprawki bezpieczeństwa logowania)
+Po niezależnym przeglądzie zmian logowania z 0.4.0.1:
+- **Pierwszy TOTP wymaga jednorazowego kodu aktywacji** oprócz hasła (od administratora przy tworzeniu/resecie konta, z instalatora, ze strony pierwszej konfiguracji albo `adminupdater user enroll NAZWA`; 72 h, jednorazowy) — samo hasło nie pozwala już przypiąć cudzego telefonu.
+- Sekret TOTP w trakcie konfiguracji zostaje na serwerze; po aktywacji identyfikator sesji jest zmieniany.
+- Sesja bez wymaganego TOTP może tylko go ustawić; wyzwania logowania są jednorazowe (3 próby kodu); krok hasła trafia do audytu.
+- **Resetuj TOTP** i **Kod aktywacji** w Ustawienia → Konta; instalator podaje `https://` i kod aktywacji; panel przeładowuje się po pierwszej aktywacji.
+- Aktualizacja: konto, które musi mieć TOTP, a go nie ma, potrzebuje `adminupdater user enroll NAZWA`.
+
+## 0.4.0.1 — 2026-12-15 (MFA wymuszone)
+- **Konta lokalne** (np. sama flota Hyper-V) mają TOTP **zawsze** — każda rola, niezależnie od zasad; pierwsze logowanie kończy się ustawieniem TOTP i 10 kodami odzyskiwania. Obowiązkowego TOTP nie da się wyłączyć, można go tylko przenieść na nowy telefon (albo administrator go zresetuje).
+- **Konta Proxmoksa**: z TFA w Proxmoksie logują się nim; bez niego administratorzy i operatorzy muszą ustawić TOTP panelu (z kodami odzyskiwania), o który panel pyta po haśle Proxmoksa.
+- Zasada „TOTP wymagany” jest **domyślnie włączona**; zmiany TOTP wymagają ponownego uwierzytelnienia.
+
+## 0.4.0.0 — 2026-12-15 (utwardzona, NIS2)
+Po dwóch niezależnych przeglądach bezpieczeństwa wszystkich części (panel, instalator, łańcuch dostaw, obie bramki) wszystkie znaleziska poprawione i przetestowane w laboratorium (klaster Proxmox + Windows Server 2025 z Hyper-V).
+- **Najmniejsze uprawnienia**: panel działa jako zwykły użytkownik `adminupdater` z izolacją systemd; pomocnik z prawami roota tylko instaluje sprawdzone aktualizacje. Docker: bez roota, bez uprawnień jądra, system plików tylko do odczytu.
+- **Łańcuch dostaw**: podpisany manifest wiąże wersję z paczką (bez cofania wersji); instalator sprawdza podpisy (bez obejścia) i buduje skrypt hosta z podpisanej paczki na hoście; podpisany `install.sh`; obraz Docker tylko z podpisanej paczki, z SBOM, pochodzeniem i podpisem cosign; przypięte akcje CI.
+- **Dostęp**: logowanie tylko przez HTTPS (nowe instalacje z HTTPS od startu), nagłówki bezpieczeństwa, limit prób, którego nie da się wyzerować, drugi krok TFA Proxmoksa powiązany z kontem, zasada MFA także dla administratorów Proxmoksa, ponowne hasło przy zmianach TOTP i zasad.
+- **Dziennik audytu** z łańcuchem SHA-256, bez przycinania, retencja 12–120 mies., wysyłka do syslog/SIEM (`adminupdater audit verify`).
+- **Bramka Proxmoksa 0.3.3**: zamknięta lista zadań, prefiksy migawek pilnowane wszędzie, rotacja i odstęp migawek, ograniczone wyjście poleceń, włączanie maszyn tylko za zgodą hosta (`allow_power_on`), bez przekaźnika poczty, bezpieczna blokada restartu w klastrze, obowiązkowe `from=`, wydruk zmian ustawień przed zatwierdzeniem.
+- **Bramka Hyper-V 0.2.1**: chroniony katalog roboczy i sprawdzanie skrótu przy starcie zadania (zamknięta ścieżka z lokalnego użytkownika do SYSTEM), dokładny `revoke`, powiązanie z GUID, punkty kontrolne Production, RAM na czas aktualizacji, test działania, aktualizacje w gościach Windows przez PowerShell Direct z poświadczeniami na hoście (nigdy w dziennikach).
+- Nowy wbudowany rozdział **NIS2: środki i analiza ryzyka**.
+
+## 0.3.5.1 — 2026-12-15
+- Poprawka bezpieczeństwa: ponowne hasło na serwerze przy zasadach logowania, zaufaniu HTTPS/proxy i aktualizacji panelu; potwierdzenie certyfikatu hosta Proxmoksa przed przypięciem.
+
+## 3.5.0 — 2026-12-15
+- **Jeden model kont**: konta panelu i konta Proxmoksa (np. `root@pam`) obok siebie, każde z rolą — **Administrator**, **Operator**, **Tylko odczyt** — pilnowaną przez serwer. Ustawienia → **Konta**: moje konto, sesje, konta, zasady logowania.
+- **Wylogowanie po bezczynności** (2–100 min, domyślnie 5) liczone na serwerze, z oknem odliczania minutę wcześniej; opcjonalnie **TOTP wymagany dla administratorów**.
+- Aktualizacja sama zamienia dawny tryb logowania na konta — nikt nie traci dostępu.
+
+## 3.4.3 — 2026-12-15
+- Logo panelu jako ikona karty przeglądarki na każdej stronie; tytuł strony *AdminUpdater - Scheduled updates for a whole Proxmox and Hyper-V fleet*.
+
+## 3.4.2 — 2026-12-15
+- **Hosty Hyper-V (wersja wstępna)** obok Proxmoksa, przez wbudowany OpenSSH Windows Server, w tym samym modelu: zatwierdzona wersja bramki, biała lista na hoście, żadnych zapisanych haseł. Inwentarz, tagi z notatek maszyn, punkty kontrolne. Menu **Hosty Hyper-V**; Infrastruktura → **Dodaj host Hyper-V**.
+- **Logowanie:** instalator LXC proponuje własne konto panelu (hasło ustawiane w instalatorze); TOTP z **10 jednorazowymi kodami odzyskiwania**; `adminupdater auth local|pve`.
+- **Potwierdzanie błędu** — przestaje być problemem (opcjonalnie z wyłączeniem aktualizacji maszyny).
+- Panel rozpoznaje **swój kontener i jego repliki** i aktualizuje się sam, osobno.
+- Nowy **plan tygodnia**, biała lista **według tagu Proxmoksa**, wbudowana **dokumentacja** (PL/EN).
+
+## 3.1.1 — 2026-12-14
+- Cały panel **po polsku albo angielsku** (Ustawienia → Język), łącznie z komunikatami serwera i bramki.
+- Harmonogram łatwo dostępny przy każdej maszynie; ostrzeżenie, gdy maszyny nie ma na białej liście hosta.
+
+## 3.1.0 — 2026-12-14
+- Utwardzenie bezpieczeństwa: sesje po stronie serwera, ponowne hasło przy zmianach kont, ochrona przed CSRF, wspólny limit logowań, przypięty certyfikat Proxmoksa, **podpisane wydania**.
+- **Ustawienia → Połączenie**: zaufanie reverse proxy jednym kliknięciem albo własny **HTTPS self-signed** panelu.
+- Bramka 2.9: bezpieczniejsze testy działania, brak wycofania przed jakąkolwiek zmianą, restart hosta jako ostatnie zadanie z blokadą w klastrze.
+
+## 3.0.1 — 2026-12-13
+- Długie aktualizacje Windows: koniec pętli ponownej instalacji, cierpliwe restarty (nigdy twarde wyłączenie), cierpliwy agent gościa.
+- Kontrolery domeny nigdy nie są wycofywane automatycznie; test `auto` rozpoznaje rolę DC.
+- Trwające zadania pokazują fazę i czas.
+
+## 3.0.0 — 2026-12-13
+- Pierwsze wydanie „tylko SSH”: jeden panel dla dowolnej liczby hostów i klastrów Proxmox, **nic nie jest instalowane na hostach**.
+- Instalator LXC i obraz Docker; cztery sposoby wpuszczenia panelu na host; samoaktualizacja z automatycznym powrotem.
+
+---
+[Spis treści](PL-Start.md)

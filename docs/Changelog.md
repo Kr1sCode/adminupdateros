@@ -1,0 +1,82 @@
+# Changelog
+
+**Version numbers start with `0.` since 0.3.5.1** (pre-1.0). Earlier releases were renumbered: 3.0.0 → 0.3.0.0, 3.0.1 → 0.3.0.1, 3.1.0 → 0.3.1.0, 3.1.1 → 0.3.1.1, 3.4.2 → 0.3.4.2, 3.4.3 → 0.3.4.3, 3.5.0 → 0.3.5.0.
+
+Full notes and packages: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). Each package is signed (Ed25519); the panel installs only signed releases.
+
+## Not yet released (on `main`) — AdminUpdaterOS
+- **Appliance mode**: on [AdminUpdaterOS](AdminUpdaterOS.md) the panel never installs its own packages and does not check for its own updates — Settings → Version explains that the whole system image is updated instead (from the appliance console); the root helper refuses package installs there too.
+- **[AdminUpdaterOS](AdminUpdaterOS.md)**, a closed appliance VM for Proxmox VE and Hyper-V that runs this panel, has its own releases: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+
+## 0.4.0.4 — 2026-12-15 (Docker hardening)
+- **No root process in the running container**: volumes are prepared as root, then `setpriv` switches to `adminupdater` and only then `tini` starts as PID 1 (before: PID 1 stayed root with 5 capabilities).
+- Lab test of the CI image: cosign signature, hardened compose (read-only, `cap_drop: ALL`), HTTPS + fingerprint in the log, first account → TOTP activation code, data across a restart, stop in 1 s, 6/6 processes as `adminupdater`.
+
+## 0.4.0.3 — 2026-12-15 (Hyper-V, tested on a real Windows guest)
+- **Guest-credential script fixed**: no UTF-8 BOM → Windows PowerShell 5.1 could not parse it. Now with a BOM, guarded by a test.
+- **The host script delivers `adminupdater-guestcred.ps1`** into `C:\ProgramData\AdminUpdater\` (SHA-256 checked, Administrators/SYSTEM only), refreshed with every "Approve version".
+- **Password delivery over standard input** — no 32 767-character command line limit.
+- Docs: the [Hyper-V hosts](Hyper-V-hosts.md) chapter describes the whole mechanism.
+- Lab on a real Windows Server 2025 guest: full update with checkpoint, runtime RAM boost, cumulative update, reboot, health check and RAM restore — 10/10.
+
+## 0.4.0.2 — 2026-12-15 (login security fixes)
+After an independent review of 0.4.0.1's login changes:
+- **The first TOTP needs a one-time activation code** besides the password (from the admin who creates/resets the account, the installer, the first-run page or `adminupdater user enroll NAME`; 72 h, single use) — a password alone can no longer bind someone else's phone.
+- The TOTP secret being enrolled stays on the server; the session id is rotated after enrolment.
+- A session that still owes its TOTP can only set it up; login challenges are single-use (3 code attempts); the password step is audited.
+- **Reset TOTP** and **Activation code** in Settings → Accounts; the installer prints `https://` and the activation code; the panel reloads after the first enrolment.
+- Upgrading: an account that must have TOTP and has none yet needs `adminupdater user enroll NAME`.
+
+## 0.4.0.1 — 2026-12-15 (MFA enforced)
+- **Local accounts** (e.g. a Hyper-V-only fleet) **always** have TOTP — any role, whatever the policy says; the first sign-in ends with the TOTP setup and 10 recovery codes. A mandatory TOTP cannot be turned off, only moved to a new phone (or reset by an administrator).
+- **Proxmox accounts**: with TFA in Proxmox they use it; without it, administrators and operators must set up the panel's TOTP (with recovery codes), asked for after the Proxmox password.
+- The "TOTP required" policy is **on by default**; TOTP changes need re-authentication.
+
+## 0.4.0.0 — 2026-12-15 (hardened, NIS2)
+After two independent security reviews of every part (panel, installer, supply chain, both gates), all findings fixed and tested in a lab (Proxmox cluster + Windows Server 2025 with Hyper-V).
+- **Least privilege**: the panel runs as the unprivileged user `adminupdater` with systemd sandboxing; a root helper only installs verified updates. Docker: non-root, no capabilities, read-only root file system.
+- **Supply chain**: a signed manifest binds the version to the package (no downgrade); the installer verifies signatures (no unsigned fallback) and builds the host script from the signed package on the host; signed `install.sh`; Docker image built only from the signed package, with SBOM, provenance and a cosign signature; CI actions pinned.
+- **Access**: logins over HTTPS only (HTTPS by default for new installs), security headers, a login limit that cannot be reset, the Proxmox TFA step sealed to the account, MFA policy also for Proxmox administrators, re-authentication for TOTP and policy changes.
+- **Audit trail** with a SHA-256 chain, never trimmed, retention 12–120 months, forwarded to syslog/SIEM (`adminupdater audit verify`).
+- **Proxmox gate 0.3.3**: closed job kinds, snapshot prefixes enforced everywhere, snapshot rotation and interval limits, bounded output, power-on only with host consent (`allow_power_on`), no mail relay, safe cluster reboot lock, `from=` mandatory, settings diff before approval.
+- **Hyper-V gate 0.2.1**: protected working folder and hash-checked worker (fixes a local-user-to-SYSTEM path), exact revoke, GUID binding, Production checkpoints, RAM boost, health check, in-guest Windows updates over PowerShell Direct with credentials stored on the host (never logged).
+- New built-in chapter **NIS2: measures and risk analysis**.
+
+## 0.3.5.1 — 2026-12-15
+- Security hotfix: re-authentication on the server for the login policy, HTTPS/proxy trust and the panel update; Proxmox host certificate confirmed before pinning.
+
+## 3.5.0 — 2026-12-15
+- **One account model**: panel accounts and Proxmox accounts (e.g. `root@pam`) side by side, each with a role — **Administrator**, **Operator**, **Read only** — enforced by the server. Settings → **Accounts**: my account, sessions, accounts, login policy.
+- **Idle sign-out** (2–100 min, 5 by default) counted on the server, with a countdown window a minute before; optional **TOTP required for administrators**.
+- Upgrading turns the old single login mode into accounts by itself — nobody loses access.
+
+## 3.4.3 — 2026-12-15
+- The panel's logo as the browser tab icon on every page; page title *AdminUpdater - Scheduled updates for a whole Proxmox and Hyper-V fleet*.
+
+## 3.4.2 — 2026-12-15
+- **Hyper-V hosts (preview)** next to Proxmox, over Windows Server's built-in OpenSSH, with the same model: a pinned gate version, host-side whitelist, no stored passwords. Inventory, tags from VM notes, checkpoints. Menu **Hyper-V hosts**; Infrastructure → **Add a Hyper-V host**.
+- **Login:** the LXC installer offers the panel's own account (password set in the installer); TOTP with **10 one-time recovery codes**; `adminupdater auth local|pve`.
+- **Acknowledge a failure** so it stops being a problem (optionally turning the machine's updates off).
+- The panel recognises **its own container and its replicas** and updates itself alone.
+- New **week plan**, whitelist **by Proxmox tag**, built-in **documentation** (PL/EN).
+
+## 3.1.1 — 2026-12-14
+- The whole panel in **English or Polish** (Settings → Language), server and gate messages included.
+- Schedule easy to find on every machine; warning when the host whitelist does not include a machine.
+
+## 3.1.0 — 2026-12-14
+- Security hardening: server-side sessions, re-authentication for account changes, CSRF protection, shared login throttle, pinned Proxmox certificate, **signed releases**.
+- **Settings → Connection**: trust a reverse proxy in one click or turn on the panel's own **self-signed HTTPS**.
+- Gate 2.9: safer health checks, no rollback before any change, host reboot as the last job with a cluster-wide lock.
+
+## 3.0.1 — 2026-12-13
+- Long Windows updates: no re-install loop, patient reboots (never hard-stopped), patient guest agent.
+- Domain controllers are never rolled back automatically; the `auto` health check knows the DC role.
+- Running jobs show their phase and duration.
+
+## 3.0.0 — 2026-12-13
+- First SSH-only release: one panel for any number of Proxmox hosts and clusters, **nothing installed on the hosts**.
+- LXC installer and Docker image; four ways to let a host in; self-update with automatic rollback.
+
+---
+[Contents](README.md)
