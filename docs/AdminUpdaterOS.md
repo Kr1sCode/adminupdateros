@@ -27,6 +27,8 @@ Why this way: nobody patches the system under the panel by hand (the appliance u
    **The installer** (Polish or English) lists the disks, shows what is on the one you pick and asks before erasing it (the default answer is *Back*), checks the image's checksum, writes it and powers off. **Detach the ISO** (Proxmox: Hardware → CD/DVD → Do not use any media; Hyper-V: DVD drive → None).
 
    On thin storage (LVM-thin, ZFS without compression) the first start encrypts the whole data partition, so the disk takes about its full size right away.
+**The installer asks** for the network (static IP, gateway, DNS — or DHCP) and the first **administrator**: account name, password and **TOTP** — a QR code on the screen to scan with the app (Aegis, Google Authenticator…), checked against the app's code. With it you sign in to the panel right away (password + code) and to the console; no setup code. "Later" skips it: then the panel's first-run page with the setup code from the console, as before.
+
 3. Start the VM and watch its console: **write down the disk recovery key** (shown once), then open the panel address shown there, compare the certificate fingerprint and enter the **one-time setup code**. The first account gets TOTP with an activation code, exactly as in the [LXC and Docker installs](Installation.md).
 4. Add hosts as usual ([Installation → Adding hosts](Installation.md#adding-hosts)) — or, when **moving an existing panel**, export its settings there (Settings → Settings backup) and restore the file on the new panel's first-run page instead of creating an account: settings, hosts, accounts and the panel's SSH key come back and the hosts keep working without being added again.
 
@@ -45,7 +47,7 @@ The top of the screen always shows the version, addresses, the panel's health an
 - **Language** (Polish / English), **Reboot / power off**.
 - **Factory reset** — wipes the encrypted data partition on the next start (accounts, hosts, schedules, audit); the system stays.
 
-**The console is locked** once the panel has its first account: the status screen and "Panel access" stay open, but network, system update, break-glass SSH, diagnostics, the recovery key and factory reset need a panel **administrator (password + TOTP)** or the **disk recovery key** (unlocked for 5 minutes, a pause after 5 failed tries, every attempt in the audit trail). Still restrict console access in Proxmox/Hyper-V: whoever is root on the hypervisor can do much more than the console.
+**The console needs a sign-in** once the panel has its first account: the whole menu is behind the administrator's **password + TOTP** (in an emergency the **disk recovery key**); signed out after **5 minutes** idle or with "Sign out"; a pause after 5 failed tries; every sign-in in the audit trail. Still restrict console access in Proxmox/Hyper-V: whoever is root on the hypervisor can do much more than the console.
 
 **Network:** with a static address enter the **DNS servers** too (Network → DNS servers; empty = public 9.9.9.9 and 1.1.1.1) — the gateway is not always a DNS server; after a change the console checks that names resolve, otherwise system updates cannot work. On the first start the console shows what the appliance is doing (preparing the encrypted data disk with a percentage, waiting for the network, the panel's first start).
 

@@ -27,6 +27,8 @@ Dlaczego tak: nikt nie łata ręcznie systemu pod panelem (urządzenie aktualizu
    **Instalator** (po polsku albo po angielsku) pokazuje dyski, to, co jest na wybranym, i pyta przed jego wyczyszczeniem (domyślnie *Wróć*), sprawdza sumę kontrolną obrazu, zapisuje go i wyłącza maszynę. **Odłącz plik .iso** (Proxmox: Sprzęt → CD/DVD → Nie używaj nośnika; Hyper-V: Napęd DVD → Brak).
 
    Na magazynie „thin” (LVM-thin, ZFS bez kompresji) pierwszy start szyfruje całą partycję danych, więc dysk od razu zajmuje prawie całą przydzieloną przestrzeń.
+**Instalator pyta** o sieć (adres statyczny, brama, DNS — albo DHCP) i pierwsze **konto administratora**: nazwę, hasło i **TOTP** — kod QR na ekranie do zeskanowania aplikacją (Aegis, Google Authenticator…), sprawdzany kodem z aplikacji. Tym kontem logujesz się od razu do panelu (hasło + kod) i do konsoli; bez kodu konfiguracji. „Później” pomija ten krok: wtedy jak dotąd strona pierwszego uruchomienia z kodem konfiguracji z konsoli.
+
 3. Uruchom maszynę i patrz na jej konsolę: **zapisz klucz odzyskiwania dysku** (pokazuje się raz), potem otwórz pokazany tam adres panelu, porównaj odcisk certyfikatu i wpisz **jednorazowy kod konfiguracji**. Pierwsze konto dostaje TOTP z kodem aktywacyjnym, tak samo jak przy [instalacji LXC i Dockerze](PL-Instalacja.md).
 4. Dodaj hosty jak zwykle ([Instalacja → Dodawanie hostów](PL-Instalacja.md#dodawanie-hostów)) — albo, gdy **przenosisz istniejący panel**, wyeksportuj w nim ustawienia (Ustawienia → Kopia ustawień) i przywróć plik na stronie pierwszego uruchomienia nowego panelu zamiast tworzyć konto: wracają ustawienia, hosty, konta i klucz SSH panelu, a hosty działają dalej bez ponownego dodawania.
 
@@ -45,7 +47,7 @@ Górna część ekranu zawsze pokazuje wersję, adresy, kondycję panelu i to, c
 - **Język** (polski / angielski), **Restart / wyłączenie**.
 - **Ustawienia fabryczne** — przy następnym starcie kasuje zaszyfrowaną partycję z danymi (konta, hosty, harmonogramy, audyt); system zostaje.
 
-**Konsola jest zablokowana**, gdy panel ma już pierwsze konto: ekran stanu i „Dostęp do panelu” zostają otwarte, ale sieć, aktualizacja systemu, SSH awaryjne, diagnostyka, klucz odzyskiwania i reset fabryczny wymagają **administratora panelu (hasło + TOTP)** albo **klucza odzyskiwania dysku** (odblokowanie na 5 minut, po 5 nieudanych próbach przerwa, każda próba w dzienniku audytu). Mimo to ogranicz dostęp do konsoli w Proxmoksie/Hyper-V: root na hiperwizorze może dużo więcej niż konsola.
+**Konsola wymaga zalogowania**, gdy panel ma już pierwsze konto: całe menu jest za **hasłem + TOTP** administratora (awaryjnie **kluczem odzyskiwania dysku**); wylogowanie po **5 minutach** bezczynności albo „Wyloguj”; po 5 nieudanych próbach przerwa; każde logowanie w dzienniku audytu. Mimo to ogranicz dostęp do konsoli w Proxmoksie/Hyper-V: root na hiperwizorze może dużo więcej niż konsola.
 
 **Sieć:** przy adresie statycznym podaj też **serwery DNS** (Sieć → Serwery DNS; puste = publiczne 9.9.9.9 i 1.1.1.1) — brama nie zawsze jest serwerem DNS; po zmianie konsola sprawdza, czy nazwy się rozwiązują, bo bez tego aktualizacje systemu nie zadziałają. Przy pierwszym starcie konsola pokazuje, co się dzieje (przygotowanie zaszyfrowanego dysku danych z procentem, czekanie na sieć, pierwszy start panelu).
 
