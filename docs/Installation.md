@@ -6,7 +6,7 @@ AdminUpdater runs as **AdminUpdaterOS** — a closed appliance VM on **Proxmox V
 
 1. Download `AdminUpdaterOS_<version>_x86-64.iso`, `SHA256SUMS` and `SHA256SUMS.gpg` from the [latest release](https://github.com/Kr1sCode/adminupdateros/releases/latest) and check them (`gpg --verify SHA256SUMS.gpg SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS`, key: `updates.pub.gpg` attached to the release, see [Keys](Keys.md)).
 2. Create a VM: UEFI, TPM 2.0, 2 GB RAM, 2 cores, an empty 24 GB disk (16 GB at least), the ISO as CD/DVD.
-   - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an EFI disk **without pre-enrolled keys**, a TPM state disk (v2.0).
+   - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an EFI disk **without pre-enrolled keys**, a TPM state disk (v2.0). The network card **without** the Proxmox firewall (`firewall=1` adds a second NAT on some hosts and answers get lost) — the appliance has its own firewall (only 443 in).
    - **Hyper-V**: Generation 2, vTPM on (Secure Boot for Hyper-V is in progress — turn it off for this VM until then).
 3. Start the VM: the installer (Polish or English) lists the disks, asks before it erases one (the default answer is *Back*), checks the image's checksum, writes it and powers off. Detach the ISO and start the VM again.
 4. On the console of the first start: write down the **disk recovery key**, then open the panel address shown there, compare the certificate fingerprint and enter the one-time **setup code**. Create the first administrator; TOTP is required (an activation code is shown once, 10 recovery codes follow).

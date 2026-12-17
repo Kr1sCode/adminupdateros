@@ -6,7 +6,7 @@ AdminUpdater działa jako **AdminUpdaterOS** — zamknięta maszyna wirtualna na
 
 1. Pobierz `AdminUpdaterOS_<wersja>_x86-64.iso`, `SHA256SUMS` i `SHA256SUMS.gpg` z [najnowszego wydania](https://github.com/Kr1sCode/adminupdateros/releases/latest) i sprawdź je (`gpg --verify SHA256SUMS.gpg SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS`, klucz: `updates.pub.gpg` dołączony do wydania, odcisk: [Keys](Keys.md)).
 2. Utwórz maszynę: UEFI, TPM 2.0, 2 GB RAM, 2 rdzenie, pusty dysk 24 GB (minimum 16 GB), plik .iso jako CD/DVD.
-   - **Proxmox VE**: typ `q35`, BIOS `OVMF (UEFI)`, dysk EFI **bez wstępnie wgranych kluczy**, dysk TPM state (v2.0).
+   - **Proxmox VE**: typ `q35`, BIOS `OVMF (UEFI)`, dysk EFI **bez wstępnie wgranych kluczy**, dysk TPM state (v2.0). Karta sieciowa **bez** zapory Proxmoksa (`firewall=1` na niektórych hostach dokłada drugi NAT i odpowiedzi giną) — appliance ma własną zaporę (wpuszcza tylko 443).
    - **Hyper-V**: 2. generacja, vTPM włączony (Secure Boot dla Hyper-V jest w przygotowaniu — do tego czasu wyłącz go dla tej maszyny).
 3. Uruchom maszynę: instalator (po polsku albo po angielsku) pokazuje dyski, pyta przed wyczyszczeniem wybranego (domyślnie *Wróć*), sprawdza sumę kontrolną obrazu, zapisuje go i wyłącza maszynę. Odłącz plik .iso i uruchom maszynę ponownie.
 4. Na konsoli pierwszego startu: zapisz **klucz odzyskiwania dysku**, potem otwórz pokazany tam adres panelu, porównaj odcisk certyfikatu i wpisz jednorazowy **kod konfiguracji**. Utwórz pierwszego administratora; TOTP jest obowiązkowe (kod aktywacji pokaże się raz, potem 10 kodów odzyskiwania).

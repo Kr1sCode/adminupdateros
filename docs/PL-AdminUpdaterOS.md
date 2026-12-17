@@ -21,7 +21,7 @@ Dlaczego tak: nikt nie łata ręcznie systemu pod panelem (urządzenie aktualizu
    gpg --verify SHA256SUMS.gpg SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
    ```
 2. Utwórz maszynę — UEFI, TPM 2.0, 2 GB RAM, 2 rdzenie, pusty dysk 24 GB (minimum 16 GB):
-   - **Proxmox VE**: typ `q35`, BIOS `OVMF (UEFI)`, **dysk EFI bez wstępnie wgranych kluczy** (urządzenie przy pierwszym starcie wgrywa własny klucz Secure Boot), dysk **TPM state** (v2.0), plik `.iso` jako CD/DVD.
+   - **Proxmox VE**: typ `q35`, BIOS `OVMF (UEFI)`, **dysk EFI bez wstępnie wgranych kluczy** (urządzenie przy pierwszym starcie wgrywa własny klucz Secure Boot), dysk **TPM state** (v2.0), plik `.iso` jako CD/DVD. Karta sieciowa **bez** zapory Proxmoksa (`firewall=1` na niektórych hostach dokłada drugi NAT i odpowiedzi giną) — appliance ma własną zaporę (wpuszcza tylko 443).
    - **Hyper-V**: 2. generacja, **vTPM włączony**, plik `.iso` jako DVD. Secure Boot dla Hyper-V (shim podpisany przez Microsoft) jest w przygotowaniu — do tego czasu wyłącz Secure Boot dla tej maszyny.
 
    **Instalator** (po polsku albo po angielsku) pokazuje dyski, to, co jest na wybranym, i pyta przed jego wyczyszczeniem (domyślnie *Wróć*), sprawdza sumę kontrolną obrazu, zapisuje go i wyłącza maszynę. **Odłącz plik .iso** (Proxmox: Sprzęt → CD/DVD → Nie używaj nośnika; Hyper-V: Napęd DVD → Brak).
@@ -45,7 +45,9 @@ Górna część ekranu zawsze pokazuje wersję, adresy, kondycję panelu i to, c
 - **Język** (polski / angielski), **Restart / wyłączenie**.
 - **Ustawienia fabryczne** — przy następnym starcie kasuje zaszyfrowaną partycję z danymi (konta, hosty, harmonogramy, audyt); system zostaje.
 
-Z menu może skorzystać każdy, kto otworzy konsolę maszyny — ogranicz dostęp do konsoli w Proxmoksie/Hyper-V tak samo jak dostęp do samego hiperwizora.
+**Konsola jest zablokowana**, gdy panel ma już pierwsze konto: ekran stanu i „Dostęp do panelu” zostają otwarte, ale sieć, aktualizacja systemu, SSH awaryjne, diagnostyka, klucz odzyskiwania i reset fabryczny wymagają **administratora panelu (hasło + TOTP)** albo **klucza odzyskiwania dysku** (odblokowanie na 5 minut, po 5 nieudanych próbach przerwa, każda próba w dzienniku audytu). Mimo to ogranicz dostęp do konsoli w Proxmoksie/Hyper-V: root na hiperwizorze może dużo więcej niż konsola.
+
+**Sieć:** przy adresie statycznym podaj też **serwery DNS** (Sieć → Serwery DNS; puste = publiczne 9.9.9.9 i 1.1.1.1) — brama nie zawsze jest serwerem DNS; po zmianie konsola sprawdza, czy nazwy się rozwiązują, bo bez tego aktualizacje systemu nie zadziałają. Przy pierwszym starcie konsola pokazuje, co się dzieje (przygotowanie zaszyfrowanego dysku danych z procentem, czekanie na sieć, pierwszy start panelu).
 
 ---
 [Spis treści](PL-Start.md) · [Instalacja](PL-Instalacja.md) →

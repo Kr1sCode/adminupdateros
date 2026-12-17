@@ -21,7 +21,7 @@ Why this way: nobody patches the system under the panel by hand (the appliance u
    gpg --verify SHA256SUMS.gpg SHA256SUMS && sha256sum -c --ignore-missing SHA256SUMS
    ```
 2. Create the VM — UEFI, TPM 2.0, 2 GB RAM, 2 cores, an empty 24 GB disk (16 GB at least):
-   - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an **EFI disk without pre-enrolled keys** (the appliance enrolls its own Secure Boot key on first start), a **TPM state** disk (v2.0), the `.iso` as CD/DVD.
+   - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an **EFI disk without pre-enrolled keys** (the appliance enrolls its own Secure Boot key on first start), a **TPM state** disk (v2.0), the `.iso` as CD/DVD. The network card **without** the Proxmox firewall (`firewall=1` adds a second NAT on some hosts and answers get lost) — the appliance has its own firewall (only 443 in).
    - **Hyper-V**: Generation 2, **vTPM on**, the `.iso` as DVD. Secure Boot for Hyper-V (a Microsoft-signed shim) is still in progress — until then turn Secure Boot off for this VM.
 
    **The installer** (Polish or English) lists the disks, shows what is on the one you pick and asks before erasing it (the default answer is *Back*), checks the image's checksum, writes it and powers off. **Detach the ISO** (Proxmox: Hardware → CD/DVD → Do not use any media; Hyper-V: DVD drive → None).
@@ -45,7 +45,9 @@ The top of the screen always shows the version, addresses, the panel's health an
 - **Language** (Polish / English), **Reboot / power off**.
 - **Factory reset** — wipes the encrypted data partition on the next start (accounts, hosts, schedules, audit); the system stays.
 
-Anyone who can open the VM's console can use the menu — restrict console access in Proxmox/Hyper-V the same way you restrict the hypervisor itself.
+**The console is locked** once the panel has its first account: the status screen and "Panel access" stay open, but network, system update, break-glass SSH, diagnostics, the recovery key and factory reset need a panel **administrator (password + TOTP)** or the **disk recovery key** (unlocked for 5 minutes, a pause after 5 failed tries, every attempt in the audit trail). Still restrict console access in Proxmox/Hyper-V: whoever is root on the hypervisor can do much more than the console.
+
+**Network:** with a static address enter the **DNS servers** too (Network → DNS servers; empty = public 9.9.9.9 and 1.1.1.1) — the gateway is not always a DNS server; after a change the console checks that names resolve, otherwise system updates cannot work. On the first start the console shows what the appliance is doing (preparing the encrypted data disk with a percentage, waiting for the network, the panel's first start).
 
 ---
 [Contents](README.md) · [Installation](Installation.md) →
