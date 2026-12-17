@@ -29,6 +29,7 @@ The same chapters are built into the panel (Help → Documentation).
 - [Accounts, roles and login](Accounts-roles-and-login.md)
 - [Notifications](Notifications.md)
 - [Settings](Settings.md)
+- [Licensing and editions](Licensing.md)
 - [Updating the panel](Updating-the-panel.md)
 - [Security](Security.md)
 - [NIS2: measures and risk analysis](NIS2-measures-and-risk-analysis.md)

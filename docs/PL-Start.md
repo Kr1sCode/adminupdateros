@@ -29,6 +29,7 @@ Te same rozdziały są wbudowane w panel (Pomoc → Dokumentacja).
 - [Konta, role i logowanie](PL-Konta-role-i-logowanie.md)
 - [Powiadomienia](PL-Powiadomienia.md)
 - [Ustawienia](PL-Ustawienia.md)
+- [Licencja i wersje](PL-Licencja.md)
 - [Aktualizacja panelu](PL-Aktualizacja-panelu.md)
 - [Bezpieczeństwo](PL-Bezpieczenstwo.md)
 - [NIS2: środki i analiza ryzyka](PL-NIS2-srodki-i-analiza-ryzyka.md)

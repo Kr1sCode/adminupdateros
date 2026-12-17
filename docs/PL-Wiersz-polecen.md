@@ -12,6 +12,7 @@ Na AdminUpdaterOS nie ma powłoki: większość z tego jest w panelu albo na kon
 - `tls off` — powrót do HTTP, gdy własny HTTPS przeszkadza; `tls allow-http on|off` — logowanie po zwykłym HTTP
 - `audit verify` — sprawdzenie łańcucha skrótów dziennika audytu; `audit tail [N]` — ostatnie wpisy
 - `settings export PLIK` / `settings import PLIK [--yes]` — zaszyfrowana kopia ustawień (jak Ustawienia → Kopia ustawień; hasło pliku z terminala albo stdin)
+- `license` / `license install PLIK` / `license remove` — wersja, limity, wykorzystanie i kod instalacji; wgranie albo usunięcie licencji
 
 ---
 ← [NIS2: środki i analiza ryzyka](PL-NIS2-srodki-i-analiza-ryzyka.md) · [Spis treści](PL-Start.md) · [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md) →

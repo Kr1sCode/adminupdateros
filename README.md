@@ -17,6 +17,8 @@ immutable appliance that nobody has to maintain by hand.
   recovery key, factory reset). Break-glass SSH can be opened from the console for one address, one key and a
   limited time — recorded in the audit trail.
 - Only HTTPS is reachable from the network; the panel runs unprivileged and sandboxed.
+- **Free for 1 host and 5 machines**; bigger fleets need a yearly licence (Pro 5, Pro 20, Unlimited), checked
+  offline on the appliance — see [Licensing and editions](docs/Licensing.md) · [Licencja](docs/PL-Licencja.md).
 
 ## Install
 
@@ -60,7 +62,7 @@ tampered and badly signed updates, power loss during an update, A/B update, auto
 ## Source code and licenses
 
 The AdminUpdater panel and the appliance's build are not public. Use is governed by the
-[AdminUpdater Non-Commercial License](docs/License.md). The image contains Debian packages under their own free
+[AdminUpdater License](docs/License.md) (free for any use with 1 host and 5 machines; bigger fleets: a yearly licence). The image contains Debian packages under their own free
 licenses; each release's `build.json` names the Debian snapshot it was built from, so the corresponding sources
 are available from [snapshot.debian.org](https://snapshot.debian.org). Parts of the image layout are adapted
 from ParticleOS (LGPL-2.1-or-later, see [License-ParticleOS](docs/License-ParticleOS.md)).

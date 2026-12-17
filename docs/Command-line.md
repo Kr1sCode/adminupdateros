@@ -12,6 +12,7 @@ On AdminUpdaterOS there is no shell: most of this is in the panel or on the VM c
 - `tls off` — back to HTTP when the panel's own HTTPS is in the way; `tls allow-http on|off` — logins over plain HTTP
 - `audit verify` — check the audit trail's hash chain; `audit tail [N]` — the newest records
 - `settings export FILE` / `settings import FILE [--yes]` — the encrypted settings backup (as Settings → Settings backup; the file passphrase from the terminal or stdin)
+- `license` / `license install FILE` / `license remove` — edition, limits, usage and the installation code; install or remove a licence
 
 ---
 ← [NIS2: measures and risk analysis](NIS2-measures-and-risk-analysis.md) · [Contents](README.md) · [Troubleshooting](Troubleshooting.md) →
