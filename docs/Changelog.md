@@ -4,6 +4,10 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.7.3 — 2026-12-18
+- **Security fixes among pending updates** (offline — no CVE database, nothing leaves the appliance). Debian and Ubuntu: by the *-security origin of each package; Windows: by the update titles (Defender definitions counted apart). Alpine, Arch and Fedora/RHEL do not mark security fixes in their lists: shown as unknown, never guessed. Kernel updates are marked (they need a reboot).
+- Machines: a shield count and a kernel mark in the Pending column, a **Security** filter; the machine page lists the security fixes first. Dashboard: the security count on the Pending tile; Needs attention lists monitored-only machines with security fixes and machines whose next update is more than 7 days away.
+
 ## 0.7.2 — 2026-12-18
 - **Update rings: Test → Pilot → Production.** Each machine's policy (also the bulk edit) has a ring; the default is Production, so nothing changes until you place machines in Test or Pilot. A scheduled update in a higher ring waits until a machine of a lower ring was updated successfully at least N hours ago (Settings → “Delay between update rings”, default 24 h; the success must be from the last 7 days). A failed update in a lower ring holds the higher rings until you acknowledge it. “Update now” never waits. Held-back machines carry a “waits for a ring” tag with the reason, appear in Needs attention and are logged at most every 6 hours.
 

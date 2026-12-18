@@ -4,6 +4,10 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.7.3 — 2026-12-18
+- **Poprawki bezpieczeństwa wśród oczekujących aktualizacji** (offline — bez bazy CVE, nic nie wychodzi z appliance). Debian i Ubuntu: po źródle pakietu (*-security); Windows: po tytułach aktualizacji (definicje Defendera liczone osobno). Alpine, Arch i Fedora/RHEL nie oznaczają poprawek bezpieczeństwa na swoich listach: pokazywane jako nieznane, nigdy zgadywane. Aktualizacje jądra są oznaczone (wymagają restartu).
+- Maszyny: liczba poprawek bezpieczeństwa i znacznik jądra w kolumnie Oczekujące, filtr **Bezpieczeństwo**; strona maszyny pokazuje poprawki bezpieczeństwa na górze listy. Pulpit: liczba poprawek bezpieczeństwa na kaflu Oczekujące; „Wymaga uwagi” pokazuje maszyny tylko monitorowane z poprawkami bezpieczeństwa i maszyny, których najbliższa aktualizacja jest za ponad 7 dni.
+
 ## 0.7.2 — 2026-12-18
 - **Pierścienie aktualizacji: Test → Pilot → Produkcja.** Polityka każdej maszyny (także zmiana grupowa) ma pierścień; domyślnie Produkcja, więc nic się nie zmienia, dopóki nie przypiszesz maszyn do Testu albo Pilota. Zaplanowana aktualizacja w wyższym pierścieniu czeka, aż maszyna z niższego pierścienia zostanie zaktualizowana pomyślnie co najmniej N godzin wcześniej (Ustawienia → „Opóźnienie między pierścieniami”, domyślnie 24 h; sukces musi być z ostatnich 7 dni). Nieudana aktualizacja w niższym pierścieniu wstrzymuje wyższe, dopóki nie przyjmiesz jej do wiadomości. „Aktualizuj teraz” nigdy nie czeka. Wstrzymane maszyny mają znacznik „czeka na pierścień” z powodem, są w „Wymaga uwagi” i trafiają do dziennika najwyżej co 6 godzin.
 
