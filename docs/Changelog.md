@@ -4,6 +4,9 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.8.0 — 2026-12-18
+- **Update rings: Test → Pilot → Production.** Each machine's policy (also the bulk edit) has a ring; the default is Production, so nothing changes until you place machines in Test or Pilot. A scheduled update in a higher ring waits until a machine of a lower ring was updated successfully at least N hours ago (Settings → “Delay between update rings”, default 24 h; the success must be from the last 7 days). A failed update in a lower ring holds the higher rings until you acknowledge it. “Update now” never waits. Held-back machines carry a “waits for a ring” tag with the reason, appear in Needs attention and are logged at most every 6 hours.
+
 ## 0.7.1 — 2026-12-18
 - **First steps wizard** extended: on the appliance a network and clock check (DNS, HTTPS to GitHub, time sync) with the console hint when DNS is missing; **the first test update** of one machine right from the wizard (snapshot before, health test after), followed on the page until it ends; **notifications** with a test e-mail; a progress bar (“4 of 6 steps”) and a closing **self-test**: “everything works” or a list of what is left, including critical items from Needs attention. Steps are read from the panel's data, so the wizard can be left and resumed.
 - The dashboard shows **“First steps: N of 5”** to the administrator until the wizard is finished or hidden.
