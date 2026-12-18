@@ -4,6 +4,11 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.6.0 — 2026-12-18
+- **Strona Dokumentacja**: krótki opis i odnośniki do każdego rozdziału tej dokumentacji na GitHubie; „Pierwsze kroki” i „Rozwiązywanie problemów” zostają w panelu dla maszyn bez internetu.
+- **Zgłoś błąd** (Dziennik techniczny): otwiera nowe zgłoszenie na GitHubie z wpisaną wersją panelu i kopiuje fragment dziennika z zamaskowanymi adresami IP, nazwami hostów, kontami, domenami i e-mailami. Panel niczego nie wysyła; zgłoszenie przeglądasz i wysyłasz ze swojego konta GitHub.
+- Instalator i konsola: adres strony autora po prawej stronie górnego paska.
+
 ## 0.5.9 — 2026-12-18
 - **Skrypt bramki Veeam**: wklejany raz do PowerShella jako Administrator na serwerze VBR. Instaluje serwer OpenSSH, jeśli go nie ma, otwiera port 22 tylko dla adresu panelu, zapisuje skrypt odczytu i jeden ograniczony wpis klucza (tylko odczyt, bez powłoki, tylko z panelu), przy każdym kroku pisze OK albo powód błędu, robi próbny odczyt zadań i pokazuje odcisk klucza hosta. Panel sam wykrywa swój adres z trasy do serwera VBR.
 - Instalator i konsola: czarno-szare z zielonym zaznaczeniem zamiast niebieskiego.

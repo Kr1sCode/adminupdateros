@@ -4,6 +4,11 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.6.0 — 2026-12-18
+- **Documentation page**: a short overview and links to every chapter of this documentation on GitHub; “Getting started” and “Troubleshooting” stay in the panel for machines without internet.
+- **Report a bug** (Technical log): opens a new GitHub issue with the panel version filled in, and copies a log excerpt with IP addresses, host names, accounts, domains and e-mails masked. The panel sends nothing; you review the issue and send it from your own GitHub account.
+- Installer and console: the author's site on the right of the top bar.
+
 ## 0.5.9 — 2026-12-18
 - **Veeam gate script**: pasted once in PowerShell as Administrator on the VBR server. It installs the OpenSSH server if missing, opens port 22 for the panel's address only, saves the read-only reader and one restricted key entry (the reader only, no shell, from the panel only), prints OK or the reason for every step, test-reads the jobs and shows the host key fingerprint. The panel detects its own address from the route to the VBR server.
 - Installer and console: black and grey with green highlights instead of blue.
