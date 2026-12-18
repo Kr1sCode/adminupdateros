@@ -4,6 +4,11 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.5.7 — 2026-12-18
+- **Administratora zakłada się tylko w instalatorze**: konto, hasło i TOTP (kod QR na ekranie, kod z aplikacji jest sprawdzany). Nie da się tego pominąć, a panel nie ma już strony pierwszego uruchomienia w przeglądarce.
+- **Tylko angielski** w instalatorze i na konsoli (czcionka konsoli w Hyper-V nie ma polskich liter).
+- Instalator i konsola odrzucają adres sieci i adres rozgłoszeniowy podsieci (np. .39 w /29).
+
 ## 0.5.6 — 2026-12-18
 - **Hyper-V: pierwszy start już nie wisi** na „Preparing the encrypted data disk”. Obraz startowy zawiera teraz sterowniki Hyper-V (magistrala VM, dysk SCSI, sieć, klawiatura), więc system widzi własny dysk. Sprawdzone od instalacji do startu na Hyper-V (2. generacja, TPM włączony, Secure Boot wyłączony). Maszyna bez TPM dostaje czytelny komunikat zamiast samego kursora.
 

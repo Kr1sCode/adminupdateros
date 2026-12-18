@@ -4,6 +4,11 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.5.7 — 2026-12-18
+- **The administrator is created in the installer only**: account, password and TOTP (QR code on the screen, the code from the app is checked). It cannot be skipped, and the panel has no first-run page in the browser any more.
+- **English only** in the installer and on the console (the console font on Hyper-V has no Polish letters).
+- The installer and the console refuse the network and the broadcast address of a subnet (e.g. .39 in a /29).
+
 ## 0.5.6 — 2026-12-18
 - **Hyper-V: the first start no longer hangs** at “Preparing the encrypted data disk”. The start-up image now carries the Hyper-V drivers (VM bus, SCSI disk, network, keyboard), so the system finds its own disk. Tested end to end on Hyper-V (Generation 2, TPM on, Secure Boot off). A machine without a TPM gets a clear message instead of a bare cursor.
 
