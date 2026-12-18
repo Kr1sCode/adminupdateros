@@ -4,6 +4,9 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.5.8 — 2026-12-18
+- **Puste grupy hostów są ukryte.** Appliance, który zarządza tylko Hyper-V, nie pokazuje już pustej grupy „AdminUpdaterOS” w przełączniku hostów; pierwszy host dowolnej platformy przejmuje pustą grupę domyślną świeżej instalacji.
+
 ## 0.5.7 — 2026-12-18
 - **Administratora zakłada się tylko w instalatorze**: konto, hasło i TOTP (kod QR na ekranie, kod z aplikacji jest sprawdzany). Nie da się tego pominąć, a panel nie ma już strony pierwszego uruchomienia w przeglądarce.
 - **Tylko angielski** w instalatorze i na konsoli (czcionka konsoli w Hyper-V nie ma polskich liter).

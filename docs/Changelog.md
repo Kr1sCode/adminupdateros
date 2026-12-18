@@ -4,6 +4,9 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.5.8 — 2026-12-18
+- **Empty host groups are hidden.** An appliance that manages only Hyper-V no longer shows an empty “AdminUpdaterOS” group in the host switcher; the first host of any platform takes a fresh install's empty default group.
+
 ## 0.5.7 — 2026-12-18
 - **The administrator is created in the installer only**: account, password and TOTP (QR code on the screen, the code from the app is checked). It cannot be skipped, and the panel has no first-run page in the browser any more.
 - **English only** in the installer and on the console (the console font on Hyper-V has no Polish letters).
