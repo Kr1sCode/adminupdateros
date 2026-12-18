@@ -4,6 +4,11 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.5.9 — 2026-12-18
+- **Skrypt bramki Veeam**: wklejany raz do PowerShella jako Administrator na serwerze VBR. Instaluje serwer OpenSSH, jeśli go nie ma, otwiera port 22 tylko dla adresu panelu, zapisuje skrypt odczytu i jeden ograniczony wpis klucza (tylko odczyt, bez powłoki, tylko z panelu), przy każdym kroku pisze OK albo powód błędu, robi próbny odczyt zadań i pokazuje odcisk klucza hosta. Panel sam wykrywa swój adres z trasy do serwera VBR.
+- Instalator i konsola: czarno-szare z zielonym zaznaczeniem zamiast niebieskiego.
+- Dziennik techniczny: karta Retencja o połowę węższa.
+
 ## 0.5.8 — 2026-12-18
 - **Puste grupy hostów są ukryte.** Appliance, który zarządza tylko Hyper-V, nie pokazuje już pustej grupy „AdminUpdaterOS” w przełączniku hostów; pierwszy host dowolnej platformy przejmuje pustą grupę domyślną świeżej instalacji.
 

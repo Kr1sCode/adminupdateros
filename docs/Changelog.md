@@ -4,6 +4,11 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.5.9 — 2026-12-18
+- **Veeam gate script**: pasted once in PowerShell as Administrator on the VBR server. It installs the OpenSSH server if missing, opens port 22 for the panel's address only, saves the read-only reader and one restricted key entry (the reader only, no shell, from the panel only), prints OK or the reason for every step, test-reads the jobs and shows the host key fingerprint. The panel detects its own address from the route to the VBR server.
+- Installer and console: black and grey with green highlights instead of blue.
+- Technical log: the Retention card is half as wide.
+
 ## 0.5.8 — 2026-12-18
 - **Empty host groups are hidden.** An appliance that manages only Hyper-V no longer shows an empty “AdminUpdaterOS” group in the host switcher; the first host of any platform takes a fresh install's empty default group.
 
