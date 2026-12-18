@@ -4,7 +4,7 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
-## 0.8.0 — 2026-12-18
+## 0.7.2 — 2026-12-18
 - **Pierścienie aktualizacji: Test → Pilot → Produkcja.** Polityka każdej maszyny (także zmiana grupowa) ma pierścień; domyślnie Produkcja, więc nic się nie zmienia, dopóki nie przypiszesz maszyn do Testu albo Pilota. Zaplanowana aktualizacja w wyższym pierścieniu czeka, aż maszyna z niższego pierścienia zostanie zaktualizowana pomyślnie co najmniej N godzin wcześniej (Ustawienia → „Opóźnienie między pierścieniami”, domyślnie 24 h; sukces musi być z ostatnich 7 dni). Nieudana aktualizacja w niższym pierścieniu wstrzymuje wyższe, dopóki nie przyjmiesz jej do wiadomości. „Aktualizuj teraz” nigdy nie czeka. Wstrzymane maszyny mają znacznik „czeka na pierścień” z powodem, są w „Wymaga uwagi” i trafiają do dziennika najwyżej co 6 godzin.
 
 ## 0.7.1 — 2026-12-18
