@@ -4,6 +4,9 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.5.6 — 2026-12-18
+- **Hyper-V: the first start no longer hangs** at “Preparing the encrypted data disk”. The start-up image now carries the Hyper-V drivers (VM bus, SCSI disk, network, keyboard), so the system finds its own disk. Tested end to end on Hyper-V (Generation 2, TPM on, Secure Boot off). A machine without a TPM gets a clear message instead of a bare cursor.
+
 ## 0.5.5 — 2026-12-18
 - **Hyper-V: Secure Boot off, the TPM on.** The image is signed with the project's own Secure Boot key, which the Hyper-V Microsoft templates reject (“The image's hash and certificate are not allowed”). The installer now says so on its first screen and stops when the machine has no TPM 2.0 (without one the installed system cannot start). See [AdminUpdaterOS](AdminUpdaterOS.md) and [Troubleshooting](Troubleshooting.md).
 - **Installer**: English by default; the console font is loaded again once the display driver is up (Polish letters were garbled on Hyper-V).

@@ -4,6 +4,9 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.5.6 — 2026-12-18
+- **Hyper-V: pierwszy start już nie wisi** na „Preparing the encrypted data disk”. Obraz startowy zawiera teraz sterowniki Hyper-V (magistrala VM, dysk SCSI, sieć, klawiatura), więc system widzi własny dysk. Sprawdzone od instalacji do startu na Hyper-V (2. generacja, TPM włączony, Secure Boot wyłączony). Maszyna bez TPM dostaje czytelny komunikat zamiast samego kursora.
+
 ## 0.5.5 — 2026-12-18
 - **Hyper-V: Secure Boot wyłączony, TPM włączony.** Obraz jest podpisany własnym kluczem Secure Boot projektu, który szablony Microsoftu w Hyper-V odrzucają („The image's hash and certificate are not allowed”). Instalator mówi o tym na pierwszym ekranie i zatrzymuje się, gdy maszyna nie ma TPM 2.0 (bez niego zainstalowany system nie wystartuje). Zob. [AdminUpdaterOS](PL-AdminUpdaterOS.md) i [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md).
 - **Instalator**: domyślnie po angielsku; czcionka konsoli ładowana ponownie po starcie sterownika ekranu (w Hyper-V rozjeżdżały się polskie znaki).
