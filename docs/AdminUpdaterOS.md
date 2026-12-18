@@ -10,7 +10,7 @@ Why this way: nobody patches the system under the panel by hand (the appliance u
 - The panel's data partition is **LUKS2**, unlocked by the VM's **TPM 2.0**; a **recovery key** is shown once on the console at first start.
 - **Two copies of the system (A/B).** An update is written into the copy that is not running; after a reboot the new version must pass a **health check** (including the panel answering over HTTPS). If it fails three times in a row, the machine **boots the previous version by itself**.
 - Updates come from the release [updates](https://github.com/Kr1sCode/adminupdateros/releases/tag/updates) in this repository (it always holds only the newest version; the version releases hold the `.iso` for new installs): the list of files (`SHA256SUMS`) is **OpenPGP-signed**, every file is checked against it, and an installed version is verified block by block against its signed hash before it is ever booted. A power cut in the middle of an update leaves the running version untouched; a half-written new version is thrown away and installed again next time.
-- Only **HTTPS (443)** is reachable from the network; the panel runs as an unprivileged user with systemd sandboxing. The panel **never updates itself** here — it is always updated together with the whole system (Settings → Version says so).
+- Only **HTTPS (443)** is reachable from the network; the panel runs as an unprivileged user with systemd sandboxing. The panel is always updated together with the whole system — and **the appliance does it by itself**: an hourly check on GitHub, the new version installed right away into the other A/B slot, the reboot at a quiet moment ([Updating the panel](Updating-the-panel.md)). In Machines the panel's own VM carries the badge **appliance**.
 - Every release is **built and tested automatically** (first boot, Secure Boot, TPM, the panel's first run with MFA, attack surface, emergency SSH, tampered and badly signed updates, power loss during an update, A/B update, automatic rollback, factory reset) and published only after the owner's approval. Debian security fixes are picked up **every week**.
 
 ## Install
@@ -40,7 +40,7 @@ The top of the screen always shows the version, addresses, the panel's health an
 
 - **Panel access** — the one-time setup code (while the panel waits for its first run), and for an existing account: a new password or a new TOTP activation code.
 - **Network and certificate** — DHCP or a static address, host name, a new HTTPS certificate after an address change.
-- **System update** — check for new versions, install the newest into the other copy and reboot, list installed versions, start the previous version.
+- **System update** — by hand (normally the appliance does it by itself): check for new versions, install the newest into the other copy and reboot, list installed versions, start the previous version.
 - **Break-glass SSH** — opens SSH **for one IP address, one key and a limited time**, recorded in the audit trail; it closes by itself.
 - **Diagnostics** — this boot's health check, failed services, panel and poller log, system errors, the audit trail (verify and latest records), disks and system versions.
 - **Disk recovery key** — create a new one (the old one stops working).

@@ -1,7 +1,7 @@
 # AdminUpdaterOS
 
 **AdminUpdater** — scheduled, safe updates for a whole Proxmox VE and Hyper-V fleet (snapshots before every
-update, maintenance windows, automatic rollback, approvals, an audit trail for NIS2) — delivered as a closed,
+update, maintenance windows that keep clear of vzdump/PBS and Veeam backups, automatic rollback, approvals, an audit trail for NIS2) — delivered as a closed,
 immutable appliance that nobody has to maintain by hand.
 
 **[⬇ Download the newest release (.iso)](https://github.com/Kr1sCode/adminupdateros/releases/latest)** ·
@@ -49,8 +49,10 @@ More: [Installation](docs/Installation.md) · [AdminUpdaterOS](docs/AdminUpdater
 
 ## Updates
 
-The appliance updates itself as a whole signed image (console → System update), every week with Debian's
-security fixes. Every release passes a full system test in a virtual machine before it is published: the
+The appliance updates itself as a whole signed image: every hour it checks these releases, installs a new version
+into the other A/B slot right away and reboots at a quiet moment (no job running, no update slot close by); a
+version that fails its health check is rolled back and skipped. Debian's security fixes come every week. Every
+release passes a full system test in a virtual machine before it is published: the
 installation from the ISO, Secure Boot, verity, TPM, the panel's first run with MFA, the attack surface,
 tampered and badly signed updates, power loss during an update, A/B update, automatic rollback and factory reset.
 

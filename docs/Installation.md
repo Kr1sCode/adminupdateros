@@ -15,20 +15,20 @@ Step by step, with the console menu: **[AdminUpdaterOS](AdminUpdaterOS.md)**.
 
 ## Adding hosts
 
-Infrastructure → **Add a Proxmox host** (or **Add a Hyper-V host**, see below): enter the address, compare the host key fingerprint with the host's own (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`), choose the machines the panel may update, then how the host lets the panel in:
+Infrastructure → **Add a Proxmox host** (or **Add a Hyper-V host**, see below). The wizard asks only for the **address** and the **way in**; the host key is fetched by itself — compare its fingerprint with the host's own (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) and confirm it once. Hosts are grouped by their Proxmox cluster automatically; there are no sites to create.
 
-| Method | When |
+| Way in | When |
 |---|---|
-| **Root password, once** | the panel logs in once and writes its key entry; the password is never stored. Not possible when SSH asks for TOTP or password login is off. |
-| **Command to paste on the host** | a one-time line (valid 30 min) for Proxmox → node → Shell; the host runs the script only if its SHA-256 matches. |
-| **Script to copy** | the whole script for a host that cannot reach the panel. |
-| **Key already there** | you put the key entry in place yourself; the panel just tests it. |
+| **Download and paste a script on the host** (recommended) | copy or download the script and paste it in Proxmox → node → Shell as root; the host does not need to reach the panel. |
+| **Root login and password** | the panel logs in once and writes its key entry; the password is never stored. Not possible when SSH asks for TOTP or password login is off; repeated failures may get the panel banned by tools such as CrowdSec — then use the script. |
+| *Other ways:* **short command** | a one-time line (valid 30 min): the host fetches the script from the panel and runs it only if its SHA-256 matches; needs the host to reach the panel. |
+| *Other ways:* **key already there** | e.g. another cluster node; the panel just tests it. |
 
-In a cluster root's `authorized_keys` is shared, so letting the panel into one node lets it into all; the other nodes are added in one click.
+In a cluster root's `authorized_keys` is shared, so letting the panel into one node lets it into all; the other nodes are added in one click. Details: [Infrastructure: hosts and groups](Infrastructure-hosts-and-sites.md).
 
 ### Hyper-V hosts
 
-Windows Server 2019 or later with its built-in OpenSSH server (the wizard shows the PowerShell line that turns it on, firewall for every profile included). Infrastructure → **Add a Hyper-V host**: a site has one platform, so the first Hyper-V host creates a Hyper-V site; then the address, an administrator account (`Administrator` or `DOMAIN\admin`), the key fingerprint (`ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub`) and the same ways in (administrator password once, a command or a script for an elevated PowerShell). Once added, a **Hyper-V hosts** menu appears. Details: [Hyper-V hosts](Hyper-V-hosts.md).
+Windows Server 2019 or later with its built-in OpenSSH server (the wizard shows the PowerShell line that turns it on, firewall for every profile included). Infrastructure → **Add a Hyper-V host**: the address, an administrator account (`Administrator` or `DOMAIN\admin`), the key fingerprint (`ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub`) and the same ways in (the script or a command for an elevated PowerShell, or the administrator password once). Every Hyper-V host is its own group. Details: [Hyper-V hosts](Hyper-V-hosts.md).
 
 ## HTTPS
 
@@ -36,15 +36,18 @@ Windows Server 2019 or later with its built-in OpenSSH server (the wizard shows 
 - Behind a reverse proxy (e.g. Nginx Proxy Manager): point it at `https://<panel>:443`, then in **Settings → Connection** click **Trust this proxy**.
 - A new certificate after an address change: VM console → Network and certificate.
 
+
 ## After installing
 
-1. Choose the host whitelist mode — **by Proxmox tag** is the most convenient ([Host whitelist](Host-whitelist.md)).
-2. Enable updates for machines and plan the schedule ([Week plan and planner](Week-plan-and-planner.md)).
-3. Set up [notifications](Notifications.md).
+The **First steps** wizard opens after the first sign-in ([Getting started](Getting-started.md)):
+
+1. Choose the machines to update (Machines → “Enable updates”); new machines go straight into the schedule unless you choose “monitor only” (Settings → New machines).
+2. Set the maintenance window and lay out the schedule ([Week plan and planner](Week-plan-and-planner.md)); add a [Veeam](Backups-Veeam.md) server if your backups run there.
+3. Set up [notifications](Notifications.md) (the panel's own SMTP settings).
 
 ## Updating and removing
 
-- **Updating**: the panel comes with the whole system image — VM console → System update (signed, A/B, back by itself if the new version fails). A new gate version must then be approved on the hosts (Infrastructure → Approve version).
+- **Updating**: the panel comes with the whole system image, and **the appliance updates itself** — hourly check, install into the other A/B slot, reboot at a quiet moment, back by itself if the new version fails ([Updating the panel](Updating-the-panel.md)). A new gate version must then be approved on the hosts (Infrastructure → Approve version).
 - **Removing**: remove each host in the panel (takes the panel's key off it), then delete the VM. Pre-update snapshots in guests are left untouched.
 
 ---

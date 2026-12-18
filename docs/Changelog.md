@@ -2,11 +2,55 @@
 
 **Version numbers start with `0.` since 0.3.5.1** (pre-1.0). Earlier releases were renumbered: 3.0.0 → 0.3.0.0, 3.0.1 → 0.3.0.1, 3.1.0 → 0.3.1.0, 3.1.1 → 0.3.1.1, 3.4.2 → 0.3.4.2, 3.4.3 → 0.3.4.3, 3.5.0 → 0.3.5.0.
 
-Full notes and packages: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). Each package is signed (Ed25519); the panel installs only signed releases.
+Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
-## Not yet released (on `main`) — AdminUpdaterOS
-- **Appliance mode**: on [AdminUpdaterOS](AdminUpdaterOS.md) the panel never installs its own packages and does not check for its own updates — Settings → Version explains that the whole system image is updated instead (from the appliance console); the root helper refuses package installs there too.
-- **[AdminUpdaterOS](AdminUpdaterOS.md)**, a closed appliance VM for Proxmox VE and Hyper-V that runs this panel, has its own releases: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+## 0.5.4 — 2026-12-18
+- **E-mail sent by the panel itself** over an SMTP server set in the panel (server, port, STARTTLS / SSL-TLS / none, login, sender, recipients), with what and when to send and **Send a test**. Hosts no longer send mail. New alerts: a host lost and back, the panel's own update. See [Notifications](Notifications.md).
+- **Technical log** is its own page (Settings → Log): search by words or `/regex/`, level, dates, export, retention by days and MB, trimmed daily. See [Technical log](Technical-log.md).
+- Machine and host tables: **column chooser (☰)** and drag-to-resize; the machine list reaches the footer. The Proxmox hosts page lists every host at once; Hyper-V hosts are always in the menu.
+- Groups shown by cluster or host name everywhere; the panel's own VM is tagged **appliance** (no missing-agent warning); the panel's SSH key moved into a folded advanced section; a tidier Settings page; the "Next run" tile opens that machine.
+- A failed snapshot "snapshot feature is not available" gets a hint: a host-directory mount point or storage without snapshots ([Troubleshooting](Troubleshooting.md)); Settings → Version: a "rebooting" state left from before the last boot no longer keeps spinning.
+- Fixes: the self-update never reinstalls a rolled-back version and reboots only when no batch runs; a host joins its cluster's group only right after being added and only if that cluster lists it; e-mails go out in the background (a dead SMTP server never stalls jobs); the host-down alert fires once per outage; Veeam: one-day schedules over PowerShell, manual matches used by the live check, "everything on the site" limited to the job's own groups.
+
+## 0.5.3 — 2026-12-18
+- **No sites to manage**: the add-host wizard asks only for the address and the way in; hosts are grouped by their Proxmox cluster automatically and shown by the cluster name (or the host's name). See [Infrastructure: hosts and groups](Infrastructure-hosts-and-sites.md).
+
+## 0.5.2 — 2026-12-18
+- **One dark look**; the colour templates and the light / dark / system switch are gone; the login and setup pages match.
+- Add host: two ways in sight — **download and paste a script on the host** (recommended; the host need not reach the panel) or the root login and password; the short fetch-from-panel command moved under "Other ways"; the ways in are shown right away and the host key is fetched by itself and confirmed once.
+- "Fetch the host key" shows that it is connecting (up to 20 s) and keeps the error in the wizard with what to check.
+- **New machines go straight into the schedule** by default (Settings and each host can still say "monitor only").
+- Pending column: a check without an answer is retried within the hour, not the next day.
+
+## 0.5.1 — 2026-12-18
+- **AdminUpdaterOS updates itself**: an hourly check on GitHub, the new version installed right away into the other A/B slot, the reboot at a quiet moment (no host batch, no slot 30 min ahead / 15 min behind); "Pause everything" pauses it. The install and reboot buttons are gone; Settings → Version shows the state. See [Updating the panel](Updating-the-panel.md).
+
+## 0.5.0 — 2026-12-18
+- **Veeam over PowerShell / SSH** — every edition, Community Edition included: a one-time install command on the VBR server, a separate panel SSH key that can run only a read-only script.
+- Veeam REST checked against VBR 13.2: "after job" chains, Proxmox jobs' machines read from their backups, Hyper-V objects matched by VMId, "every N days" schedules, the Backup Viewer role is enough; Community Edition's "License restrictions apply" gets a clear message.
+
+## 0.4.6 — 2026-12-17
+- Fix: after visiting Settings, a click anywhere could jump back to Settings.
+
+## 0.4.5 — 2026-12-17
+- **Backups page — Veeam Backup & Replication** over REST (VBR 12/13, Backup Viewer role, pinned certificate): jobs become weekly windows (schedule, "after job" chains, else learned; length p90 + 10 min), machine matching (confirm / pin / not ours), scope per job, the live check that defers an update while Veeam works on the machine, the communication log, Veeam windows in green on the week chart. See [Backups: Veeam](Backups-Veeam.md).
+- Planner: the **whole expected run** must clear every backup window and host job; **cascade is the default** pacing; machines found in one scan no longer share one slot; the First steps wizard lays the schedule out right after "Save the choice".
+- AdminUpdaterOS: system updates are recorded in the history of the panel's own VM, and its Pending column shows the waiting version.
+- The Pending column says why it is unknown.
+- Settings → Version: installing a new system version from the panel (until 0.5.0; automatic from 0.5.1).
+
+## 0.4.4 — 2026-12-17
+- **No host whitelist**: a new host lets the panel reach all of its machines; which ones get updated is chosen only in the panel. Older hosts show a one-time "Allow all machines…". See [Host whitelist (removed)](Host-whitelist.md).
+- **First steps** wizard after the first sign-in (host, machines, maintenance window with a laid-out schedule, licence); "Run the wizard again" in Settings.
+- Add host: a clear "added and connected" confirmation; a host that asks for a TOTP code fails at once with a clear message.
+- Installer: network (static or DHCP) and the first administrator with TOTP shown as a QR code. Console: locked behind the administrator's password + TOTP (or the disk recovery key), signed out after 5 minutes idle; its own DNS servers entry.
+- First start: the data partition is no longer written in full (much faster on slow disks), with progress on the console.
+- One version number: the panel inside AdminUpdaterOS carries the system's version.
+
+## 0.4.0 — 2026-12-17 (first AdminUpdaterOS release)
+- **[AdminUpdaterOS](AdminUpdaterOS.md)**, a closed appliance VM for Proxmox VE and Hyper-V that runs this panel, with its own releases: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+- **Appliance mode**: the panel never installs its own packages — the whole signed system image is updated instead (A/B, automatic rollback).
+- **[Licensing](Licensing.md)**: free for 1 host and 5 machines; yearly licences (Pro 5, Pro 20, Unlimited) checked offline.
 
 ## 0.4.0.4 — 2026-12-15 (Docker hardening)
 - **No root process in the running container**: volumes are prepared as root, then `setpriv` switches to `adminupdater` and only then `tini` starts as PID 1 (before: PID 1 stayed root with 5 capabilities).

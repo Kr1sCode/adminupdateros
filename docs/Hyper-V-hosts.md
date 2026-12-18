@@ -1,22 +1,22 @@
 # Hyper-V hosts
 
-adminupdater also drives **Hyper-V** hosts (Windows Server 2019 or newer), in the same panel as Proxmox. Add a host in **Infrastructure → “Add Hyper-V host”**. A site has one platform, so the first Hyper-V host creates a Hyper-V site (the wizard suggests `hyperv`) and the next ones join it. With the first Hyper-V site the **“Hyper-V hosts”** menu appears by itself: Windows Server version, the host's pending Windows updates, reboot required, number of VMs and the connection. VMs are on the shared “Machines” list.
+adminupdater also drives **Hyper-V** hosts (Windows Server 2019 or newer), in the same panel as Proxmox. Add a host in **Infrastructure → “Add Hyper-V host”**. Every Hyper-V host is its own group (there are no sites to choose). The **“Hyper-V hosts”** menu is always there: Windows Server version, the host's pending Windows updates, reboot required, number of VMs and the connection. VMs are on the shared “Machines” list.
 
 ### What lands on the host — nothing is installed as a program
 
 There is no adminupdater service, agent or program on the host. There are only:
 
-1. **One entry of the panel's key** in `C:\ProgramData\ssh\administrators_authorized_keys` (Windows' built-in OpenSSH server). The entry is restricted to the panel's address (`from=`, required) and has a **forced command**: the key cannot open a console — it can only start the gate. The same entry holds the **host's settings** (whitelist, consents, limits) and the **SHA-256 of the approved gate version**.
+1. **One entry of the panel's key** in `C:\ProgramData\ssh\administrators_authorized_keys` (Windows' built-in OpenSSH server). The entry is restricted to the panel's address (`from=`, required) and has a **forced command**: the key cannot open a console — it can only start the gate. The same entry holds the **host's settings** (consents and limits) and the **SHA-256 of the approved gate version**.
 2. **A firewall rule** `AdminUpdater-SSH-In` — port 22 from the panel's address only. The built-in OpenSSH rule is left alone; if it allows everyone, the script prints a warning with the exact command to scope it.
 3. **A working folder** `C:\ProgramData\AdminUpdater` — owner Administrators, access for SYSTEM and Administrators only, checked before every use (foreign files, links and wrong permissions are removed or fixed). It holds job batches and results, state markers (e.g. a raised RAM), encrypted guest credentials and the **guest-credential script** `adminupdater-guestcred.ps1`.
 
 **The gate** (`adminupdater-gate.ps1`) **does not sit on the host's disk as a program**: the panel sends it with every connection, and a small starter in the key entry hashes it and runs it **only** if the SHA-256 matches the approved one. Changed code (e.g. after the panel was taken over) is refused. A new gate version works only after **“Approve version”**, i.e. the host's administrator running the host script again — it then prints the changes in the settings.
 
-**Why a gate rather than plain administrator commands?** A panel with full administrator access to the hosts would be the key to the whole fleet. The gate is a narrow neck: the **host** decides which VMs may be touched, which checkpoints are made, how much RAM is added, whether VMs are powered on — and runs approved code only. A taken-over panel cannot go past those limits (NIS2: least privilege, change control).
+**Why a gate rather than plain administrator commands?** A panel with full administrator access to the hosts would be the key to the whole fleet. The gate is a narrow neck: the **host** decides which checkpoints are made, how much RAM is added, whether VMs are powered on — and runs approved code only. A taken-over panel cannot go past those limits (NIS2: least privilege, change control).
 
 ### Adding a host and delivering the host script
 
-1. Infrastructure → **Add Hyper-V host** → site, address, administrator account (default `Administrator`).
+1. Infrastructure → **Add Hyper-V host** → address, administrator account (default `Administrator`).
 2. Compare the host key fingerprint: `ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub` — the panel pins it and will not talk to another server.
 3. Let the panel in, one of three ways (in each the script is built by the panel from the signed package) — below.
 
@@ -35,8 +35,8 @@ The host script: checks administrator rights and Hyper-V; checks the address res
 
 ### VMs, numbers and tags
 
-- Hyper-V VMs have GUIDs; the panel gives each a stable **6-digit number** derived from the GUID (the same on every cluster node). Every job also carries the GUID — the host refuses a job whose number would point at another VM; VMs with colliding numbers never match a numeric whitelist entry (use a tag).
-- Tags are `#tag` words in a VM's **notes** (e.g. `#au`); the whitelist may contain `tag:au`.
+- Hyper-V VMs have GUIDs; the panel gives each a stable **6-digit number** derived from the GUID (the same on every cluster node). Every job also carries the GUID — the host refuses a job whose number would point at another VM.
+- Tags are `#tag` words in a VM's **notes** (e.g. `#au`), shown with the machine in the panel.
 - The panel recognises its own container and replicas by MAC address.
 
 ### Checkpoints
@@ -71,7 +71,7 @@ The password is encrypted with **DPAPI, machine key**, separately from the accou
 
 ### Host settings (in its key entry)
 
-- `allowed_ctids` — the whitelist: numbers, `tag:name`, `*`.
+- `allowed_ctids` — `*` (all VMs) for hosts added since 0.4.4; which VMs get updated is chosen in the panel. An older host may still hold a list of numbers or `tag:name` — Infrastructure → “Allow all machines…” lifts it.
 - `snapshot_prefixes` (preupd,auto), `max_managed_snapshots` (10), `snapshot_min_interval_min` (5), `allow_standard_checkpoint` (off).
 - `ram_boost_max_mb` (8192; 0 = no RAM boost), `ram_boost_host_reserve_mb` (2048, the minimum), `guest_reboot_wait_min` (60).
 

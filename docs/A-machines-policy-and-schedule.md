@@ -14,4 +14,4 @@
 Saving a time inside a backup window or on a taken slot shows a warning (you can save anyway).
 
 ---
-← [Machines](Machines.md) · [Contents](README.md) · [Host whitelist](Host-whitelist.md) →
+← [Machines](Machines.md) · [Contents](README.md) · [Host whitelist (removed)](Host-whitelist.md) →

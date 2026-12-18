@@ -1,22 +1,22 @@
 # Hosty Hyper-V
 
-adminupdater prowadzi również hosty **Hyper-V** (Windows Server 2019 lub nowszy), w tym samym panelu co Proxmoksa. Host dodajesz w **Infrastruktura → „Dodaj host Hyper-V”**. Lokalizacja ma jedną platformę, więc pierwszy host Hyper-V tworzy lokalizację Hyper-V (kreator proponuje `hyperv`), a kolejne trafiają do niej. Gdy jest pierwsza lokalizacja Hyper-V, w menu sam pojawia się punkt **„Hosty Hyper-V”**: wersja Windows Server, oczekujące aktualizacje Windows hosta, wymagany restart, liczba maszyn i połączenie. Maszyny są na wspólnej liście „Maszyny”.
+adminupdater prowadzi również hosty **Hyper-V** (Windows Server 2019 lub nowszy), w tym samym panelu co Proxmoksa. Host dodajesz w **Infrastruktura → „Dodaj host Hyper-V”**. Każdy host Hyper-V jest osobną grupą (lokalizacji nie wybierasz). Punkt menu **„Hosty Hyper-V”** jest zawsze widoczny: wersja Windows Server, oczekujące aktualizacje Windows hosta, wymagany restart, liczba maszyn i połączenie. Maszyny są na wspólnej liście „Maszyny”.
 
 ### Co trafia na host — nic nie jest instalowane jako program
 
 Na hoście nie ma usługi, agenta ani programu adminupdater. Są tylko:
 
-1. **Jeden wpis klucza panelu** w `C:\ProgramData\ssh\administrators_authorized_keys` (wbudowany w Windows serwer OpenSSH). Wpis ma ograniczenie do adresu panelu (`from=`, wymagane) i **wymuszone polecenie**: tym kluczem nie da się otworzyć konsoli — można tylko uruchomić bramkę. W tym samym wpisie zapisane są **ustawienia hosta** (biała lista, zgody, limity) i **skrót SHA-256 zatwierdzonej wersji bramki**.
+1. **Jeden wpis klucza panelu** w `C:\ProgramData\ssh\administrators_authorized_keys` (wbudowany w Windows serwer OpenSSH). Wpis ma ograniczenie do adresu panelu (`from=`, wymagane) i **wymuszone polecenie**: tym kluczem nie da się otworzyć konsoli — można tylko uruchomić bramkę. W tym samym wpisie zapisane są **ustawienia hosta** (zgody i limity) i **skrót SHA-256 zatwierdzonej wersji bramki**.
 2. **Reguła zapory** `AdminUpdater-SSH-In` — port 22 tylko z adresu panelu. Wbudowanej reguły OpenSSH skrypt nie zmienia; jeśli wpuszcza wszystkich, wypisze ostrzeżenie z gotowym poleceniem, jak ją zawęzić.
 3. **Katalog roboczy** `C:\ProgramData\AdminUpdater` — właściciel Administratorzy, dostęp tylko SYSTEM i Administratorzy, sprawdzany przed każdym użyciem (obce pliki, dowiązania i złe uprawnienia są usuwane albo poprawiane). W nim: paczki zadań i wyniki, znaczniki stanu (np. podniesiony RAM), zaszyfrowane poświadczenia gości i **skrypt poświadczeń gości** `adminupdater-guestcred.ps1`.
 
 **Bramka** (`adminupdater-gate.ps1`) **nie leży na dysku hosta jako program**: panel przesyła ją przy każdym połączeniu, a mały starter z wpisu klucza liczy jej SHA-256 i uruchamia ją **tylko**, gdy skrót zgadza się z zatwierdzonym. Zmieniony kod (np. po przejęciu panelu) zostanie odrzucony. Nowa wersja bramki działa dopiero po **„Zatwierdź wersję”**, czyli ponownym uruchomieniu skryptu instalacyjnego hosta przez jego administratora — skrypt wypisuje wtedy różnice w ustawieniach.
 
-**Dlaczego bramka, a nie zwykłe polecenia administratora?** Panel z pełnym dostępem administratora do hostów byłby kluczem do całej floty. Bramka jest wąskim gardłem: to **host** decyduje, które maszyny wolno ruszać, jakie migawki tworzyć, ile RAM dodać, czy włączać maszyny — i wykonuje wyłącznie zatwierdzony kod. Przejęty panel nie wyjdzie poza te granice (NIS2: najmniejsze uprawnienia, kontrola zmian).
+**Dlaczego bramka, a nie zwykłe polecenia administratora?** Panel z pełnym dostępem administratora do hostów byłby kluczem do całej floty. Bramka jest wąskim gardłem: to **host** decyduje, jakie migawki tworzyć, ile RAM dodać, czy włączać maszyny — i wykonuje wyłącznie zatwierdzony kod. Przejęty panel nie wyjdzie poza te granice (NIS2: najmniejsze uprawnienia, kontrola zmian).
 
 ### Dodanie hosta i dostarczenie skryptu instalacyjnego
 
-1. Infrastruktura → **Dodaj host Hyper-V** → lokalizacja, adres, konto administratora (domyślnie `Administrator`).
+1. Infrastruktura → **Dodaj host Hyper-V** → adres, konto administratora (domyślnie `Administrator`).
 2. Porównaj odcisk klucza hosta: `ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub` — panel przypina go i nie połączy się z innym serwerem.
 3. Wpuść panel jednym z trzech sposobów (w każdym skrypt powstaje w panelu z podpisanej paczki) — opisanych niżej.
 
@@ -35,8 +35,8 @@ Skrypt instalacyjny: sprawdza uprawnienia administratora i obecność Hyper-V; *
 
 ### Maszyny, numery i tagi
 
-- Maszyny Hyper-V mają GUID; panel nadaje im stały **6-cyfrowy numer** wyliczony z GUID (taki sam na każdym węźle klastra). Każde zadanie niesie też GUID — host odrzuci zadanie, jeśli numer wskazywałby inną maszynę; maszyny z kolizją numerów nie pasują do numeru na białej liście (użyj tagu).
-- Tagi to słowa `#tag` w **notatkach** maszyny (np. `#au`); biała lista może zawierać `tag:au`.
+- Maszyny Hyper-V mają GUID; panel nadaje im stały **6-cyfrowy numer** wyliczony z GUID (taki sam na każdym węźle klastra). Każde zadanie niesie też GUID — host odrzuci zadanie, jeśli numer wskazywałby inną maszynę.
+- Tagi to słowa `#tag` w **notatkach** maszyny (np. `#au`), widoczne przy maszynie w panelu.
 - Panel rozpoznaje swój kontener i repliki po adresie MAC.
 
 ### Migawki (punkty kontrolne)
@@ -71,7 +71,7 @@ Hasło jest szyfrowane **DPAPI kluczem komputera**, osobno od nazwy konta, powi�
 
 ### Ustawienia hosta (w jego wpisie klucza)
 
-- `allowed_ctids` — biała lista: numery, `tag:nazwa`, `*`.
+- `allowed_ctids` — `*` (wszystkie maszyny) dla hostów dodanych od 0.4.4; o tym, które maszyny są aktualizowane, decydujesz w panelu. Starszy host może mieć jeszcze listę numerów albo `tag:nazwa` — Infrastruktura → „Zezwól na wszystkie maszyny…” ją znosi.
 - `snapshot_prefixes` (preupd,auto), `max_managed_snapshots` (10), `snapshot_min_interval_min` (5), `allow_standard_checkpoint` (off).
 - `ram_boost_max_mb` (8192; 0 = bez podnoszenia RAM), `ram_boost_host_reserve_mb` (2048, minimum), `guest_reboot_wait_min` (60).
 

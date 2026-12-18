@@ -14,8 +14,8 @@ adminupdater ma uprawnienia do aktualizowania i restartowania serwerów, więc s
 
 ### Analiza ryzyka: co może przejęty panel
 
-- **Nie może**: uruchomić dowolnego kodu na hoście (host wykonuje tylko zatwierdzoną bramkę), zmienić białej listy ani zgód hosta, dotknąć maszyn spoza białej listy, zrestartować hosta bez zgody, włączyć wyłączonej maszyny bez zgody, usunąć cudzych migawek, użyć hosta do rozsyłania poczty, połączyć się z hostem spoza adresu w `from=`.
-- **Może** (w granicach białej listy): zaktualizować i zrestartować dopuszczone maszyny, tworzyć i usuwać migawki panelu (w limitach hosta), wymusić wycofanie do migawki przez nieudany test działania (utrata zmian z okna aktualizacji). To ryzyko świadomie przyjęte — ograniczaj je białą listą (najlepiej według tagu) i limitami hosta.
+- **Nie może**: uruchomić dowolnego kodu na hoście (host wykonuje tylko zatwierdzoną bramkę), zmienić zgód ani limitów hosta, zrestartować hosta bez zgody, włączyć wyłączonej maszyny bez zgody, usunąć cudzych migawek, użyć hosta do rozsyłania poczty, połączyć się z hostem spoza adresu w `from=`.
+- **Może** (na hostach, na które go wpuszczono): zaktualizować i zrestartować ich maszyny, tworzyć i usuwać migawki panelu (w limitach hosta), wymusić wycofanie do migawki przez nieudany test działania (utrata zmian z okna aktualizacji). To ryzyko świadomie przyjęte — białą listę hosta usunięto w 0.4.4, więc ograniczaj je wyborem hostów, na które wpuszczasz panel, i limitami hosta (`allow_power_on`, limity migawek, `from=`).
 - **Ryzyka resztkowe**: „Zatwierdź wersję” to skrypt z panelu — czytaj wydruk zmian przed uruchomieniem; konto administratora panelu z rolą Administrator jest najcenniejszym celem — wymagaj TOTP.
 
 ### Do zrobienia po stronie organizacji
@@ -23,9 +23,9 @@ adminupdater ma uprawnienia do aktualizowania i restartowania serwerów, więc s
 1. Włącz „TOTP wymagany dla administratorów i operatorów” i nadaj ludziom najniższe potrzebne role.
 2. Ustaw wysyłkę dziennika audytu do SIEM/syslog i retencję zgodną z polityką (zalecane ≥ 24 mies.).
 3. Panel tylko przez HTTPS (proxy z certyfikatem albo własny certyfikat); logowanie po HTTP zablokowane.
-4. Biała lista według tagu, `allow_power_on = off`, sensowne limity migawek; `from=` na każdym hoście.
+4. `allow_power_on = off`, sensowne limity migawek; `from=` na każdym hoście; wpuszczaj panel tylko na hosty, których maszynami ma zarządzać.
 5. Kopie zapasowe maszyny panelu (zachowaj klucz odzyskiwania dysku — dane są zaszyfrowane TPM maszyny); plan reakcji: przy podejrzeniu przejęcia — wyłącz panel, w Infrastrukturze „Usuń host” albo ręcznie usuń wpis klucza z `authorized_keys` hostów, sprawdź `adminupdater audit verify` i dziennik audytu w SIEM.
-6. Regularnie aktualizuj sam panel (Ustawienia → Wersja) i zatwierdzaj nowe wersje bramki po przeczytaniu zmian.
+6. Nie wyłączaj automatycznej aktualizacji urządzenia (nie zostawiaj włączonego „Wstrzymaj wszystko”; stan pokazuje Ustawienia → Wersja) i zatwierdzaj nowe wersje bramki po przeczytaniu zmian.
 
 ---
 ← [Bezpieczeństwo](PL-Bezpieczenstwo.md) · [Spis treści](PL-Start.md) · [Wiersz poleceń](PL-Wiersz-polecen.md) →

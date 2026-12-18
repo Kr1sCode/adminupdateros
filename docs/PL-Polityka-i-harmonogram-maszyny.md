@@ -14,4 +14,4 @@
 Zapis terminu w środku okna kopii zapasowej albo na zajętej godzinie wywoła ostrzeżenie (można zapisać mimo to).
 
 ---
-← [Maszyny](PL-Maszyny.md) · [Spis treści](PL-Start.md) · [Biała lista hosta](PL-Biala-lista-hosta.md) →
+← [Maszyny](PL-Maszyny.md) · [Spis treści](PL-Start.md) · [Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md) →

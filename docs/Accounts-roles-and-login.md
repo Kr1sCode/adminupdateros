@@ -52,4 +52,4 @@ Passwords are accepted over HTTPS only (directly or through a trusted proxy); th
 - In an emergency: VM console → Panel access (a new password or a new TOTP activation code for an account); with break-glass SSH, as root: `adminupdater user list`, `user add NAME [--role …] [--source local|pve]`, `user passwd`, `user totp-off` (prints a new activation code), `user enroll NAME`, `user role NAME admin`, `user enable`, `auth policy --idle 10 --require-totp off`.
 
 ---
-← [Infrastructure: hosts and sites](Infrastructure-hosts-and-sites.md) · [Contents](README.md) · [Notifications](Notifications.md) →
+← [Infrastructure: hosts and groups](Infrastructure-hosts-and-sites.md) · [Contents](README.md) · [Notifications](Notifications.md) →

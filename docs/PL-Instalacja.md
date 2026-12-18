@@ -15,20 +15,20 @@ Krok po kroku, z menu konsoli: **[AdminUpdaterOS](PL-AdminUpdaterOS.md)**.
 
 ## Dodawanie hostów
 
-Infrastruktura → **Dodaj host Proxmox** (albo **Dodaj host Hyper-V**, niżej): podaj adres, porównaj odcisk klucza hosta z tym na hoście (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`), wybierz maszyny, które panel może aktualizować, i sposób wpuszczenia panelu:
+Infrastruktura → **Dodaj host Proxmox** (albo **Dodaj host Hyper-V**, niżej). Kreator pyta tylko o **adres** i **sposób wejścia**; klucz hosta panel pobiera sam — porównaj odcisk z tym na hoście (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) i potwierdź go raz. Hosty są grupowane według klastra Proxmoksa automatycznie; lokalizacji nie trzeba tworzyć.
 
-| Sposób | Kiedy |
+| Sposób wejścia | Kiedy |
 |---|---|
-| **Hasło roota, jednorazowo** | panel loguje się raz i zapisuje swój wpis klucza; hasło nie jest zapisywane. Nie działa, gdy SSH wymaga TOTP albo logowanie hasłem jest wyłączone. |
-| **Komenda do wklejenia na hoście** | jednorazowa (30 min), do Proxmox → węzeł → Shell; host uruchomi skrypt tylko przy zgodnej sumie SHA-256. |
-| **Skrypt do skopiowania** | cały skrypt dla hosta bez łączności z panelem. |
-| **Klucz już jest** | wpis klucza zakładasz sam; panel tylko testuje połączenie. |
+| **Pobierz i wklej skrypt na hoście** (zalecane) | skopiuj albo pobierz skrypt i wklej go w Proxmox → węzeł → Shell jako root; host nie musi widzieć panelu w sieci. |
+| **Login i hasło roota** | panel loguje się raz i zapisuje swój wpis klucza; hasło nie jest zapisywane. Nie działa, gdy SSH wymaga TOTP albo logowanie hasłem jest wyłączone; powtarzane nieudane próby mogą sprawić, że narzędzia takie jak CrowdSec zablokują panel — wtedy użyj skryptu. |
+| *Inne sposoby:* **krótka komenda** | jednorazowa (30 min): host pobiera skrypt z panelu i uruchamia go tylko przy zgodnej sumie SHA-256; host musi widzieć panel w sieci. |
+| *Inne sposoby:* **klucz już jest** | np. kolejny węzeł klastra; panel tylko testuje połączenie. |
 
-W klastrze `authorized_keys` roota jest wspólny, więc wpuszczenie panelu na jeden węzeł wpuszcza go na wszystkie; pozostałe węzły dodasz jednym kliknięciem.
+W klastrze `authorized_keys` roota jest wspólny, więc wpuszczenie panelu na jeden węzeł wpuszcza go na wszystkie; pozostałe węzły dodasz jednym kliknięciem. Szczegóły: [Infrastruktura: hosty i grupy](PL-Infrastruktura-hosty-i-lokalizacje.md).
 
 ### Hosty Hyper-V
 
-Windows Server 2019 lub nowszy z wbudowanym serwerem OpenSSH (kreator pokazuje linię PowerShella, która go włącza, z zaporą dla wszystkich profili). Infrastruktura → **Dodaj host Hyper-V**: lokalizacja ma jedną platformę, więc pierwszy host Hyper-V tworzy lokalizację Hyper-V; potem adres, konto administratora (`Administrator` albo `DOMENA\admin`), odcisk klucza (`ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub`) i te same sposoby wpuszczenia (hasło administratora jednorazowo, komenda albo skrypt do PowerShella jako Administrator). Po dodaniu pojawia się menu **Hosty Hyper-V**. Szczegóły: [Hosty Hyper-V](PL-Hosty-Hyper-V.md).
+Windows Server 2019 lub nowszy z wbudowanym serwerem OpenSSH (kreator pokazuje linię PowerShella, która go włącza, z zaporą dla wszystkich profili). Infrastruktura → **Dodaj host Hyper-V**: adres, konto administratora (`Administrator` albo `DOMENA\admin`), odcisk klucza (`ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub`) i te same sposoby wejścia (skrypt albo komenda do PowerShella jako Administrator, albo jednorazowo hasło administratora). Każdy host Hyper-V jest osobną grupą. Szczegóły: [Hosty Hyper-V](PL-Hosty-Hyper-V.md).
 
 ## HTTPS
 
@@ -36,15 +36,18 @@ Windows Server 2019 lub nowszy z wbudowanym serwerem OpenSSH (kreator pokazuje l
 - Za reverse proxy (np. Nginx Proxy Manager): wskaż `https://<panel>:443`, potem **Ustawienia → Połączenie → Ufaj temu proxy**.
 - Nowy certyfikat po zmianie adresu: konsola maszyny → Sieć i certyfikat.
 
+
 ## Po instalacji
 
-1. Wybierz tryb białej listy hosta — najwygodniejszy **według tagu Proxmoksa** ([Biała lista hosta](PL-Biala-lista-hosta.md)).
-2. Włącz aktualizacje maszyn i ułóż harmonogram ([Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md)).
-3. Ustaw [powiadomienia](PL-Powiadomienia.md).
+Po pierwszym zalogowaniu otwiera się kreator **Pierwsze kroki** ([Pierwsze kroki](PL-Pierwsze-kroki.md)):
+
+1. Wybierz maszyny do aktualizacji (Maszyny → „Włącz aktualizacje”); nowe maszyny trafiają od razu do harmonogramu, chyba że wybierzesz „tylko monitoruj” (Ustawienia → Nowe maszyny).
+2. Ustaw okno serwisowe i ułóż harmonogram ([Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md)); dodaj serwer [Veeam](PL-Kopie-zapasowe-Veeam.md), jeśli tam robisz kopie.
+3. Ustaw [powiadomienia](PL-Powiadomienia.md) (własne ustawienia SMTP panelu).
 
 ## Aktualizacja i usuwanie
 
-- **Aktualizacja**: panel przychodzi razem z całym obrazem systemu — konsola maszyny → Aktualizacja systemu (podpisana, A/B, sama wraca, jeśli nowa wersja nie wstanie). Nową wersję bramki trzeba potem zatwierdzić na hostach (Infrastruktura → Zatwierdź wersję).
+- **Aktualizacja**: panel przychodzi razem z całym obrazem systemu, a **urządzenie aktualizuje się samo** — sprawdzenie co godzinę, instalacja na drugą kopię A/B, restart w wolnej chwili, samoczynny powrót, jeśli nowa wersja nie wstanie ([Aktualizacja panelu](PL-Aktualizacja-panelu.md)). Nową wersję bramki trzeba potem zatwierdzić na hostach (Infrastruktura → Zatwierdź wersję).
 - **Usuwanie**: usuń w panelu każdy host (zdejmuje z niego klucz panelu), potem usuń maszynę. Migawki w gościach zostają.
 
 ---

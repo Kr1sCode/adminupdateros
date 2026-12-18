@@ -1,24 +1,27 @@
-# Biała lista hosta
+# Biała lista hosta (usunięta)
 
-Biała lista to **główne zabezpieczenie**: zapisana na hoście decyduje, których maszyn panel może dotknąć. Gdyby ktoś przejął panel, może on tylko **poprosić** — host odmówi każdemu zadaniu dla maszyny spoza listy. Zmiana listy wymaga zgody hosta (hasło roota albo komenda na hoście).
+**Białej listy hosta już nie ma** (od wersji 0.4.4). Host nie trzyma listy maszyn, których panel może dotknąć: nowy host pozwala panelowi sięgnąć do wszystkich swoich maszyn, a o tym, **które maszyny są aktualizowane, decydujesz tylko w panelu**.
 
-Tryby (Infrastruktura → przy hoście „Ustawienia…”):
+### Jak teraz wybierasz maszyny
 
-- **żadna** — tylko podgląd;
-- **wybrane** — konkretne numery; każdą nową maszynę dopisujesz ręcznie;
-- **według tagu Proxmoksa** (zalecane) — np. tag `au`: nową maszynę dopuszczasz, nadając jej ten tag w Proxmoksie (maszyna → Opcje → Tagi). Bramka czyta tag z konfiguracji w `/etc/pve`; panel nie ma jak go ustawić. Zaznaczone numery są dopuszczone dodatkowo;
-- **wszystkie (*)** — host ufa panelowi; przejęty panel mógłby ruszyć każdą maszynę.
+- **Maszyny** → zaznacz maszyny → **„Włącz aktualizacje”** / **„Wyłącz aktualizacje”** — albo kreator **Pierwsze kroki** (Ustawienia → Pierwsze kroki → „Uruchom kreator ponownie”).
+- Maszyny bez włączonych aktualizacji są tylko pokazywane i codziennie sprawdzane; nic się z nimi nie dzieje.
+- Nowe maszyny domyślnie trafiają od razu do harmonogramu; Ustawienia → **Nowe maszyny** (oraz kolumna **Nowe maszyny** przy każdym hoście w Infrastrukturze) mogą zamiast tego mówić „tylko monitoruj” — patrz [Maszyny](PL-Maszyny.md).
 
-Najszybciej dopiszesz maszynę z jej strony: Polityka i harmonogram → „Dopisz do białej listy hosta…”. W klastrze lista jest wspólna dla wszystkich węzłów.
+### Hosty dodane przed 0.4.4
 
-### Pozostałe ustawienia hosta (też zapisane na hoście)
+Host dodany wcześniej może mieć jeszcze ograniczenie maszyn. Wtedy w Infrastrukturze i na stronie maszyny pokazuje się **„Zezwól na wszystkie maszyny…”**: raz zatwierdzasz to na hoście (komenda do wklejenia) i ograniczenie znika. Do tego czasu host odrzuca zadania dla maszyn spoza starej listy („Odrzucone przez host”).
+
+### Co nadal zostaje na hoście
+
+Na hoście nadal działa bramka: przyjmuje tylko nazwane czynności (migawka, aktualizacja, restart…) i tylko własną, zatwierdzoną wersję — nigdy dowolnych poleceń. Te ustawienia zostają we wpisie klucza na hoście, a ich zmiana wymaga zgody hosta (Infrastruktura → Ustawienia… → Zaawansowane):
 
 - `allow_power_on` — czy panel może **włączyć** wyłączoną maszynę na czas aktualizacji: `off` (domyślnie), `on` albo numery. Chroni repliki DR i zapasowe kontrolery domeny przed przypadkowym startem.
-- `max_managed_snapshots` (domyślnie 10, na maszynę i prefiks) — przy limicie host usuwa najstarszą migawkę panelu z tym prefiksem, zanim zrobi nową; `snapshot_min_interval_min` (domyślnie 5) — host odmówi migawki (i usuwania migawek) zbyt szybko po poprzedniej, pamiętając czas także po ich usunięciu; w jednej paczce najwyżej 50 zadań tworzących migawki.
-- `snapshot_prefixes` — jakie migawki panel może tworzyć i usuwać (domyślnie `preupd`, `auto`); cudze migawki są nietykalne.
-- `notify_recipients` — dopuszczeni odbiorcy raportów; bez nich host wysyła tylko na adres ustawiony w Proxmoksie (najwyżej 30 wiadomości na godzinę).
+- `max_managed_snapshots` (domyślnie 10, na maszynę i prefiks) — przy limicie host usuwa najstarszą migawkę panelu z tym prefiksem przed zrobieniem nowej; `snapshot_min_interval_min` (domyślnie 5) — host odmawia migawki (i czyszczenia) zbyt szybko po poprzedniej; najwyżej 50 zadań tworzących migawki w jednej partii.
+- `snapshot_prefixes` — które migawki panel może tworzyć i usuwać (domyślnie `preupd`, `auto`); cudze migawki są nietykalne.
+- zgoda na aktualizację i restart samego hosta ([Aktualizacja i restart hostów](PL-Aktualizacja-i-restart-hostow.md)).
 
-Skrypt dla hosta przed zapisem wypisuje **zmiany ustawień (było → będzie)**; samo zatwierdzenie nowej wersji bramki ich nie zmienia. Wpis klucza musi mieć ograniczenie adresu panelu (`from=`) — bez niego host odmówi instalacji.
+Skrypt hosta przed zapisem wypisuje **zmiany ustawień (było → będzie)**. Wpis klucza musi mieć ograniczenie do adresu panelu (`from=`) — bez niego host odmawia instalacji.
 
 ---
 ← [Polityka i harmonogram maszyny](PL-Polityka-i-harmonogram-maszyny.md) · [Spis treści](PL-Start.md) · [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md) →

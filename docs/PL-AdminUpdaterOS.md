@@ -10,7 +10,7 @@ Dlaczego tak: nikt nie łata ręcznie systemu pod panelem (urządzenie aktualizu
 - Partycja z danymi panelu jest zaszyfrowana (**LUKS2**) i odblokowywana przez **TPM 2.0** maszyny; **klucz odzyskiwania** pokazuje się raz na konsoli przy pierwszym starcie.
 - **Dwie kopie systemu (A/B).** Aktualizacja trafia do kopii, która nie działa; po restarcie nowa wersja musi przejść **test zdrowia** (w tym odpowiedź panelu po HTTPS). Jeśli trzy razy z rzędu nie przejdzie, maszyna **sama uruchamia poprzednią wersję**.
 - Aktualizacje pochodzą z wydania [updates](https://github.com/Kr1sCode/adminupdateros/releases/tag/updates) w tym repozytorium (zawsze tylko najnowsza wersja; wydania wersji zawierają `.iso` do nowych instalacji): lista plików (`SHA256SUMS`) jest **podpisana OpenPGP**, każdy plik jest z nią porównywany, a zainstalowana wersja jest sprawdzana blok po bloku z podpisaną sumą, zanim w ogóle zostanie uruchomiona. Odcięcie zasilania w trakcie aktualizacji nie rusza działającej wersji; niedokończona nowa wersja jest usuwana i instalowana ponownie przy następnej aktualizacji.
-- Z sieci dostępny jest tylko **HTTPS (443)**; panel działa jako zwykły użytkownik w piaskownicy systemd. Panel **nigdy nie aktualizuje się sam** — zawsze razem z całym systemem (mówi o tym Ustawienia → Wersja).
+- Z sieci dostępny jest tylko **HTTPS (443)**; panel działa jako zwykły użytkownik w piaskownicy systemd. Panel jest zawsze aktualizowany razem z całym systemem — i **urządzenie robi to samo**: co godzinę sprawdza GitHuba, nową wersję od razu instaluje na drugą kopię A/B, a restart robi w wolnej chwili ([Aktualizacja panelu](PL-Aktualizacja-panelu.md)). W Maszynach maszyna z panelem ma plakietkę **appliance**.
 - Każde wydanie jest **budowane i testowane automatycznie** (pierwszy start, Secure Boot, TPM, pierwsze uruchomienie panelu z MFA, powierzchnia ataku, awaryjne SSH, podrobione i źle podpisane aktualizacje, utrata zasilania w trakcie aktualizacji, aktualizacja A/B, samoczynny powrót, przywrócenie ustawień fabrycznych) i publikowane dopiero po zatwierdzeniu przez właściciela. Poprawki bezpieczeństwa Debiana są zbierane **co tydzień**.
 
 ## Instalacja
@@ -40,7 +40,7 @@ Górna część ekranu zawsze pokazuje wersję, adresy, kondycję panelu i to, c
 
 - **Dostęp do panelu** — jednorazowy kod konfiguracji (dopóki panel czeka na pierwsze uruchomienie), a dla istniejącego konta: nowe hasło albo nowy kod aktywacji TOTP.
 - **Sieć i certyfikat** — DHCP albo adres statyczny, nazwa maszyny, nowy certyfikat HTTPS po zmianie adresu.
-- **Aktualizacja systemu** — sprawdzenie nowych wersji, instalacja najnowszej do drugiej kopii i restart, lista zainstalowanych wersji, uruchomienie poprzedniej wersji.
+- **Aktualizacja systemu** — ręcznie (zwykle urządzenie robi to samo): sprawdzenie nowych wersji, instalacja najnowszej do drugiej kopii i restart, lista zainstalowanych wersji, uruchomienie poprzedniej wersji.
 - **SSH awaryjne** — otwiera SSH **dla jednego adresu IP, jednego klucza i na ograniczony czas**, z wpisem w dzienniku audytu; zamyka się samo.
 - **Diagnostyka** — test zdrowia bieżącego rozruchu, usługi z błędem, dziennik panelu i pollera, błędy systemu, łańcuch audytu (weryfikacja i ostatnie wpisy), dyski i wersje systemu.
 - **Klucz odzyskiwania dysku** — utworzenie nowego (stary przestaje działać).

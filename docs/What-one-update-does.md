@@ -10,4 +10,4 @@
 When a step fails and "Roll back on failure" is on, the machine returns to the snapshot (and is started if it was running). A **domain controller** (or a machine where that cannot be told) is never rolled back automatically. A machine started only for the update is always stopped again.
 
 ---
-← [Week plan and planner](Week-plan-and-planner.md) · [Contents](README.md) · [Snapshots](Snapshots.md) →
+← [Backups: Veeam](Backups-Veeam.md) · [Contents](README.md) · [Snapshots](Snapshots.md) →

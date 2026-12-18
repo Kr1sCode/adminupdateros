@@ -4,7 +4,7 @@ Proxmox has no API to run a command inside a container, so the panel connects to
 
 - run the **gate** — a program the panel sends on every connection, which the host runs **only if** its SHA-256 matches the version the host approved;
 - no shell, no forwarding, no other command (`restrict`), optionally only from the panel's address (`from=`);
-- the host's settings (whitelist, consent to update and reboot the host) live in that entry too — **the panel cannot change them on its own**.
+- the host's settings (consent to start machines and to update and reboot the host, snapshot limits) live in that entry too — **the panel cannot change them on its own**.
 
 The panel sends only an **action name** (e.g. "update", "snapshot"), a guest id and a recipe name; the gate on the host builds the commands. Jobs run on the host as a detached systemd unit (one batch at a time per host) — a dropped link breaks nothing, the panel collects the result on its next visit.
 

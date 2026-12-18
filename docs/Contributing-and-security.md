@@ -44,7 +44,7 @@ you prefer otherwise.
 
 ### What matters most
 
-- Getting a host to run something it did not approve: bypassing the host's whitelist,
+- Getting a host to run something it did not approve: bypassing the host's consents and limits,
   the gate version pin, or the "action names only" rule.
 - Taking over the panel: authentication or session bypass, CSRF, XSS (guest names and
   logs come from guests that may be hostile).
@@ -53,7 +53,7 @@ you prefer otherwise.
 
 ### Hardening tips
 
-- Use the host whitelist by Proxmox tag or specific ids, not `*`.
+- Let the panel only into hosts whose machines it should manage; keep `allow_power_on` off unless needed.
 - Restrict the panel's key to the panel's address (Infrastructure → Restrict to the
   panel address).
 - Serve the panel over HTTPS (a trusted reverse proxy or the panel's own HTTPS) and keep
@@ -92,7 +92,7 @@ The panel aims to be usable by everyone who administers a Proxmox fleet.
 
 ### What is supported
 
-- **Light and dark theme**, chosen by the system or by the switch in the menu.
+- **One dark look** for the whole panel, the login and the setup pages.
 - **Polish and English** for the whole interface, server messages and the built-in
   documentation.
 - **States are never shown by colour alone**: every state has a text label (Problem,

@@ -4,7 +4,7 @@ Proxmox nie ma API do uruchamiania poleceń w kontenerze, dlatego panel łączy 
 
 - uruchomić **bramkę** — program, który panel przesyła przy każdym połączeniu, ale host wykona go **tylko wtedy**, gdy jego suma SHA-256 zgadza się z wersją zatwierdzoną na hoście;
 - bez powłoki, przekierowań i innych poleceń (`restrict`), opcjonalnie tylko z adresu panelu (`from=`);
-- ustawienia hosta (biała lista, zgoda na aktualizację i restart hosta) też siedzą w tym wpisie — **panel nie może ich zmienić sam**.
+- ustawienia hosta (zgoda na włączanie maszyn oraz aktualizację i restart hosta, limity migawek) też siedzą w tym wpisie — **panel nie może ich zmienić sam**.
 
 Panel wysyła tylko **nazwę akcji** (np. „aktualizuj”, „migawka”), numer maszyny i nazwę przepisu; polecenia buduje bramka na hoście. Zadania biegną na hoście jako odłączona jednostka systemd (jedna partia naraz na host) — przerwane połączenie niczego nie psuje, panel zbiera wynik przy następnej wizycie.
 

@@ -10,4 +10,4 @@
 Gdy krok się nie uda, a włączone jest „Wycofaj przy błędzie”, maszyna wraca do migawki (i jest uruchamiana, jeśli działała). **Kontroler domeny** (albo maszyna, o której nie da się tego stwierdzić) nigdy nie jest cofany automatycznie. Maszyna włączona tylko na czas aktualizacji jest zawsze wyłączana z powrotem.
 
 ---
-← [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md) · [Spis treści](PL-Start.md) · [Migawki](PL-Migawki.md) →
+← [Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md) · [Spis treści](PL-Start.md) · [Migawki](PL-Migawki.md) →

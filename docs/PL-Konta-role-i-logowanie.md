@@ -52,4 +52,4 @@ Hasła przyjmowane są tylko przez HTTPS (bezpośrednio albo przez zaufane proxy
 - Awaryjnie: konsola maszyny → Dostęp do panelu (nowe hasło albo nowy kod aktywacji TOTP konta); przez SSH awaryjne, jako root: `adminupdater user list`, `user add NAZWA [--role …] [--source local|pve]`, `user passwd`, `user totp-off` (wypisze nowy kod aktywacji), `user enroll NAZWA`, `user role NAZWA admin`, `user enable`, `auth policy --idle 10 --require-totp off`.
 
 ---
-← [Infrastruktura: hosty i lokalizacje](PL-Infrastruktura-hosty-i-lokalizacje.md) · [Spis treści](PL-Start.md) · [Powiadomienia](PL-Powiadomienia.md) →
+← [Infrastruktura: hosty i grupy](PL-Infrastruktura-hosty-i-lokalizacje.md) · [Spis treści](PL-Start.md) · [Powiadomienia](PL-Powiadomienia.md) →

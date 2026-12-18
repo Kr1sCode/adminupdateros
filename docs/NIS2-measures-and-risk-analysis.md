@@ -14,8 +14,8 @@ adminupdater may update and reboot servers, so it is itself part of the infrastr
 
 ### Risk analysis: what a compromised panel can do
 
-- **It cannot**: run arbitrary code on a host (the host runs only the approved gate), change the host's whitelist or consents, touch machines outside the whitelist, reboot a host without consent, start a powered-off machine without consent, delete anyone else's snapshots, use a host to send mail around, connect to a host from outside the address in `from=`.
-- **It can** (within the whitelist): update and reboot the allowed machines, create and delete the panel's snapshots (within the host's limits), force a rollback through a failed health check (losing the changes of the update window). This risk is accepted on purpose — limit it with the whitelist (best by tag) and the host's limits.
+- **It cannot**: run arbitrary code on a host (the host runs only the approved gate), change the host's consents or limits, reboot a host without consent, start a powered-off machine without consent, delete anyone else's snapshots, use a host to send mail around, connect to a host from outside the address in `from=`.
+- **It can** (on the hosts it was let into): update and reboot their machines, create and delete the panel's snapshots (within the host's limits), force a rollback through a failed health check (losing the changes of the update window). This risk is accepted on purpose — the host whitelist was removed in 0.4.4, so limit it by which hosts you let the panel into and with the host's limits (`allow_power_on`, snapshot limits, `from=`).
 - **Residual risks**: "Approve version" is a script from the panel — read the printed changes before running it; a panel account with the Administrator role is the most valuable target — require TOTP.
 
 ### For the organisation to do
@@ -23,9 +23,9 @@ adminupdater may update and reboot servers, so it is itself part of the infrastr
 1. Turn "TOTP required for administrators and operators" on and give people the lowest roles they need.
 2. Forward the audit trail to a SIEM/syslog and set retention per your policy (≥ 24 months recommended).
 3. The panel over HTTPS only (a proxy with a certificate or the own certificate); logins over HTTP blocked.
-4. Whitelist by tag, `allow_power_on = off`, sensible snapshot limits; `from=` on every host.
+4. `allow_power_on = off`, sensible snapshot limits; `from=` on every host; let the panel only into hosts whose machines it should manage.
 5. Back up the panel VM (keep its disk recovery key — the data is encrypted with the VM's TPM); a response plan: on a suspected compromise — stop the panel, "Remove host" in Infrastructure or remove the key entry from the hosts' `authorized_keys` by hand, check `adminupdater audit verify` and the audit trail in the SIEM.
-6. Keep the panel itself updated (Settings → Version) and approve new gate versions after reading the changes.
+6. Keep the automatic update of the appliance running (do not leave “Pause everything” on; Settings → Version shows its state) and approve new gate versions after reading the changes.
 
 ---
 ← [Security](Security.md) · [Contents](README.md) · [Command line](Command-line.md) →

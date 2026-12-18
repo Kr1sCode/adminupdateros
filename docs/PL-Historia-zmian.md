@@ -2,11 +2,55 @@
 
 **Numery wersji zaczynają się od `0.` od 0.3.5.1** (przed 1.0). Wcześniejsze wydania przenumerowano: 3.0.0 → 0.3.0.0, 3.0.1 → 0.3.0.1, 3.1.0 → 0.3.1.0, 3.1.1 → 0.3.1.1, 3.4.2 → 0.3.4.2, 3.4.3 → 0.3.4.3, 3.5.0 → 0.3.5.0.
 
-Pełne opisy i paczki: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Każda paczka jest podpisana (Ed25519); panel instaluje tylko podpisane wydania.
+Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
-## Jeszcze niewydane (na `main`) — AdminUpdaterOS
-- **Tryb urządzenia**: na [AdminUpdaterOS](PL-AdminUpdaterOS.md) panel nigdy nie instaluje własnych paczek i nie sprawdza własnych aktualizacji — Ustawienia → Wersja wyjaśnia, że aktualizowany jest cały obraz systemu (z konsoli urządzenia); pomocnik z prawami roota też odmawia tam instalacji paczek.
-- **[AdminUpdaterOS](PL-AdminUpdaterOS.md)**, zamknięta maszyna wirtualna dla Proxmox VE i Hyper-V z tym panelem, ma własne wydania: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+## 0.5.4 — 2026-12-18
+- **E-maile wysyła sam panel** przez serwer SMTP ustawiony w panelu (serwer, port, STARTTLS / SSL-TLS / bez szyfrowania, login, nadawca, odbiorcy), z wyborem, co i kiedy wysyłać, oraz **Wyślij test**. Hosty nie wysyłają już poczty. Nowe alerty: utrata i powrót hosta, aktualizacja samego panelu. Zob. [Powiadomienia](PL-Powiadomienia.md).
+- **Dziennik techniczny** to osobna strona (Ustawienia → Dziennik): wyszukiwanie po słowach albo `/wyrażeniu/`, poziom, daty, eksport, retencja w dniach i MB, przycinanie raz dziennie. Zob. [Dziennik techniczny](PL-Dziennik-techniczny.md).
+- Tabele maszyn i hostów: **wybór kolumn (☰)** i zmiana szerokości przeciąganiem; lista maszyn sięga do stopki. Strona Hosty Proxmox pokazuje wszystkie hosty naraz; Hosty Hyper-V są zawsze w menu.
+- Grupy wszędzie pod nazwą klastra albo hosta; maszyna z panelem ma plakietkę **appliance** (bez ostrzeżenia o braku agenta); klucz SSH panelu przeniesiony do zwiniętej sekcji zaawansowanej; przejrzystsze Ustawienia; kafelek „Następny termin” otwiera tę maszynę.
+- Nieudana migawka „snapshot feature is not available” dostaje podpowiedź: punkt montowania katalogu hosta albo magazyn bez migawek ([Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md)); Ustawienia → Wersja: stan „restart” sprzed ostatniego uruchomienia nie kręci się już bez końca.
+- Poprawki: samoaktualizacja nigdy nie instaluje ponownie wycofanej wersji i restartuje tylko, gdy nie trwa żadna partia; host dołącza do grupy klastra tylko zaraz po dodaniu i tylko, jeśli ten klaster ma go na liście; e-maile wychodzą w tle (martwy serwer SMTP nie wstrzymuje zadań); alert o utracie hosta raz na awarię; Veeam: jednodniowe harmonogramy przez PowerShell, ręczne dopasowania używane przy sprawdzeniu na żywo, „wszystko w lokalizacji” ograniczone do grup zadania.
+
+## 0.5.3 — 2026-12-18
+- **Lokalizacji nie ma czym zarządzać**: kreator dodawania hosta pyta tylko o adres i sposób wejścia; hosty są grupowane według klastra Proxmoksa automatycznie i pokazywane pod nazwą klastra (albo hosta). Zob. [Infrastruktura: hosty i grupy](PL-Infrastruktura-hosty-i-lokalizacje.md).
+
+## 0.5.2 — 2026-12-18
+- **Jeden ciemny wygląd**; szablony kolorów i przełącznik jasny / ciemny / systemowy zniknęły; strony logowania i konfiguracji wyglądają tak samo.
+- Dodanie hosta: dwa sposoby na wierzchu — **pobierz i wklej skrypt na hoście** (zalecane; host nie musi widzieć panelu) albo login i hasło roota; krótka komenda pobierająca skrypt z panelu przeniesiona do „Inne sposoby”; sposoby widać od razu, a klucz hosta panel pobiera sam i potwierdzasz go raz.
+- „Pobierz klucz hosta” pokazuje, że trwa łączenie (do 20 s), i zostawia błąd w kreatorze z tym, co sprawdzić.
+- **Nowe maszyny trafiają od razu do harmonogramu** domyślnie (Ustawienia i każdy host mogą nadal mówić „tylko monitoruj”).
+- Kolumna Oczekujące: sprawdzenie bez odpowiedzi jest ponawiane w ciągu godziny, a nie następnego dnia.
+
+## 0.5.1 — 2026-12-18
+- **AdminUpdaterOS aktualizuje się sam**: co godzinę sprawdza GitHuba, nową wersję od razu instaluje na drugą kopię A/B, restart robi w wolnej chwili (żadna partia na hostach, żaden termin 30 min naprzód / 15 min wstecz); „Wstrzymaj wszystko” to wstrzymuje. Przyciski instalacji i restartu zniknęły; Ustawienia → Wersja pokazuje stan. Zob. [Aktualizacja panelu](PL-Aktualizacja-panelu.md).
+
+## 0.5.0 — 2026-12-18
+- **Veeam przez PowerShell / SSH** — każda wersja, także Community Edition: jednorazowa komenda instalacyjna na serwerze VBR, osobny klucz SSH panelu, który może uruchomić tylko skrypt odczytu.
+- Veeam REST sprawdzony z VBR 13.2: łańcuchy „po zadaniu”, maszyny zadań Proxmoksa czytane z ich kopii, obiekty Hyper-V dopasowywane po VMId, harmonogramy „co N dni”, wystarcza rola Backup Viewer; „License restrictions apply” z Community Edition dostaje jasny komunikat.
+
+## 0.4.6 — 2026-12-17
+- Poprawka: po wejściu w Ustawienia kliknięcie gdziekolwiek mogło przenosić z powrotem do Ustawień.
+
+## 0.4.5 — 2026-12-17
+- **Strona Kopie zapasowe — Veeam Backup & Replication** przez REST (VBR 12/13, rola Backup Viewer, przypięty certyfikat): zadania stają się oknami tygodnia (harmonogram, łańcuchy „po zadaniu”, inaczej nauka z historii; długość p90 + 10 min), dopasowanie maszyn (potwierdź / przypnij / nie nasza), zakres dla każdego zadania, sprawdzenie na żywo odkładające aktualizację, gdy Veeam pracuje na maszynie, dziennik komunikacji, okna Veeama na zielono na wykresie tygodnia. Zob. [Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md).
+- Planer: **cały spodziewany przebieg** musi ominąć każde okno kopii i prace hosta; **kaskada jest domyślna**; maszyny znalezione w jednym skanowaniu nie dostają wspólnego terminu; kreator Pierwsze kroki układa harmonogram zaraz po „Zapisz wybór”.
+- AdminUpdaterOS: aktualizacje systemu trafiają do historii maszyny z panelem, a jej kolumna Oczekujące pokazuje czekającą wersję.
+- Kolumna Oczekujące mówi, dlaczego stan jest nieznany.
+- Ustawienia → Wersja: instalacja nowej wersji systemu z panelu (do 0.5.0; od 0.5.1 automatycznie).
+
+## 0.4.4 — 2026-12-17
+- **Bez białej listy hosta**: nowy host pozwala panelowi sięgnąć do wszystkich swoich maszyn; o tym, które są aktualizowane, decydujesz tylko w panelu. Starsze hosty pokazują jednorazowe „Zezwól na wszystkie maszyny…”. Zob. [Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md).
+- Kreator **Pierwsze kroki** po pierwszym zalogowaniu (host, maszyny, okno serwisowe z ułożonym harmonogramem, licencja); „Uruchom kreator ponownie” w Ustawieniach.
+- Dodanie hosta: jasne potwierdzenie „dodany i połączony”; host, który wymaga kodu TOTP, od razu kończy się jasnym komunikatem.
+- Instalator: sieć (statyczna albo DHCP) i pierwszy administrator z TOTP jako kodem QR. Konsola: zablokowana hasłem administratora + TOTP (albo kluczem odzyskiwania dysku), wylogowanie po 5 minutach bezczynności; osobna pozycja „Serwery DNS”.
+- Pierwszy start: partycja danych nie jest już zapisywana w całości (dużo szybciej na wolnych dyskach), z postępem na konsoli.
+- Jeden numer wersji: panel w AdminUpdaterOS ma wersję systemu.
+
+## 0.4.0 — 2026-12-17 (pierwsze wydanie AdminUpdaterOS)
+- **[AdminUpdaterOS](PL-AdminUpdaterOS.md)**, zamknięta maszyna wirtualna dla Proxmox VE i Hyper-V z tym panelem, z własnymi wydaniami: [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/releases).
+- **Tryb urządzenia**: panel nigdy nie instaluje własnych paczek — aktualizowany jest cały podpisany obraz systemu (A/B, samoczynny powrót).
+- **[Licencja](PL-Licencja.md)**: za darmo dla 1 hosta i 5 maszyn; roczne licencje (Pro 5, Pro 20, Unlimited) sprawdzane offline.
 
 ## 0.4.0.4 — 2026-12-15 (utwardzenie Dockera)
 - **W działającym kontenerze nie ma procesu root**: woluminy przygotowuje root, potem `setpriv` przełącza na `adminupdater` i dopiero wtedy startuje `tini` jako PID 1 (wcześniej PID 1 zostawał rootem z 5 uprawnieniami).
