@@ -4,6 +4,11 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.7.0 — 2026-12-18
+- **Wymaga uwagi** na górze Pulpitu: jedna lista tego, co wymaga człowieka — nieudane przebiegi, maszyny bez udanej aktualizacji od 30 dni, nieudane sprawdzenia, brak QEMU Guest Agenta, wyłączone maszyny z harmonogramem, brak świeżej kopii, hosty ze zmienionym kluczem albo odrzuconym kluczem panelu, źródła Veeama, które przestały odpowiadać, wycofana aktualizacja panelu, nieustawione e-maile, licencja. Przy każdej pozycji: **Otwórz**, **Przyjąłem do wiadomości** (nieudany przebieg), **Sprawdź ponownie**, **Zignoruj 7 dni** (zapisywane w audycie; ukryte pozycje wracają jednym kliknięciem).
+- **Spokojniejszy dziennik techniczny**: powtórzenia zwijane do jednej linii na godzinę z licznikiem (nigdy wyniki różnych maszyn ani działania administratorów); problemy z połączeniem i skanem zapisywane, gdy się zaczynają i gdy mijają; domyślny widok pokazuje błędy, ostrzeżenia i audyt.
+- Inwentarz: skan, który widzi maszyny, ale nie widzi kopii (zadanie kopii całego klastra, wolne listowanie PBS), nie jest już odrzucany co minutę — zostają ostatnie znane dane o kopiach.
+
 ## 0.6.0 — 2026-12-18
 - **Strona Dokumentacja**: krótki opis i odnośniki do każdego rozdziału tej dokumentacji na GitHubie; „Pierwsze kroki” i „Rozwiązywanie problemów” zostają w panelu dla maszyn bez internetu.
 - **Zgłoś błąd** (Dziennik techniczny): otwiera nowe zgłoszenie na GitHubie z wpisaną wersją panelu i kopiuje fragment dziennika z zamaskowanymi adresami IP, nazwami hostów, kontami, domenami i e-mailami. Panel niczego nie wysyła; zgłoszenie przeglądasz i wysyłasz ze swojego konta GitHub.
