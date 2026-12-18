@@ -4,6 +4,10 @@
 
 Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/releases). From 0.4.0 on, releases are AdminUpdaterOS system images (one version number for the system and the panel, OpenPGP-signed checksums); the appliance installs only signed images. Earlier releases (0.4.0.4 and older) were panel packages signed with Ed25519.
 
+## 0.7.1 — 2026-12-18
+- **First steps wizard** extended: on the appliance a network and clock check (DNS, HTTPS to GitHub, time sync) with the console hint when DNS is missing; **the first test update** of one machine right from the wizard (snapshot before, health test after), followed on the page until it ends; **notifications** with a test e-mail; a progress bar (“4 of 6 steps”) and a closing **self-test**: “everything works” or a list of what is left, including critical items from Needs attention. Steps are read from the panel's data, so the wizard can be left and resumed.
+- The dashboard shows **“First steps: N of 5”** to the administrator until the wizard is finished or hidden.
+
 ## 0.7.0 — 2026-12-18
 - **Needs attention** at the top of the dashboard: one list of what needs a human — failed runs, machines without a successful update for 30 days, failed checks, a missing QEMU Guest Agent, stopped machines with a schedule, no fresh backup, hosts with a changed host key or a refused panel key, Veeam sources that stopped answering, a rolled-back panel update, e-mail not set up, the licence. Each item: **Open**, **Acknowledge** (a failed run), **Check again**, **Ignore for 7 days** (recorded in the audit; hidden items come back with one click).
 - **A calmer technical log**: repeats are folded into one line per hour with a count (never results of different machines, never admin actions); connection and scan problems are logged when they start and when they end; the default view shows errors, warnings and admin actions.

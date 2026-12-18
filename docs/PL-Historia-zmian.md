@@ -4,6 +4,10 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.7.1 — 2026-12-18
+- **Kreator pierwszych kroków** rozbudowany: na appliance sprawdzenie sieci i zegara (DNS, HTTPS do GitHuba, synchronizacja czasu) ze wskazówką, gdzie w konsoli ustawić DNS; **pierwsza aktualizacja testowa** jednej maszyny prosto z kreatora (migawka przed, test działania po), śledzona na stronie aż do końca; **powiadomienia** z e-mailem testowym; pasek postępu („4 z 6 kroków”) i **autotest** na końcu: „wszystko działa” albo lista tego, co zostało, razem z krytycznymi pozycjami z „Wymaga uwagi”. Kroki są odczytywane z danych panelu, więc kreator można przerwać i wrócić.
+- Pulpit pokazuje administratorowi **„Pierwsze kroki: N z 5”**, dopóki kreator nie zostanie zakończony albo ukryty.
+
 ## 0.7.0 — 2026-12-18
 - **Wymaga uwagi** na górze Pulpitu: jedna lista tego, co wymaga człowieka — nieudane przebiegi, maszyny bez udanej aktualizacji od 30 dni, nieudane sprawdzenia, brak QEMU Guest Agenta, wyłączone maszyny z harmonogramem, brak świeżej kopii, hosty ze zmienionym kluczem albo odrzuconym kluczem panelu, źródła Veeama, które przestały odpowiadać, wycofana aktualizacja panelu, nieustawione e-maile, licencja. Przy każdej pozycji: **Otwórz**, **Przyjąłem do wiadomości** (nieudany przebieg), **Sprawdź ponownie**, **Zignoruj 7 dni** (zapisywane w audycie; ukryte pozycje wracają jednym kliknięciem).
 - **Spokojniejszy dziennik techniczny**: powtórzenia zwijane do jednej linii na godzinę z licznikiem (nigdy wyniki różnych maszyn ani działania administratorów); problemy z połączeniem i skanem zapisywane, gdy się zaczynają i gdy mijają; domyślny widok pokazuje błędy, ostrzeżenia i audyt.
