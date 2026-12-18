@@ -1,5 +1,6 @@
 # Rozwiązywanie problemów
 
+- **Hyper-V: „The image's hash and certificate are not allowed”** — Secure Boot jest włączony z szablonem Microsoftu. Wyłącz Secure Boot dla tej maszyny (Ustawienia → Zabezpieczenia albo `Set-VMFirmware -VMName <nazwa> -EnableSecureBoot Off`), moduł TPM zostaw włączony. Gdy instalator powie, że maszyna nie ma TPM 2.0 — włącz tam TPM i uruchom go ponownie.
 - **Host odrzucił zadanie („Odrzucone przez host”)** — prefiks migawek nie jest dozwolony na hoście albo host dodano przed 0.4.4 i ma jeszcze stare ograniczenie maszyn: Infrastruktura → „Zezwól na wszystkie maszyny…” ([Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md)).
 - **Termin pominięty** — panel albo host był niedostępny, trwała kopia albo inna praca, a minął spóźniony termin. Maszyna czeka na następny termin.
 - **„aktualizacja odłożona do końca kopii”** — tuż przed startem na tej maszynie pracowała sesja Veeama; aktualizacja czeka na koniec kopii ([Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md)).

@@ -1,5 +1,6 @@
 # Troubleshooting
 
+- **Hyper-V: “The image's hash and certificate are not allowed”** — Secure Boot is on with a Microsoft template. Turn Secure Boot off for this VM (Settings → Security, or `Set-VMFirmware -VMName <name> -EnableSecureBoot Off`) and keep the TPM on. If the installer says the machine has no TPM 2.0, enable the TPM there and start it again.
 - **The host refused a job (“Rejected by host”)** — the snapshot prefix is not allowed on the host, or the host was added before 0.4.4 and still has its old machine limit: Infrastructure → “Allow all machines…” ([Host whitelist (removed)](Host-whitelist.md)).
 - **Slot missed** — the panel or host was unreachable, a backup or other work was running, and the late-slot limit passed. The machine waits for its next slot.
 - **“update deferred until the backup ends”** — a Veeam session was working on that machine right before its run; the update waits for the backup to end ([Backups: Veeam](Backups-Veeam.md)).

@@ -22,7 +22,7 @@ Why this way: nobody patches the system under the panel by hand (the appliance u
    ```
 2. Create the VM — UEFI, TPM 2.0, 2 GB RAM, 2 cores, an empty 24 GB disk (16 GB at least):
    - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an **EFI disk without pre-enrolled keys** (the appliance enrolls its own Secure Boot key on first start), a **TPM state** disk (v2.0), the `.iso` as CD/DVD. The network card **without** the Proxmox firewall (`firewall=1` adds a second NAT on some hosts and answers get lost) — the appliance has its own firewall (only 443 in).
-   - **Hyper-V**: Generation 2, **vTPM on**, the `.iso` as DVD. Secure Boot for Hyper-V (a Microsoft-signed shim) is still in progress — until then turn Secure Boot off for this VM.
+   - **Hyper-V**: Generation 2, the `.iso` as DVD, **Secure Boot off, the TPM on** (Settings → Security). The image is signed with the project's own Secure Boot key, which the Microsoft templates do not know — with Secure Boot on the VM stops with “The image's hash and certificate are not allowed”. Do not toggle Secure Boot after installing: it changes the TPM measurements and the disk asks for the recovery key.
 
    **The installer** (Polish or English) lists the disks, shows what is on the one you pick and asks before erasing it (the default answer is *Back*), checks the image's checksum, writes it and powers off. **Detach the ISO** (Proxmox: Hardware → CD/DVD → Do not use any media; Hyper-V: DVD drive → None).
 

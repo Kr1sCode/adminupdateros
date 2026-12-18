@@ -22,7 +22,7 @@ Dlaczego tak: nikt nie łata ręcznie systemu pod panelem (urządzenie aktualizu
    ```
 2. Utwórz maszynę — UEFI, TPM 2.0, 2 GB RAM, 2 rdzenie, pusty dysk 24 GB (minimum 16 GB):
    - **Proxmox VE**: typ `q35`, BIOS `OVMF (UEFI)`, **dysk EFI bez wstępnie wgranych kluczy** (urządzenie przy pierwszym starcie wgrywa własny klucz Secure Boot), dysk **TPM state** (v2.0), plik `.iso` jako CD/DVD. Karta sieciowa **bez** zapory Proxmoksa (`firewall=1` na niektórych hostach dokłada drugi NAT i odpowiedzi giną) — appliance ma własną zaporę (wpuszcza tylko 443).
-   - **Hyper-V**: 2. generacja, **vTPM włączony**, plik `.iso` jako DVD. Secure Boot dla Hyper-V (shim podpisany przez Microsoft) jest w przygotowaniu — do tego czasu wyłącz Secure Boot dla tej maszyny.
+   - **Hyper-V**: 2. generacja, plik `.iso` jako DVD, **Secure Boot wyłączony, moduł TPM włączony** (Ustawienia → Zabezpieczenia). Obraz jest podpisany własnym kluczem Secure Boot projektu, którego szablony Microsoftu nie znają — z włączonym Secure Boot maszyna staje z „The image's hash and certificate are not allowed”. Nie przełączaj Secure Boot po instalacji: zmienia to pomiary TPM i dysk zażąda klucza odzyskiwania.
 
    **Instalator** (po polsku albo po angielsku) pokazuje dyski, to, co jest na wybranym, i pyta przed jego wyczyszczeniem (domyślnie *Wróć*), sprawdza sumę kontrolną obrazu, zapisuje go i wyłącza maszynę. **Odłącz plik .iso** (Proxmox: Sprzęt → CD/DVD → Nie używaj nośnika; Hyper-V: Napęd DVD → Brak).
 

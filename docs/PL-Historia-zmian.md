@@ -4,6 +4,12 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.5.5 — 2026-12-18
+- **Hyper-V: Secure Boot wyłączony, TPM włączony.** Obraz jest podpisany własnym kluczem Secure Boot projektu, który szablony Microsoftu w Hyper-V odrzucają („The image's hash and certificate are not allowed”). Instalator mówi o tym na pierwszym ekranie i zatrzymuje się, gdy maszyna nie ma TPM 2.0 (bez niego zainstalowany system nie wystartuje). Zob. [AdminUpdaterOS](PL-AdminUpdaterOS.md) i [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md).
+- **Instalator**: domyślnie po angielsku; czcionka konsoli ładowana ponownie po starcie sterownika ekranu (w Hyper-V rozjeżdżały się polskie znaki).
+- **Pomoc w panelu** przepisana dla 0.5.x: kopie zapasowe (Veeam), powiadomienia e-mail, dziennik techniczny, automatyczna aktualizacja panelu, grupy według klastra, kreator dodawania hosta.
+- Wycofana automatyczna aktualizacja wysyła alert e-mail; usunięte resztki (pole odbiorców per host, okno nowej lokalizacji).
+
 ## 0.5.4 — 2026-12-18
 - **E-maile wysyła sam panel** przez serwer SMTP ustawiony w panelu (serwer, port, STARTTLS / SSL-TLS / bez szyfrowania, login, nadawca, odbiorcy), z wyborem, co i kiedy wysyłać, oraz **Wyślij test**. Hosty nie wysyłają już poczty. Nowe alerty: utrata i powrót hosta, aktualizacja samego panelu. Zob. [Powiadomienia](PL-Powiadomienia.md).
 - **Dziennik techniczny** to osobna strona (Ustawienia → Dziennik): wyszukiwanie po słowach albo `/wyrażeniu/`, poziom, daty, eksport, retencja w dniach i MB, przycinanie raz dziennie. Zob. [Dziennik techniczny](PL-Dziennik-techniczny.md).
