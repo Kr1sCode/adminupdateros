@@ -43,6 +43,10 @@ Co chroni hosty, panel i aktualizacje, jak adminupdater wspiera środki z art. 2
 - **Może** (na hostach, na które go wpuszczono): aktualizować i restartować ich maszyny, tworzyć i usuwać migawki panelu w limitach hosta, wymusić wycofanie przez nieudany test działania. Ograniczaj to wyborem hostów, na które wpuszczasz panel, i limitami hosta.
 - **Ryzyka resztkowe:** „Zatwierdź wersję” uruchamia skrypt z panelu — najpierw przeczytaj wypisane zmiany; konto z rolą Administrator jest najcenniejszym celem.
 
+## Ochrona danych
+
+Panel działa w całości w Twoim środowisku: bez serwera licencyjnego i bez telemetrii. Producent nie otrzymuje, nie przechowuje ani nie przetwarza Twoich danych ani danych osobowych Twoich użytkowników i systemów i nie ma dostępu do Twojej instalacji, więc umowa powierzenia przetwarzania nie jest potrzebna. Urządzenie łączy się z github.com wyłącznie po to, by sprawdzać i pobierać własne aktualizacje. To, co przesyłasz producentowi (zgłoszenie błędu, fragment dziennika), zależy od Ciebie: najpierw zamaskuj dane osobowe.
+
 ## Do zrobienia po stronie organizacji
 
 1. Zostaw włączone „TOTP wymagany” i nadawaj najniższe potrzebne role.

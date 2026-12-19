@@ -43,6 +43,10 @@ The [periodic PDF report](Notifications.md#periodic-report-pdf) collects evidenc
 - **It can** (on hosts it was let into): update and reboot their machines, create and delete the panel's snapshots within the host's limits, force a rollback through a failed health check. Limit this by which hosts you let the panel into and by the host's limits.
 - **Residual risks:** “Approve version” runs a script from the panel — read the printed changes first; an Administrator account is the most valuable target.
 
+## Data protection
+
+The panel runs entirely in your environment: no licence server, no telemetry. The vendor does not receive, store or process your data or the personal data of your users and systems and has no access to your installation, so no data processing agreement is needed. The appliance contacts github.com only to check and download its own updates. What you send to the vendor (a bug report, a log excerpt) is up to you: mask personal data first.
+
 ## For the organisation to do
 
 1. Keep “TOTP required” on and give people the lowest roles they need.

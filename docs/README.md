@@ -29,7 +29,7 @@ The panel's **Help → Documentation** page links to these chapters; **Getting s
 - [Accounts, roles and login](Accounts-roles-and-login.md) — MFA, roles, sessions, audit trail
 - [Technical log](Technical-log.md) — searching, retention, reporting a bug
 - [Updating the panel](Updating-the-panel.md) — the self-updating appliance
-- [Licensing and editions](Licensing.md)
+- [Licensing and editions](Licensing.md) — plans, limits, service providers
 
 ## 4. Security and compliance
 
@@ -38,6 +38,7 @@ The panel's **Help → Documentation** page links to these chapters; **Getting s
 ## 5. Help
 
 - [Troubleshooting](Troubleshooting.md)
+- [Support terms](Support.md) — channels, reply times, what is covered
 - [Changelog](Changelog.md)
 - [Keys](Keys.md) · [License](License.md) · [Contributing, security, conduct](Contributing-and-security.md)
 - [Releases](https://github.com/Kr1sCode/adminupdateros/releases) · [README](../README.md)

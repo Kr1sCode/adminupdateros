@@ -29,7 +29,7 @@ Strona **Pomoc → Dokumentacja** w panelu prowadzi do tych rozdziałów; **Pier
 - [Konta, role i logowanie](PL-Konta-role-i-logowanie.md) — MFA, role, sesje, dziennik audytu
 - [Dziennik techniczny](PL-Dziennik-techniczny.md) — wyszukiwanie, retencja, zgłaszanie błędów
 - [Aktualizacja panelu](PL-Aktualizacja-panelu.md) — urządzenie, które samo się aktualizuje
-- [Licencja i wersje](PL-Licencja.md)
+- [Licencja i wersje](PL-Licencja.md) — plany, limity, firmy informatyczne
 
 ## 4. Bezpieczeństwo i zgodność
 
@@ -38,6 +38,7 @@ Strona **Pomoc → Dokumentacja** w panelu prowadzi do tych rozdziałów; **Pier
 ## 5. Pomoc
 
 - [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md)
+- [Warunki wsparcia](PL-Wsparcie.md) — kanały, czasy odpowiedzi, zakres
 - [Historia zmian](PL-Historia-zmian.md)
 - [Klucze (Keys)](Keys.md) · [Licencja (License)](License.md) · [Współpraca, bezpieczeństwo, zasady](Contributing-and-security.md)
 - [Wydania](https://github.com/Kr1sCode/adminupdateros/releases) · [README](../README.md)

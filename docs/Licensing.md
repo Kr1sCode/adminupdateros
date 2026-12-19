@@ -21,6 +21,10 @@
 The licence is signed with the vendor's key and checked on the appliance itself: AdminUpdater never contacts a
 licence server, so it works in networks without internet access.
 
+## IT service providers
+
+One installation may manage the infrastructure of many customers. The hosts and machines of all customers count together against the plan; several installations must not be used to stay below the limits (see the [License](License.md), section 5). Terms are in the [License](License.md); questions and the plan that fits: [Support terms](Support.md).
+
 ## Limits, expiry, moving
 
 - **Over a limit nothing is deleted.** The hosts and machines added last are paused and marked *paused: licence*;

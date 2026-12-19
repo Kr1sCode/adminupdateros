@@ -11,6 +11,10 @@
 - **Maszyna** — maszyna wirtualna lub kontener z włączonym harmonogramem aktualizacji lub migawek albo
   aktualizowana ręcznie („Aktualizuj teraz”). Maszyny tylko widoczne na liście (wykryte, monitorowane) się nie liczą.
 
+## Firmy informatyczne
+
+Jedna instalacja może obsługiwać infrastrukturę wielu klientów. Hosty i maszyny wszystkich klientów liczą się razem do planu; nie wolno używać kilku instalacji, żeby zmieścić się w limitach (zob. [License](License.md), sekcja 5). Warunki są w [License](License.md); pytania i dobór planu: [Warunki wsparcia](PL-Wsparcie.md).
+
 ## Jak uzyskać licencję
 
 1. Zainstaluj AdminUpdaterOS i otwórz **Ustawienia → Licencja**. Skopiuj **kod instalacji** (np. `7K2M-XQ9D-4HTZ-PA3C`).
