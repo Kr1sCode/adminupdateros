@@ -4,6 +4,7 @@ Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1s
 
 ## 0.7.5
 - **Poprawka**: porównywanie wersji. Numer czteroczłonowy (np. 0.7.3.1) jest teraz poprawnie ustawiany między swoją wersją bazową a następnym wydaniem, więc urządzenie na takiej wersji widzi kolejną aktualizację.
+- **Aktualizacja systemu nie czeka już po cichu**: nowsza wersja już zainstalowana w drugim slocie jest traktowana jako oczekująca na restart, a gdy nic nie dało się zainstalować, choć jest oferowana nowsza wersja, karta wersji i dziennik techniczny mówią o tym (z tym, co wie system) i wskazują konsolę (menu 3).
 
 ## 0.7.4
 - **Panel dostarczany w postaci skompilowanej**: obraz urządzenia nie zawiera już panelu w czytelnej postaci. Działanie bez zmian; cały zestaw testów przy każdej zmianie biegnie też na skompilowanym panelu.

@@ -4,6 +4,7 @@ Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1
 
 ## 0.7.5
 - **Fix**: version comparison. A four-part version (e.g. 0.7.3.1) is now ordered correctly between its parent and the next release, so an appliance on it sees the next update.
+- **System update no longer waits silently**: a newer version already installed in the other slot is taken for a pending reboot, and when nothing could be installed although a newer version is offered, the version card and the technical log say so (with what the system knows) and point to the console (menu 3).
 
 ## 0.7.4
 - **The panel ships compiled**: the appliance image no longer carries the panel in a readable form. Behaviour is unchanged; the whole test suite also runs against the compiled panel on every change.
