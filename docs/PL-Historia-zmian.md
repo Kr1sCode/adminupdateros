@@ -4,6 +4,10 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.7.4 — 2026-12-19
+- **Panel dostarczany w postaci skompilowanej**: obraz urządzenia nie zawiera już panelu w czytelnej postaci. Działanie bez zmian; cały zestaw testów przy każdej zmianie biegnie też na skompilowanym panelu.
+- **Dokumentacja** przebudowana: 17 par stron EN/PL w pięciu kategoriach (Start, Codzienna praca, Administracja, Bezpieczeństwo i zgodność, Pomoc), krótsze strony, aktualne dla tej wersji. Strona Dokumentacja w panelu odsyła do nich i zachowuje offline „Pierwsze kroki” i „Rozwiązywanie problemów”.
+
 ## 0.7.3.1 — 2026-12-19
 - **Raport okresowy (PDF)** — Ustawienia → Powiadomienia → Raport okresowy: co zaktualizowano (per maszyna i pierścień), co się nie udało albo zostało odłożone i dlaczego, oczekujące poprawki bezpieczeństwa, logowania i łańcuch dziennika audytu oraz dowody do NIS2 art. 21. **Pobierz teraz** za wybrany okres (poprzedni/bieżący miesiąc, poprzedni tydzień, ostatnie 7/30 dni) albo **wysyłka e-mailem** co miesiąc lub co tydzień w wybrany dzień i o wybranej godzinie, do własnych odbiorców, z nazwą firmy lub klienta, po polsku albo po angielsku. Generowany w appliance (reportlab i czcionki DejaVu są teraz w obrazie).
 - **Powiadomienia** przeniesione w menu pod Ustawienia.
