@@ -1,38 +1,81 @@
 # Maszyny
 
-Jedna tabela dla LXC i VM: stan, ostatni przebieg, oczekujące aktualizacje, harmonogram, następny termin, wiek kopii, liczba migawek. Przycisk **☰** na końcu wiersza nagłówka wybiera kolumny (np. „Klaster / host”, na początku ukrytą); przeciągnięcie krawędzi kolumny zmienia jej szerokość — oba ustawienia są zapamiętane w tej przeglądarce, osobno dla każdego użytkownika. Lista sięga do stopki strony.
+Strona Maszyny pokazuje każdy kontener LXC i maszynę wirtualną widziane przez panel, z ich stanem, oczekującymi aktualizacjami i harmonogramem; strona maszyny zawiera jej historię oraz **politykę i harmonogram**.
 
-- **Stany:** Problem (ostatni przebieg nieudany), Oczekują aktualizacje, Aktualna, Nieznany (jeszcze nie sprawdzana), Replika panelu.
-- **Filtry:** wszystkie, problemy, oczekujące, aktualne, zarządzane (z włączonymi aktualizacjami), tylko monitorowane, nowe, bez kopii, wyłączone.
-- **Akcje grupowe** po zaznaczeniu: sprawdź aktualizacje, migawka, aktualizuj teraz, włącz/wyłącz aktualizacje, ustaw politykę, **potwierdź błędy**, usuń migawki.
-- W każdym wierszu: sprawdź, aktualizuj, migawka i **ikona kalendarza** — harmonogram maszyny. Kolumna „Harmonogram” jest klikalna.
-- Kolumna **Oczekujące**: wynik codziennego sprawdzenia. Sprawdzenie bez odpowiedzi (pominięte przez host, nieudane) jest **ponawiane w ciągu godziny**, a nie następnego dnia; wyłączone maszyny są sprawdzane raz dziennie. Gdy stan jest nieznany, kolumna mówi dlaczego.
-- Plakietki: **nowa**, **ten panel** (kontener, w którym działa panel), **appliance** (maszyna wirtualna [AdminUpdaterOS](PL-AdminUpdaterOS.md) z tym panelem — aktualizuje się sama, więc nie dostaje aktualizacji pakietów ani ostrzeżenia o braku agenta), **replika panelu**.
+## Tabela
 
-### Nowa maszyna
+- **Kolumny:** stan, ostatni przebieg, oczekujące aktualizacje, harmonogram, następny termin, wiek kopii, liczba migawek. **☰** na końcu nagłówka wybiera kolumny (np. „Klaster / host”); przeciągnięcie krawędzi zmienia szerokość — oba zapamiętane w tej przeglądarce, osobno dla każdego użytkownika.
+- **Stany:** Problem (ostatni przebieg nieudany), Oczekują aktualizacje, Aktualna, Nieznany (jeszcze niesprawdzana — kolumna mówi dlaczego), Replika panelu.
+- **Zakładki filtrów:** wszystkie, problemy, oczekujące, **Bezpieczeństwo**, aktualne, zarządzane, tylko monitorowane, nowe, bez kopii, wyłączone.
+- **Akcje grupowe:** sprawdź aktualizacje, migawka, aktualizuj teraz, włącz/wyłącz aktualizacje, ustaw politykę (także pierścień), potwierdź błędy, usuń migawki.
+- **W każdym wierszu:** sprawdź, aktualizuj, migawka i ikona kalendarza (harmonogram maszyny).
+- **Oczekujące:** wynik codziennego sprawdzenia, np. `4 🛡2 ⟳` — 4 aktualizacje, w tym 2 bezpieczeństwa, ⟳ aktualizacja jądra (potrzebny restart); po najechaniu widać pakiety bezpieczeństwa. Sprawdzenie bez odpowiedzi jest ponawiane w ciągu godziny; wyłączone maszyny są sprawdzane raz dziennie.
+- **Znaczniki i plakietki:** **Test** / **Pilot** (pierścień), **⏸ czeka na pierścień** (z powodem), **nowa**, **appliance** (maszyna z tym panelem — aktualizuje się sama, bez aktualizacji pakietów i bez ostrzeżenia o braku agenta), **ten panel**, **replika panelu** ([Aktualizacja panelu](PL-Aktualizacja-panelu.md#maszyna-panelu-i-jej-repliki)).
+- **Kopie:** skan inwentarza, który widzi maszyny, ale nie widzi kopii (zadanie kopii dla całego klastra, wolna lista PBS), jest przyjmowany; ostatnie znane dane o kopiach zostają.
 
-Maszyna utworzona w Proxmoksie albo na Hyper-V pojawia się na liście sama (inwentarz co kilka minut) z plakietką **nowa**. Co dalej, decyduje ustawienie „Nowe maszyny”:
+## Nowe maszyny
 
-- **od razu do harmonogramu** (domyślnie) — dostaje wolny termin i jest aktualizowana automatycznie;
-- **tylko monitoruj** — codziennie sprawdzana, ale nie aktualizowana, dopóki nie klikniesz „Włącz aktualizacje”.
+Maszyna utworzona w Proxmoksie albo na Hyper-V pojawia się sama (inwentarz co kilka minut) z plakietką **nowa**:
 
-Ustawienia → **Nowe maszyny** ustala domyślny wybór; kolumna **Nowe maszyny** w Infrastrukturze może go zmienić **osobno dla każdego hosta** Proxmox i Hyper-V (np. host produkcyjny „tylko monitoruj”, host testowy „od razu do harmonogramu”; „jak w ustawieniach” stosuje wybór domyślny). Liczy się host, na którym maszyna się pojawiła; zdarzenie w historii mówi, czyje ustawienie zadziałało. Ponad limit licencji nowa maszyna zostaje „tylko monitorowana”.
+- **od razu do harmonogramu** (domyślnie) — dostaje wolny termin;
+- **tylko monitoruj** — codziennie sprawdzana, nieaktualizowana do „Włącz aktualizacje”.
 
-### Potwierdzanie błędu („odhaczenie”)
+Domyślny wybór jest w Ustawienia → Nowe maszyny; kolumna **Nowe maszyny** w Infrastrukturze zmienia go dla każdego hosta. Ponad limit licencji nowa maszyna zostaje tylko monitorowana.
 
-Nieudany ostatni przebieg (błąd, wycofanie, odrzucenie przez host, pominięty termin…) jest **problemem**, dopóki kolejny przebieg się nie uda. Gdy błąd jest znany i akceptowany — np. maszyna celowo ma zostać bez aktualizacji — na stronie maszyny kliknij **„Potwierdź (odhacz)”** (albo zaznacz kilka maszyn → „Potwierdź błędy”):
+## Polityka i harmonogram
 
-- maszyna znika z zakładki Problemy, z pulpitu i z „Wymaga uwagi”; w kolumnie „Ostatni przebieg” zostaje wynik ze znaczkiem ✓ (kto i kiedy potwierdził, notatka);
-- wynik zostaje w historii zdarzeń, a potwierdzenie trafia do dziennika (audyt);
-- potwierdzenie dotyczy **tego jednego przebiegu** — jeśli następny też się nie uda, problem wraca;
-- opcja **„Wyłącz też aktualizacje”** zdejmuje maszynę z harmonogramu (zostaje monitorowana). Przy „Odrzucone przez host” jest zaznaczona domyślnie;
-- „Cofnij potwierdzenie” na stronie maszyny przywraca problem.
+Na stronie maszyny (przycisk „Harmonogram”) albo dla wielu maszyn naraz (akcja grupowa „Ustaw politykę”):
 
-„Odrzucone przez host” oznacza dziś host dodany przed 0.4.4, który ma jeszcze stare ograniczenie maszyn: Infrastruktura → **„Zezwól na wszystkie maszyny…”** ([Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md)).
+| Ustawienie | Wartości |
+|---|---|
+| Aktualizacje według harmonogramu | wyłączone = tylko monitoring |
+| Tryb | kalendarz (dni + godziny) albo odstęp (co N godzin) |
+| **Pierścień aktualizacji** | Test / Pilot / **Produkcja** (domyślnie) |
+| Poprawki systemu | włączone/wyłączone; Windows: wszystkie albo tylko bezpieczeństwa |
+| Aktualizacja aplikacji | nazwa przepisu z hosta (`/etc/proxmox-adminupdater/recipes/<nazwa>.sh` lub `.ps1`) albo `auto` (community-scripts, LXC) |
+| Migawki | migawka przed aktualizacją, zachowaj N, usuwaj starsze niż |
+| Test działania | automatyczny, usługa systemd albo adres HTTP |
+| Restart po aktualizacji | gdy wymagany albo zawsze |
+| Gdy maszyna jest wyłączona | pomiń, włącz-zaktualizuj-wyłącz, włącz i zostaw |
+| Więcej RAM (LXC) | tymczasowo na czas kompilacji |
+| Migawki według harmonogramu | osobny zegar, prefiks `auto`, retencja, tryb próbny |
 
-### Strona maszyny
+Termin w oknie kopii albo na zajętej godzinie wywołuje ostrzeżenie (można zapisać mimo to).
 
-Zakładki: Przegląd (ostatni przebieg krok po kroku, szczegóły, oczekujące aktualizacje), Historia zdarzeń, **Polityka i harmonogram** (przycisk „Harmonogram” w nagłówku). Na maszynie AdminUpdaterOS z tym panelem strona wyjaśnia, że aktualizuje się ona sama, a historia pokazuje każdą taką aktualizację.
+## Pierścienie aktualizacji
+
+- **Produkcja** jest domyślna, więc nic się nie zmienia, dopóki nie przypiszesz maszyn do **Testu** albo **Pilota**.
+- **Zaplanowana** aktualizacja w wyższym pierścieniu rusza tylko wtedy, gdy maszyna z niższego pierścienia została pomyślnie zaktualizowana **co najmniej N godzin wcześniej** (Ustawienia → „Odstęp między pierścieniami aktualizacji”, domyślnie 24 h, 1–168) i **w ciągu ostatnich 7 dni**. Nocny pilot działa: wczorajszy przebieg poręcza za dzisiejszy.
+- Nieudana aktualizacja w niższym pierścieniu (błąd, wycofanie, niepotwierdzony restart) **wstrzymuje wyższe pierścienie, dopóki nie zostanie potwierdzona**. Pominięty termin albo mało miejsca na dysku ich nie wstrzymuje.
+- **„Aktualizuj teraz” nigdy nie czeka** na pierścień.
+- Wstrzymana maszyna pokazuje **„⏸ czeka na pierścień”** z powodem i jest w [Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md); dziennik zapisuje to najwyżej co 6 h.
+
+## Poprawki bezpieczeństwa
+
+Poprawki bezpieczeństwa wśród oczekujących aktualizacji są ustalane lokalnie — bez numerów CVE, nic nie jest nigdzie wysyłane.
+
+| System | Jak |
+|---|---|
+| Debian / Ubuntu | po pochodzeniu `*-security` każdego pakietu |
+| Windows | po tytułach aktualizacji: Security, Cumulative, Security Monthly Quality Rollup, Servicing Stack = bezpieczeństwo; definicje Defendera „Security Intelligence” liczone osobno |
+| Alpine, Arch, Fedora/RHEL | system ich nie oznacza → pokazywane jako nieznane, nigdy zgadywane |
+
+Aktualizacje jądra mają znak **⟳** (potrzebny restart). Strona maszyny pokazuje poprawki bezpieczeństwa na początku listy, z linią podsumowania.
+
+## Potwierdzanie błędu
+
+Nieudany ostatni przebieg (błąd, wycofanie, odrzucenie przez host, pominięty termin…) jest **problemem**, dopóki kolejny się nie uda. Jeśli błąd jest znany i akceptowany, kliknij **„Potwierdź (odhacz)”** na stronie maszyny (albo akcja grupowa „Potwierdź błędy”, albo w Wymaga uwagi):
+
+- maszyna znika z Problemów i z Wymaga uwagi; „Ostatni przebieg” zachowuje wynik ze znakiem ✓ (kto, kiedy, notatka);
+- dotyczy **tego jednego przebiegu** — nowy błąd przywraca problem; zwalnia też wyższe [pierścienie](#pierścienie-aktualizacji);
+- **„Wyłącz też aktualizacje”** zdejmuje maszynę z harmonogramu (domyślnie zaznaczone przy „Odrzucone przez host”);
+- zapisane w audycie; **„Cofnij potwierdzenie”** na stronie maszyny.
+
+## Strona maszyny
+
+Zakładki: **Przegląd** (ostatni przebieg krok po kroku, szczegóły, oczekujące aktualizacje — najpierw bezpieczeństwa), **Historia zdarzeń**, **Polityka i harmonogram**. Na maszynie z tym panelem strona wyjaśnia, że aktualizuje się ona sama.
+
+**Zobacz też:** [Zdarzenia i Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md) · [Przebieg aktualizacji](PL-Przebieg-aktualizacji.md) · [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md)
 
 ---
-← [Pierwsze kroki](PL-Pierwsze-kroki.md) · [Spis treści](PL-Start.md) · [Polityka i harmonogram maszyny](PL-Polityka-i-harmonogram-maszyny.md) →
+[Spis treści](PL-Start.md)

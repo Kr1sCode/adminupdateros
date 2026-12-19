@@ -1,20 +1,35 @@
 # Technical log
 
-Settings → **Log** (its own page in the menu, administrators only): everything the panel does — connections to hosts and Veeam servers, jobs and their results, errors, administrators' actions. It is meant for finding out what happened; the [audit trail](Accounts-roles-and-login.md) stays separate and is never trimmed.
+Settings → **Log** (administrators) shows everything the panel does — connections to hosts and Veeam servers, jobs and results, errors, administrators' actions — and lets you report a bug with a masked excerpt; the [audit trail](Accounts-roles-and-login.md#audit-trail) stays separate.
 
-### Searching
+## What gets logged
 
-- **Search** by words (every word must be in the line, case does not matter) or by a regular expression written between slashes, e.g. `/rc=1\d\d/`.
-- **Level**: all levels, errors, warnings, or administrators' actions.
-- **From / to** dates, and how many lines to show (500 to 20 000).
-- The newest lines are on top; above the list: how many lines match and the size of the whole log.
-- **Export all** downloads the whole log as a text file (the export is recorded in the audit trail).
+- **Repeats are folded** into one line per hour with “(×N in the last hour)” — never results of different machines, never admin actions.
+- Connection and scan problems are logged when they **start** and when they **end**.
+- A re-check with the same result is not logged again.
 
-### Retention
+## Searching
 
-- **Keep** N days (1–3650, 30 by default) and **at most** N MB (5–5000, 50 by default).
-- The log is trimmed **once a day**: lines older than the limit go first, then the oldest lines until the file is under the size limit.
-- **“Save and trim now”** applies a new retention at once and says how many old lines were removed (recorded in the audit trail).
+- **View:** “important (errors, warnings, audit)” by default; **“everything”** is one click away.
+- **Search** by words (all must be in the line, any case) or a regular expression between slashes, e.g. `/rc=1\d\d/`.
+- **Level** (all, errors, warnings, admin actions), **from / to** dates, how many lines (500–20 000). Newest on top; the number of matches and the log size are shown.
+- **Export all** downloads the whole log (recorded in the audit trail).
+
+## Retention
+
+- **Keep** N days (1–3650, default 30) and **at most** N MB (5–5000, default 50); trimmed once a day, oldest lines first.
+- **“Save and trim now”** applies it at once and says how many lines went (recorded in the audit trail).
+
+## Report a bug
+
+| Button | What it does |
+|---|---|
+| **Copy the masked excerpt** | Copies the last 60 lines of the current view and shows them. Masked: IP addresses, IPv6, e-mails, host names (→ host1, host2…), accounts (→ user1 / `<user>`) and domains. |
+| **Report a bug on GitHub** | Opens a new issue in [Kr1sCode/adminupdateros](https://github.com/Kr1sCode/adminupdateros/issues) with the panel version, the browser and a template filled in. |
+
+The panel sends nothing itself. **The issue is public — read the text before sending**; masking can miss something.
+
+**See also:** [Settings](Settings.md) · [Troubleshooting](Troubleshooting.md) · [Events and Needs attention](Events-and-needs-attention.md)
 
 ---
-← [Settings](Settings.md) · [Contents](README.md) · [Updating the panel](Updating-the-panel.md) →
+[Contents](README.md)

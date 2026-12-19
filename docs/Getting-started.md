@@ -1,13 +1,28 @@
 # Getting started
 
-After an administrator's first sign-in the **First steps** wizard opens (again: Settings → First steps → “Run the wizard again”):
+The **First steps** wizard takes you from an empty panel to a first tested update; it opens by itself at an administrator's first sign-in until it is finished (again: Settings → First steps → “Run the wizard again”).
 
-1. **Host** — “Add a host”: the address (the host key is fetched by itself — compare the fingerprint and confirm it once) and the way in: **download and paste a script** on the host (recommended; the host need not reach the panel) or the **root login and password** (only when the host's SSH takes a password without an extra code). See [Infrastructure](Infrastructure-hosts-and-sites.md#adding-a-host). In a cluster the other nodes are added in one click.
-2. **Which machines to update** — tick them on the list and “Save the choice”. The others are only shown and checked.
-3. **When** — the maintenance window (e.g. 01:30–05:00, every night); “Save and lay out the schedule” spreads the machines by itself, around backups and host jobs.
-4. **Licence** — without one, 1 host and 5 machines; the installation code to order a licence, and “Install a licence…”.
+## How the wizard works
 
-Then: e-mail [notifications](Notifications.md) (the panel's own SMTP settings), [Veeam](Backups-Veeam.md) if your backups run there, and, if you like, more accounts (Settings → Accounts; turn TOTP on and keep the recovery codes).
+- Each step reads the panel's own data, so you can leave at any time and come back where you were.
+- A progress bar shows **“N of M steps”**; the closing **Self-test** says “everything works” or lists what is left, including critical [Needs attention](Events-and-needs-attention.md) items.
+- The dashboard shows **“First steps: N of 5”** (host · machines · schedule · test update · notifications) with **Continue** and **Hide until finished**.
+
+## Steps
+
+| Step | What to do |
+|---|---|
+| **Network and clock** (appliance) | Checks that DNS works, HTTPS to github.com gets through and the clock is synchronised. DNS fails: console → 2 Network and certificate → DNS servers. |
+| **Host** | “Add a host”: the address (compare the fetched key fingerprint once) and the way in — **download and paste a script** (recommended) or the **root password** once. Other cluster nodes in one click. Details: [Infrastructure](Infrastructure-hosts-and-sites.md#adding-a-host). |
+| **Which machines to update** | Tick them and “Save the choice”; the others are only shown and checked. |
+| **When** | Maintenance window (e.g. 01:30–05:00), nights and pacing; “Save and lay out the schedule” fits machines around backups and host jobs. |
+| **The first test update** | Pick a running machine and click **“Update now”**: snapshot before, health test after; the page follows the run every 15 s. |
+| **Notifications** | Set up SMTP and send a test e-mail ([Notifications](Notifications.md)). |
+| **Licence** | Without one: 1 host, 5 machines. Copy the installation code to order one, then “Install a licence…” ([Licensing](Licensing.md)). |
+
+Later, if needed: a [Veeam](Backups-Veeam.md) server, [update rings](Machines.md#update-rings), more [accounts](Accounts-roles-and-login.md).
+
+**See also:** [AdminUpdaterOS](AdminUpdaterOS.md) · [Machines](Machines.md) · [Week plan and planner](Week-plan-and-planner.md)
 
 ---
-← [How it works](How-it-works.md) · [Contents](README.md) · [Machines](Machines.md) →
+[Contents](README.md)

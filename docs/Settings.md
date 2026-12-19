@@ -1,14 +1,30 @@
 # Settings
 
-- **Global settings**: pause everything (machine jobs and the appliance's own update), roll back on failure, **new machines** (straight into the schedule — the default — or monitor only; for hosts set to "as in Settings"), late slot, snapshot prefix and retention, backup freshness, RAM boost.
-- **Connection to the panel**: shows whether you reach it over HTTPS through a reverse proxy, the panel's own HTTPS or plain HTTP. Mark the proxy (e.g. Nginx Proxy Manager) as **trusted** — the panel then sees real client addresses and HTTPS (secure cookie). A new certificate after an address change: the VM console → Network and certificate.
-- **Language**: Polish or English — the whole interface, server and host messages and this documentation. The PL/EN button in the menu does the same.
-- **Accounts** (a submenu under Settings): panel and Proxmox accounts, roles, sessions, the login policy (idle sign-out, TOTP for administrators and operators) — see “Accounts, roles and login”.
-- **Log** (a submenu under Settings): the [technical log](Technical-log.md) — search, export, retention.
-- **Version**: the installed and the latest version and the state of the automatic update (checked, installing, installed and waiting for a quiet moment — with the reason, rebooting, last attempt failed); **“Check now”**. There is no install button — see [Updating the panel](Updating-the-panel.md).
-- **First steps**: “Run the wizard again”.
-- **Settings backup** (administrators only): **"Export to a file"** saves an encrypted `.aubackup` file with the settings and schedules of every host group, the Proxmox and Hyper-V hosts, the accounts (with TOTP), the panel's SSH key (the hosts keep trusting it, no need to add them again) and the approved gate versions. Without history, the audit chain and the HTTPS certificate. The file is encrypted with AES-256-GCM using a key from your passphrase (scrypt, 12+ characters) — nobody opens it without the passphrase, so keep it in a password vault, apart from the file. **"Restore from a file…"** first shows what the file holds; after you confirm (with your password) it replaces the current settings, signs everyone out and restarts the panel; the replaced files are kept in `/var/lib/adminupdater/restore-…`. On a **new panel** (e.g. freshly installed from the .iso) restore the file right on the first-run page: "Moving the panel? Restore from a settings backup", with the setup code from the console. Export and restore are recorded in the audit trail.
-- **Licence**: the edition, customer, validity, usage (hosts and machines against the limit) and the **installation code** ("Copy"); "Install a licence…" / "Remove the licence" (administrators). Without a licence: 1 host, 5 machines — see [Licensing and editions](Licensing.md).
+Settings holds the panel-wide options; its sub-pages are **Accounts**, **Notifications** and **Log**.
+
+## Sections
+
+| Section | What it holds |
+|---|---|
+| **Global settings** | Pause everything (machine jobs and the appliance's own update), roll back on failure, **new machines** (straight into the schedule or monitor only), late slot, snapshot prefix and retention, backup freshness, RAM boost, **“Delay between update rings”** (default 24 h, 1–168 — see [update rings](Machines.md#update-rings)). |
+| **Connection to the panel** | Shows whether you come over a reverse proxy, the panel's own HTTPS or plain HTTP. Mark the proxy **trusted** so the panel sees real client addresses and HTTPS. A new certificate: console → 2 Network and certificate. |
+| **Language** | Polish or English for the interface and messages; the Documentation page links to this documentation in that language. The PL/EN button in the menu does the same. |
+| **Version** | Installed and latest version, the state of the automatic update, **“Check now”** ([Updating the panel](Updating-the-panel.md)). |
+| **First steps** | “Run the wizard again” ([Getting started](Getting-started.md)). |
+| **Settings backup** | See below (administrators). |
+| **Licence** | Edition, customer, validity, usage, the **installation code**; “Install a licence…” / “Remove the licence” ([Licensing](Licensing.md)). |
+
+Sub-pages: [Accounts](Accounts-roles-and-login.md) · [Notifications](Notifications.md) · [Log](Technical-log.md).
+
+## Settings backup
+
+- **“Export to a file”** saves an encrypted `.aubackup` file: settings and schedules of every host group, the Proxmox and Hyper-V hosts, accounts (with TOTP), the panel's SSH key (hosts keep trusting it) and approved gate versions. Not included: history, the audit log, the HTTPS certificate.
+- The file is encrypted with **your passphrase** (12+ characters); nobody opens it without it — keep the passphrase in a password vault, apart from the file.
+- **“Restore from a file…”** shows what the file holds; after you confirm with your password it replaces the current settings, signs everyone out and restarts the panel. The replaced settings are kept as a copy on the appliance.
+- **Moving the panel:** install the new appliance (with its own first administrator), sign in and restore the file there.
+- Export and restore are recorded in the audit trail. Command line: `settings export|import` ([AdminUpdaterOS](AdminUpdaterOS.md#break-glass-ssh-and-command-line)).
+
+**See also:** [Accounts, roles and login](Accounts-roles-and-login.md) · [Notifications](Notifications.md) · [Technical log](Technical-log.md)
 
 ---
-← [Notifications](Notifications.md) · [Contents](README.md) · [Technical log](Technical-log.md) →
+[Contents](README.md)

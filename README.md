@@ -7,16 +7,12 @@ immutable appliance that nobody has to maintain by hand.
 **[⬇ Download the newest release (.iso)](https://github.com/Kr1sCode/adminupdateros/releases/latest)** ·
 **[Documentation](docs/README.md)** · **[Dokumentacja po polsku](docs/PL-Start.md)**
 
-- **Debian 13**, a read-only signed system: `/usr` protected by dm-verity, the kernel, initrd and command line
-  in one signed image, Secure Boot with the AdminUpdaterOS key.
-- **Encrypted data**: the panel's data is LUKS2, sealed to the VM's TPM 2.0; a recovery key is shown once on
-  the first start.
-- **A/B updates** of the whole system from these releases: OpenPGP-signed checksums, the new version goes to
-  the second slot and, if it does not come up healthy, the appliance goes back to the previous one by itself.
+- **A closed, signed appliance**: a read-only system, a Secure Boot image, and the panel's data encrypted with the VM's TPM 2.0.
+- **Updates that go back by themselves**: the whole system updates from these releases (signed checksums); a version
+  that does not come up healthy is rolled back automatically.
 - **No shell, no SSH**: the console shows a menu (status, panel access, network, system update, diagnostics,
-  recovery key, factory reset). Break-glass SSH can be opened from the console for one address, one key and a
-  limited time — recorded in the audit trail.
-- Only HTTPS is reachable from the network; the panel runs unprivileged and sandboxed.
+  recovery key, factory reset). Break-glass SSH can be opened from the console for a limited time, recorded in the audit trail.
+- Only HTTPS is reachable from the network.
 - **Free for 1 host and 5 machines**; bigger fleets need a yearly licence (Pro 5, Pro 20, Unlimited), checked
   offline on the appliance — see [Licensing and editions](docs/Licensing.md) · [Licencja](docs/PL-Licencja.md).
 
@@ -34,27 +30,25 @@ The VM needs UEFI, a TPM 2.0, 2 GB RAM, 2 cores and a 24 GB disk (16 GB at least
 
 - **Proxmox VE**: machine `q35`, BIOS `OVMF (UEFI)`, an EFI disk **without pre-enrolled keys** (the appliance
   enrolls its own Secure Boot key on the first start), a TPM state disk (v2.0), an empty 24 GB disk, the ISO as CD/DVD.
-- **Hyper-V**: Generation 2, vTPM on, an empty 24 GB disk, the ISO as DVD. Until a Microsoft-signed shim is
-  available, turn Secure Boot off for this VM.
+- **Hyper-V**: Generation 2, TPM on, **Secure Boot off** (the image is signed with the project's own key), an empty
+  24 GB disk, the ISO as DVD. Do not toggle Secure Boot after installing.
 
-Start the VM: the installer (Polish or English) lists the disks, asks before it erases one, checks the image,
-writes it and powers off. Detach the ISO and start the VM again. On the console: write down the disk recovery
-key, open the panel address shown there, compare the certificate fingerprint and enter the one-time setup code.
+Start the VM: the installer (English only) requires a TPM 2.0, lists the disks, asks before it erases one, checks
+the image, writes it, asks for the network and creates the first administrator (password + TOTP), then powers
+off. Detach the ISO and start the VM again. On the console: write down the disk recovery key and the TOTP
+recovery codes (shown once), open the panel address shown there, compare the certificate fingerprint and sign in.
 
 **Moving an existing panel?** Export its settings there (Settings → Settings backup) and restore the file on
-the new appliance's first-run page — settings, hosts, accounts and the panel's SSH key come back.
+the new appliance (Settings → Settings backup) — settings, hosts, accounts and the panel's SSH key come back.
 
-More: [Installation](docs/Installation.md) · [AdminUpdaterOS](docs/AdminUpdaterOS.md) ·
-[Security](docs/Security.md) · [NIS2](docs/NIS2-measures-and-risk-analysis.md)
+More: [AdminUpdaterOS: installation and console](docs/AdminUpdaterOS.md) ·
+[Security and NIS2](docs/Security.md)
 
 ## Updates
 
-The appliance updates itself as a whole signed image: every hour it checks these releases, installs a new version
-into the other A/B slot right away and reboots at a quiet moment (no job running, no update slot close by); a
-version that fails its health check is rolled back and skipped. Debian's security fixes come every week. Every
-release passes a full system test in a virtual machine before it is published: the
-installation from the ISO, Secure Boot, verity, TPM, the panel's first run with MFA, the attack surface,
-tampered and badly signed updates, power loss during an update, A/B update, automatic rollback and factory reset.
+The appliance updates itself: every hour it checks these releases, installs a new version in the background and
+reboots at a quiet moment (no job running, no update slot close by); a version that fails its health check is
+rolled back and skipped. Security fixes of the base system come every week.
 
 ## Support
 

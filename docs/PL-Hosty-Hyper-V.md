@@ -1,89 +1,82 @@
 # Hosty Hyper-V
 
-adminupdater prowadzi również hosty **Hyper-V** (Windows Server 2019 lub nowszy), w tym samym panelu co Proxmoksa. Host dodajesz w **Infrastruktura → „Dodaj host Hyper-V”**. Każdy host Hyper-V jest osobną grupą (lokalizacji nie wybierasz). Punkt menu **„Hosty Hyper-V”** jest zawsze widoczny: wersja Windows Server, oczekujące aktualizacje Windows hosta, wymagany restart, liczba maszyn i połączenie. Maszyny są na wspólnej liście „Maszyny”.
+Panel prowadzi hosty **Hyper-V** (Windows Server 2019 lub nowszy) tak samo jak Proxmoksa: po SSH, przez jeden ograniczony wpis klucza, bez instalowania programów; ich maszyny są na wspólnej liście Maszyny.
 
-### Co trafia na host — nic nie jest instalowane jako program
+## Co trafia na host
 
-Na hoście nie ma usługi, agenta ani programu adminupdater. Są tylko:
+- **Jeden wpis klucza panelu** dla wbudowanego w Windows serwera OpenSSH, działający tylko z adresu panelu. Może jedynie uruchomić bramkę — bez konsoli. Ustawienia hosta (zgody i limity) są zapisane razem z nim; nowa wersja bramki działa dopiero po **zatwierdzeniu** (Infrastruktura → Zatwierdź wersję).
+- **Reguła zapory** `AdminUpdater-SSH-In`: port 22 tylko z adresu panelu. Wbudowanej reguły OpenSSH skrypt nie zmienia; jeśli wpuszcza wszystkich, wypisuje polecenie, jak ją zawęzić.
+- **Katalog roboczy** `C:\ProgramData\AdminUpdater` (tylko SYSTEM i Administratorzy, sprawdzany przed każdym użyciem): paczki zadań, wyniki, zaszyfrowane poświadczenia gości i skrypt `adminupdater-guestcred.ps1`.
 
-1. **Jeden wpis klucza panelu** w `C:\ProgramData\ssh\administrators_authorized_keys` (wbudowany w Windows serwer OpenSSH). Wpis ma ograniczenie do adresu panelu (`from=`, wymagane) i **wymuszone polecenie**: tym kluczem nie da się otworzyć konsoli — można tylko uruchomić bramkę. W tym samym wpisie zapisane są **ustawienia hosta** (zgody i limity) i **skrót SHA-256 zatwierdzonej wersji bramki**.
-2. **Reguła zapory** `AdminUpdater-SSH-In` — port 22 tylko z adresu panelu. Wbudowanej reguły OpenSSH skrypt nie zmienia; jeśli wpuszcza wszystkich, wypisze ostrzeżenie z gotowym poleceniem, jak ją zawęzić.
-3. **Katalog roboczy** `C:\ProgramData\AdminUpdater` — właściciel Administratorzy, dostęp tylko SYSTEM i Administratorzy, sprawdzany przed każdym użyciem (obce pliki, dowiązania i złe uprawnienia są usuwane albo poprawiane). W nim: paczki zadań i wyniki, znaczniki stanu (np. podniesiony RAM), zaszyfrowane poświadczenia gości i **skrypt poświadczeń gości** `adminupdater-guestcred.ps1`.
+Dlaczego bramka: panel z pełnym dostępem administratora byłby kluczem do całej floty. Tu to **host** decyduje, jakie punkty kontrolne powstają, ile RAM dodać i czy włączać maszyny; przejęty panel nie wyjdzie poza te granice.
 
-**Bramka** (`adminupdater-gate.ps1`) **nie leży na dysku hosta jako program**: panel przesyła ją przy każdym połączeniu, a mały starter z wpisu klucza liczy jej SHA-256 i uruchamia ją **tylko**, gdy skrót zgadza się z zatwierdzonym. Zmieniony kod (np. po przejęciu panelu) zostanie odrzucony. Nowa wersja bramki działa dopiero po **„Zatwierdź wersję”**, czyli ponownym uruchomieniu skryptu instalacyjnego hosta przez jego administratora — skrypt wypisuje wtedy różnice w ustawieniach.
+## Dodanie hosta
 
-**Dlaczego bramka, a nie zwykłe polecenia administratora?** Panel z pełnym dostępem administratora do hostów byłby kluczem do całej floty. Bramka jest wąskim gardłem: to **host** decyduje, jakie migawki tworzyć, ile RAM dodać, czy włączać maszyny — i wykonuje wyłącznie zatwierdzony kod. Przejęty panel nie wyjdzie poza te granice (NIS2: najmniejsze uprawnienia, kontrola zmian).
+1. Włącz OpenSSH (kreator pokazuje linię PowerShella, z zaporą dla wszystkich profili).
+2. Infrastruktura → **Dodaj host Hyper-V**: adres, konto administratora (`Administrator` albo `DOMENA\admin`).
+3. Porównaj odcisk klucza hosta: `ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub`.
+4. Wpuść panel:
 
-### Dodanie hosta i dostarczenie skryptu instalacyjnego
+| Sposób | Jak |
+|---|---|
+| **Hasło administratora** | Użyte raz, nigdzie niezapisane. |
+| **Komenda** | Jedna linia do PowerShella jako Administrator; pobiera skrypt jednorazowym odnośnikiem (30 min, 3 użycia), sprawdza go i uruchamia. |
+| **Skrypt** | Pobierz i uruchom samodzielnie. |
 
-1. Infrastruktura → **Dodaj host Hyper-V** → adres, konto administratora (domyślnie `Administrator`).
-2. Porównaj odcisk klucza hosta: `ssh-keygen -lf $env:ProgramData\ssh\ssh_host_ed25519_key.pub` — panel przypina go i nie połączy się z innym serwerem.
-3. Wpuść panel jednym z trzech sposobów (w każdym skrypt powstaje w panelu z podpisanej paczki) — opisanych niżej.
+Skrypt sprawdza uprawnienia administratora i Hyper-V, nie pójdzie dalej bez ograniczenia do adresu panelu, włącza OpenSSH, zapisuje wpis klucza (zachowując dotychczasowe ustawienia i wypisując zmiany), ustawia regułę zapory i wypisuje polecenie do zapisania poświadczeń gości.
 
-- **Hasło administratora** — użyte raz, nigdzie nie zapisane (przez prywatny potok do `sshpass`, nie w wierszu poleceń). Skrypt idzie przez standardowe wejście jako jedna linia base64; w wierszu poleceń jest tylko mały odbiornik, więc nie ma limitu długości.
-- **Komenda** — jedna linia do wklejenia w PowerShellu jako Administrator: pobiera skrypt z panelu jednorazowym odnośnikiem (30 min, 3 użycia), sprawdza jego SHA-256 i dopiero wtedy uruchamia.
-- **Skrypt** — plik do pobrania i uruchomienia samodzielnie.
+Każdy host Hyper-V to osobna grupa. Strona **Hosty Hyper-V** pokazuje wersję Windows Server, oczekujące aktualizacje Windows hosta, wymagany restart, liczbę maszyn i połączenie.
 
-Skrypt instalacyjny: sprawdza uprawnienia administratora i obecność Hyper-V; **najpierw** sprawdza ograniczenie adresu (bez `from=` odmawia, zanim cokolwiek zainstaluje); włącza OpenSSH; zapisuje wpis klucza (zachowując dotychczasowe `from=` i ustawienia hosta, wypisując zmiany); ustawia regułę zapory; zapisuje `adminupdater-guestcred.ps1` do katalogu roboczego (po sprawdzeniu SHA-256) i wypisuje polecenie do zapisania poświadczeń gości.
+## Maszyny i punkty kontrolne
 
-### Jak panel rozmawia z hostem
+- Każda maszyna dostaje stały **6-cyfrowy numer** (taki sam na każdym węźle klastra). Tagi to słowa `#tag` w **notatkach** maszyny (np. `#au`).
+- Punkty kontrolne **Production** (VSS w Windows, zamrożenie systemu plików w Linuksie); **Standard** tylko gdy host na to pozwala, gość nie ma VSS i wiadomo, że to nie kontroler domeny.
+- Panel rusza tylko swoje punkty kontrolne, w limitach hosta ([Ustawienia hosta](#ustawienia-hosta)).
+- Na paczkę: do 50 zadań z punktami kontrolnymi, do 3 aktualizacji gości; jedna paczka naraz na host.
 
-- Każde wywołanie to osobne połączenie SSH kluczem panelu do przypiętego klucza hosta. Starter z wpisu czyta przesłaną bramkę, sprawdza skrót i uruchamia ją z ustawieniami z wpisu (panel nie może ich zmienić).
-- Krótkie polecenia (`hello`, inwentarz, wyniki) odpowiadają od razu. **Paczki zadań** (migawki, sprawdzenia, aktualizacje — mogą trwać godzinami) host zapisuje w katalogu roboczym i wykonuje jako jednorazowe **zadanie Harmonogramu** (SYSTEM, limit 24 h); starter zadania ponownie sprawdza skrót kodu. Przerwane połączenie niczego nie psuje.
-- Panel odbiera wyniki i potwierdza je (`ack`) — tylko paczki, które sam wysłał. Wyniki mają limit rozmiaru; teksty z gościa są przycinane.
-- Limity na paczkę: do 50 zadań tworzących migawki, do 3 aktualizacji gości; jedna paczka naraz na hoście.
+## Aktualizacja gościa Windows
 
-### Maszyny, numery i tagi
+1. **Warunki:** maszyna działa, jest na tym węźle, a host ma jej poświadczenia — inaczej zadanie jest pomijane z wyjaśnieniem.
+2. **Sprawdzenie gościa** przez PowerShell Direct (bez sieci): czas startu, oczekujący restart, czy to kontroler domeny, kluczowe usługi; Heartbeat musi być OK. Brak odpowiedzi = koniec bez zmian.
+3. **Kontroler domeny:** aktualizowany, ale **nigdy** cofany automatycznie (ryzyko USN rollback); nieznany stan liczy się jak kontroler.
+4. **Punkt kontrolny Production**; gdy się nie uda, aktualizacja nie rusza.
+5. **Więcej RAM** (jeśli włączone): w granicach `ram_boost_max_mb`, z rezerwą hosta co najmniej `ram_boost_host_reserve_mb` albo 10% RAM hosta; za mało miejsca = mniej albo wcale.
+6. Najpierw **zaległy restart** z poprzedniej aktualizacji.
+7. **Instalacja** przez Windows Update w gościu (wszystkie albo tylko bezpieczeństwa, limit 6 h). Brak wyniku w czasie = „niepotwierdzone” (bez cofania — patrzy człowiek).
+8. **Restart**, gdy wymagany i dozwolony, z czekaniem do `guest_reboot_wait_min` (60 min); gość musi wrócić z nowym czasem startu.
+9. **Test działania:** Heartbeat; opcjonalnie port TCP (np. 443, 3389, 5985); brak oczekującego restartu; kluczowe usługi (kontroler: NTDS, Netlogon, KDC, W32Time, udziały SYSVOL/NETLOGON; DNS, DHCP, jeśli są). Do 6 prób co 30 s.
+10. **Potem:** ponowne sprawdzenie oczekujących; **RAM wraca** (zawsze, także po błędzie).
+11. **Przy błędzie:** powrót do punktu kontrolnego, jeśli polityka tak mówi i to nie kontroler; wynik „cofnięto”, „błąd” albo „błąd cofania”.
 
-- Maszyny Hyper-V mają GUID; panel nadaje im stały **6-cyfrowy numer** wyliczony z GUID (taki sam na każdym węźle klastra). Każde zadanie niesie też GUID — host odrzuci zadanie, jeśli numer wskazywałby inną maszynę.
-- Tagi to słowa `#tag` w **notatkach** maszyny (np. `#au`), widoczne przy maszynie w panelu.
-- Panel rozpoznaje swój kontener i repliki po adresie MAC.
+Każdy krok jest w wyniku, przebieg w Zdarzeniach i audycie. **Linux na Hyper-V:** punkty kontrolne i inwentarz działają; aktualizacje wewnątrz gościa przyjdą później — do tego czasu zadania są pomijane z wyjaśnieniem.
 
-### Migawki (punkty kontrolne)
+## Poświadczenia gościa
 
-- **Production** — spójny (VSS w Windows, zamrożenie systemu plików w Linuksie) albo żaden. Zwykły (Standard) tylko gdy host na to pozwala (`allow_standard_checkpoint`), gość nie ma VSS i wiadomo, że to nie kontroler domeny.
-- Panel rusza tylko swoje punkty (prefiksy `snapshot_prefixes`, domyślnie `preupd,auto`). Rotacja: przy `max_managed_snapshots` (domyślnie 10) najstarszy własny punkt jest usuwany. Między punktami jednej maszyny musi minąć `snapshot_min_interval_min` (domyślnie 5 min) — host odrzuci zadanie wcześniej (ochrona przed zalaniem).
+PowerShell Direct wymaga konta administratora **w gościu**. Panel nigdy go nie widzi — zapisuje je administrator hosta, na hoście:
 
-### Aktualizacja gościa Windows — krok po kroku
+- `& 'C:\ProgramData\AdminUpdater\adminupdater-guestcred.ps1' -Action Set -VM web01` — tylko **lokalny** administrator gościa (`.\Administrator`); konta domenowe są odrzucane; dla kontrolera domeny dodaj `-DomainController` (dedykowane konto, długie hasło).
+- `-Action Test -VM web01`, `-Action List`, `-Action Remove -VM web01`.
 
-1. **Warunki**: maszyna działa, jest na tym węźle (PowerShell Direct działa lokalnie), host ma jej poświadczenia — inaczej zadanie jest pomijane z wyjaśnieniem.
-2. **Sprawdzenie gościa** przez PowerShell Direct (bez sieci, przez magistralę Hyper-V): czas startu, oczekujący restart, czy to kontroler domeny, kluczowe usługi. Brak odpowiedzi = koniec bez zmian. Usługa Heartbeat musi zgłaszać OK.
-3. **Kontroler domeny**: aktualizacja tak, ale **nigdy** automatyczne cofanie (ryzyko USN rollback); nieznany stan traktowany jak kontroler.
-4. **Punkt kontrolny przed aktualizacją** (Production). Gdy nie wyjdzie — aktualizacja się nie zaczyna.
-5. **Więcej RAM** na czas aktualizacji (jeśli włączone): Dynamic Memory — podniesienie maksimum; pamięć stała — dodanie w biegu (generacja 2). Host zostawia rezerwę `max(ram_boost_host_reserve_mb, 10% RAM hosta)` i nie przekracza `ram_boost_max_mb`; za mało miejsca = mniej albo wcale. Przed zmianą zapisuje znacznik — po awarii następna paczka przywróci RAM.
-6. **Zaległy restart** z poprzedniej aktualizacji najpierw (inaczej ta sama aktualizacja instalowałaby się w kółko).
-7. **Instalacja**: w gościu powstaje jednorazowe zadanie Harmonogramu (SYSTEM, limit 6 h) z agentem Windows Update; host co 20 s pyta o wynik przez PowerShell Direct. Zakres: wszystkie albo tylko bezpieczeństwa. Brak wyniku w czasie = „niepotwierdzone” (nic nie jest cofane — patrzy człowiek).
-8. **Restart**, gdy wymagany (i dozwolony w polityce maszyny) — cierpliwie, do `guest_reboot_wait_min` (domyślnie 60 min), bo po dużej aktualizacji Windows długo „pracuje nad aktualizacjami”. Gość musi wrócić z **nowym czasem startu**.
-9. **Test działania**: Heartbeat w zadanym czasie; opcjonalnie port TCP (np. 443, 3389, 5985); brak oczekującego restartu; kluczowe usługi uruchomione (kontroler domeny: NTDS, Netlogon, KDC, W32Time i udziały SYSVOL/NETLOGON; także DNS, DHCP, jeśli są). Do 6 prób co 30 s — usługi potrzebują chwili po starcie.
-10. **Po aktualizacji**: ponowne sprawdzenie, co jeszcze czeka; **RAM wraca** do poprzedniej wartości (zawsze, także po błędzie).
-11. **Przy błędzie**: powrót do punktu kontrolnego, jeśli polityka maszyny tak mówi i to nie kontroler domeny; wynik: „cofnięto”, „błąd” albo „błąd cofania”.
+Hasło jest szyfrowane na hoście, związane z maszyną, czytelne tylko dla SYSTEM i Administratorów i nigdy nie przechodzi przez parametry poleceń (nie trafia do dzienników PowerShella ani SIEM).
 
-Każdy krok trafia do wyniku (z końcówką dziennika), a całość do zdarzeń i dziennika audytu panelu.
+## Ustawienia hosta
 
-### Poświadczenia gościa (Windows)
+Oprócz [wspólnych ustawień hosta](PL-Infrastruktura-hosty-i-lokalizacje.md#ustawienia-hosta):
 
-Do PowerShell Direct host potrzebuje konta administratora **w gościu**. Panel nigdy go nie widzi — zapisuje je administrator hosta, **na hoście**, skryptem, który skrypt instalacyjny umieścił w katalogu roboczym:
+| Ustawienie | Domyślnie | Znaczenie |
+|---|---|---|
+| `allow_standard_checkpoint` | off | Zezwala na punkty kontrolne Standard (zob. wyżej). |
+| `ram_boost_max_mb` | 8192 | Najwięcej RAM dodawanego na aktualizację; 0 = bez dodawania. |
+| `ram_boost_host_reserve_mb` | 2048 | RAM, który host zawsze zostawia (minimum). |
+| `guest_reboot_wait_min` | 60 | Jak długo czekać na restart gościa. |
 
-- `& 'C:\ProgramData\AdminUpdater\adminupdater-guestcred.ps1' -Action Set -VM web01` — zapyta o konto: tylko **lokalny** administrator gościa (`.\Administrator`); konta domenowe są odrzucane, dla kontrolera domeny przełącznik `-DomainController` (dedykowane konto, długie hasło).
-- `-Action Test -VM web01` (próba logowania PowerShell Direct), `-Action List`, `-Action Remove -VM web01`.
+Zmieniasz je w panelu i zatwierdzasz skryptem hosta (wypisuje „było → będzie”) albo `adminupdater host-script --set klucz=wartość`.
 
-Hasło jest szyfrowane **DPAPI kluczem komputera**, osobno od nazwy konta, powiązane z GUID maszyny; plik czytelny tylko dla SYSTEM i Administratorów. Hasło nie przechodzi przez parametry poleceń, więc nie trafia do dzienników PowerShella ani SIEM. Skrypt jest w UTF-8 z BOM (Windows PowerShell 5.1 czyta go poprawnie) i jest aktualizowany przy każdym „Zatwierdź wersję”.
+## Odłączenie hosta
 
-### Ustawienia hosta (w jego wpisie klucza)
+Infrastruktura → usuń host (usuwa dokładnie wpis klucza panelu). Na hoście możesz usunąć `C:\ProgramData\AdminUpdater` i regułę `AdminUpdater-SSH-In`. Nic więcej nie zostaje.
 
-- `allowed_ctids` — `*` (wszystkie maszyny) dla hostów dodanych od 0.4.4; o tym, które maszyny są aktualizowane, decydujesz w panelu. Starszy host może mieć jeszcze listę numerów albo `tag:nazwa` — Infrastruktura → „Zezwól na wszystkie maszyny…” ją znosi.
-- `snapshot_prefixes` (preupd,auto), `max_managed_snapshots` (10), `snapshot_min_interval_min` (5), `allow_standard_checkpoint` (off).
-- `ram_boost_max_mb` (8192; 0 = bez podnoszenia RAM), `ram_boost_host_reserve_mb` (2048, minimum), `guest_reboot_wait_min` (60).
-
-Zmieniasz je w panelu i zatwierdzasz skryptem na hoście (wypisuje „było → będzie”) albo z konsoli panelu: `adminupdater host-script --set klucz=wartość`.
-
-### Odłączenie hosta
-
-Infrastruktura → usuń host (polecenie `revoke` usuwa dokładnie wpis panelu), a na hoście ewentualnie katalog `C:\ProgramData\AdminUpdater` i reguła `AdminUpdater-SSH-In`. Nic więcej nie zostaje.
-
-### Linux na Hyper-V
-
-Migawki i inwentarz działają; aktualizacja wewnątrz gościa Linux (przez SSH w gościu) — w kolejnej wersji, do tego czasu zadania są pomijane z wyjaśnieniem.
+**Zobacz też:** [Infrastruktura](PL-Infrastruktura-hosty-i-lokalizacje.md) · [Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md) · [Przebieg aktualizacji](PL-Przebieg-aktualizacji.md)
 
 ---
-← [Aktualizacja i restart hostów](PL-Aktualizacja-i-restart-hostow.md) · [Spis treści](PL-Start.md) · [Panel i jego repliki](PL-Panel-i-jego-repliki.md) →
+[Spis treści](PL-Start.md)

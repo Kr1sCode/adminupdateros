@@ -1,29 +1,52 @@
-# Powiadomienia
+# Powiadomienia i raport okresowy
 
-Panel wysyła e-maile **sam**, przez serwer SMTP ustawiony w panelu (menu **Powiadomienia**, administratorzy). Hosty niczego nie wysyłają i nie potrzebują konfiguracji poczty (od wersji 0.5.4).
+Panel wysyła e-maile **sam** przez Twój serwer SMTP — wyniki zadań, zdarzenia i okresowy raport PDF (Ustawienia → **Powiadomienia**, administratorzy); hosty niczego nie wysyłają.
 
-### Serwer poczty (SMTP)
+## Serwer poczty (SMTP)
 
-- **Wysyłanie** włączone / wyłączone.
-- **Serwer** (nazwa albo adres IP) i **port**.
-- **Szyfrowanie**: STARTTLS (587), SSL/TLS (465) albo bez szyfrowania (25). Certyfikat serwera jest sprawdzany.
-- **Login** (puste = bez logowania) i **hasło** — hasło leży w osobnym pliku na zaszyfrowanym dysku panelu i nigdy nie wraca do przeglądarki („bez zmian”, gdy jest ustawione).
-- **Nadawca** (np. `adminupdater@example.com`) i **odbiorcy** po przecinku.
+| Pole | Uwagi |
+|---|---|
+| Wysyłanie | włączone / wyłączone |
+| Serwer, port | nazwa albo adres IP |
+| Szyfrowanie | STARTTLS (587), SSL/TLS (465) albo bez (25); certyfikat serwera jest sprawdzany |
+| Login, hasło | pusty login = bez logowania; hasło zostaje na zaszyfrowanym dysku i nigdy nie wraca do przeglądarki |
+| Nadawca, odbiorcy | odbiorcy po przecinku |
 
-### Co i kiedy wysyłać
+**Wyślij test** zapisuje i od razu wysyła, pokazując odpowiedź serwera SMTP. Poczta wychodzi w tle; wolny serwer SMTP nigdy nie wstrzymuje zadań; nieudane wysyłki trafiają do [dziennika technicznego](PL-Dziennik-techniczny.md). Nieustawiona poczta jest w [Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md).
 
-- **Wyniki zadań**: tylko problemy (domyślnie), wszystkie albo nie wysyłaj.
-- **Grupowanie**: jeden e-mail na przebieg (zestawienie całej partii) albo osobny e-mail na maszynę.
-- **Format**: HTML albo tekst.
-- **Zdarzenia** — zaznacz, co chcesz dostawać:
-  - aktualizacje maszyn;
-  - aktualizacja i restart hostów;
-  - pominięte terminy;
-  - migawki (domyślnie wyłączone);
-  - utrata (brak kontaktu przez 15 min; raz na awarię) i powrót połączenia z hostem;
-  - aktualizacja samego panelu (na [AdminUpdaterOS](PL-AdminUpdaterOS.md): e-mail, gdy panel sam się zaktualizował).
+## Co wysyłać
 
-**Wyślij test** zapisuje ustawienia i od razu wysyła e-mail testowy; odpowiedź serwera SMTP (np. odrzucony login) jest pokazywana. E-maile wychodzą w tle — wolny albo martwy serwer SMTP nigdy nie wstrzymuje zadań; nieudana wysyłka trafia do [dziennika technicznego](PL-Dziennik-techniczny.md).
+- **Wyniki zadań:** tylko problemy (domyślnie), wszystkie albo nic; **jeden e-mail na przebieg** albo **na maszynę**; HTML albo tekst.
+- **Zdarzenia** (zaznacz): aktualizacje maszyn · aktualizacja i restart hostów · pominięte terminy · migawki (domyślnie wyłączone) · utrata hosta (15 min bez kontaktu, raz na awarię) i powrót · urządzenie samo się zaktualizowało.
+
+## Raport okresowy (PDF)
+
+Ustawienia → Powiadomienia → **Raport okresowy (PDF)**. Tylko administratorzy (zawiera podsumowanie audytu); generowany na urządzeniu.
+
+**Zawartość:**
+
+- podsumowanie floty;
+- maszyny w okresie: grupa, maszyna, pierścień, udane / nieudane aktualizacje, ostatnia udana, oczekujące z liczbą poprawek bezpieczeństwa;
+- co się nie udało albo zostało wstrzymane i dlaczego;
+- oczekujące poprawki bezpieczeństwa;
+- logowania, nieudane logowania, odmowy dostępu, zmiany administracyjne;
+- wynik sprawdzenia spójności dziennika audytu;
+- sekcja **NIS2 art. 21 ust. 2** z dowodami z okresu: (e) obsługa podatności, (c) ciągłość działania, (i)(j) kontrola dostępu i uwierzytelnianie, rejestrowanie zdarzeń.
+
+**Pobierz teraz:** poprzedni miesiąc, ten miesiąc, poprzedni tydzień, ostatnie 30 dni, ostatnie 7 dni.
+
+**Automatyczny e-mail:**
+
+| Ustawienie | Wartości |
+|---|---|
+| Częstotliwość | co miesiąc (dzień 1–28) albo co tydzień (dzień tygodnia), o wybranej godzinie |
+| Odbiorcy | własna lista; puste = odbiorcy powiadomień |
+| Nazwa na raporcie | firma albo klient |
+| Język | polski albo angielski |
+
+**Wyślij teraz e-mailem** sprawdza całą ścieżkę.
+
+**Zobacz też:** [Zdarzenia i Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md) · [Ustawienia](PL-Ustawienia.md) · [Bezpieczeństwo i NIS2](PL-Bezpieczenstwo.md)
 
 ---
-← [Konta, role i logowanie](PL-Konta-role-i-logowanie.md) · [Spis treści](PL-Start.md) · [Ustawienia](PL-Ustawienia.md) →
+[Spis treści](PL-Start.md)

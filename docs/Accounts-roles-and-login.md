@@ -1,55 +1,66 @@
 # Accounts, roles and login
 
-The panel has **one list of accounts** (Settings → **Accounts**). Each account has a **source** — who checks the password — and a **role** — what it may do.
+Settings → **Accounts** holds one list of accounts; each has a **source** (who checks the password) and a **role** (what it may do), and every account signs in with a second factor.
 
-### Account source
+## Account sources
 
-- **Panel account** (local): a password (10+ characters, PBKDF2) and TOTP from any app (Aegis, Google Authenticator…) with 10 one-time recovery codes. The only source without Proxmox — e.g. Hyper-V hosts only and the panel in Docker.
-- **Proxmox account**: the name with its realm exactly as in Proxmox (e.g. `root@pam`, `anna@pve`). The password (and TFA, if set in Proxmox) is checked by the Proxmox host set in the Login policy; the panel stores no password, and that host's certificate is pinned (a password never goes to another server). An account without TFA in Proxmox can have the **panel's TOTP** (with recovery codes) — after the Proxmox password the panel then asks for its code.
+| Source | Password checked by | Second factor |
+|---|---|---|
+| **Panel account** (local) | the panel (10+ characters) | the panel's **TOTP** (Aegis, Google Authenticator…) with 10 one-time recovery codes — always on |
+| **Proxmox account** (e.g. `root@pam`, `anna@pve`) | the Proxmox host set in the login policy; the panel stores no password and pins that host's certificate | Proxmox TFA, or the panel's TOTP if the account has none |
 
-Both sources work side by side — e.g. `root@pam` for daily work and a local spare account for when Proxmox is unreachable.
+Both work side by side, e.g. `root@pam` daily and a local spare account for when Proxmox is down.
 
-### Roles
+## Roles
 
-- **Administrator** — everything: settings, accounts, host access, schedules.
-- **Operator** — update checks, update now, snapshots, acknowledging failures; no settings, accounts, hosts or snapshot purging.
-- **Read only** — the whole panel to look at, no changes (action buttons are hidden).
+| Role | May |
+|---|---|
+| **Administrator** | everything: settings, accounts, hosts, schedules |
+| **Operator** | checks, update now, snapshots, acknowledging failures — no settings, accounts, hosts or snapshot purging |
+| **Read only** | look at everything; action buttons hidden |
 
-Permissions are checked by the server, not just the interface. Everyone, whatever the role, changes their own password and TOTP and manages their own sessions. At least one active administrator always remains.
+The server enforces the roles. Everyone changes their own password and TOTP and manages their own sessions. At least one active administrator always remains.
 
-### Managing accounts (administrator)
+## The first administrator
 
-- **Add account**: source, login, role, and a password for a panel account. The panel shows a **TOTP activation code** once — give it to the person by another channel than the password (in person, by phone). They enter it when setting up TOTP for the first time.
-- In the table: change the role, a new password (panel account), **Reset TOTP** (e.g. after a lost phone — the account is signed out and you get a new activation code), **Activation code** (a new one when the old one expired), disable/enable, delete. A disabled account is signed out at once.
-- Every change of accounts and policy asks for **your** password (and TOTP code) again — a taken-over open session is not enough. Everything is logged (audit).
+Created **in the installer only** (name, password, TOTP checked against the app) — see [AdminUpdaterOS](AdminUpdaterOS.md#install). There is no first-run page and no setup code. A panel without an administrator (e.g. after a factory reset) must be installed again from the `.iso`.
 
-### Login policy (administrator)
+## Managing accounts (administrator)
 
-- **Sign out after idle**: 2 to 100 minutes, **5** by default. A minute before, a countdown window appears in the middle of the screen with a “Stay signed in” button. Only your activity counts (mouse, keyboard) — the panel's automatic refresh does not keep the session, and the session also ends on the server. Working in one tab keeps the other tabs. A session lasts 12 h at most.
-- **TOTP required for administrators and operators**: an account without a second factor can only set up the panel's TOTP (with 10 recovery codes) after signing in — the rest of the panel is locked until then. A Proxmox account with TFA in Proxmox meets the policy with it; a Proxmox account without TFA gets the panel's TOTP. Local accounts (e.g. a Hyper-V-only fleet) **always** have TOTP — any role, whatever this policy says; the first sign-in ends with setting up TOTP and saving the recovery codes. The policy is on by default.
-- **Activation code**: the first setup of a required TOTP needs a one-time activation code (valid 72 h) besides the password — a password alone, e.g. a stolen root@pam password, is not enough to bind someone's phone. The code comes from a panel administrator (when creating the account, resetting its TOTP or with the “Activation code” button), the installer (at the end), the first-run page or the panel console: `adminupdater user enroll NAME`. Before TOTP is set, a session can only set it up (no password change, no sessions list); afterwards it gets a new session id. The app code at sign-in has 3 attempts, then the password again.
-- **Proxmox host for logins**: address and port; when it changes the panel shows the certificate fingerprint to confirm and only then pins it. Empty = no Proxmox accounts.
-- **Audit trail → syslog / SIEM** and **retention** (12–120 months) — see below.
+- **Add account:** source, login, role, a password for a panel account. The panel shows a **TOTP activation code** once — give it to the person by another channel than the password.
+- In the table: change role, new password, **Reset TOTP** (signs the account out, gives a new activation code), **Activation code** (a new one when expired), disable/enable (disabling signs out at once), delete.
+- Every account or policy change asks for **your** password and TOTP code again. Everything is in the audit trail.
 
-### My account and sessions
+## Login policy (administrator)
 
-- Settings → Accounts → **My account**: change the password, turn TOTP on (you get 10 recovery codes — shown once), new codes, move TOTP to a new phone (a mandatory TOTP cannot be turned off; after losing the phone use a recovery code or ask an administrator to reset it — you then set it up at the next sign-in).
-- Lost phone: at login type a recovery code instead of 6 digits; each works once.
-- **Sessions**: where and when you are signed in (address, browser, last activity); end any of them or “Sign out my other sessions”. An administrator sees every account's sessions.
+- **Sign out after idle:** 2–100 minutes, **5** by default; a countdown with “Stay signed in” a minute before. Only your own mouse and keyboard count. A session lasts 12 h at most.
+- **TOTP required for administrators and operators** (on by default): an account without a second factor can only set up TOTP until it does. Local accounts always have TOTP.
+- **Activation code:** the first TOTP setup needs a one-time code (72 h) besides the password, so a stolen password alone cannot bind a phone. It comes from an administrator, the console (**1 Panel access**) or `adminupdater user enroll NAME`. The app code at sign-in has 3 tries, then the password again.
+- **Proxmox host for logins:** address and port; a change shows the certificate fingerprint to confirm before it is pinned. Empty = no Proxmox accounts.
+- **Audit trail → syslog / SIEM** and **retention** (12–120 months).
 
-### Audit trail
+## My account and sessions
 
-A separate, append-only file; each record holds the hash of the previous one, so changing, inserting or deleting a record breaks the chain. It records: logins (failed and blocked ones too), sign-outs and session expiries, re-authentication, account and policy changes, refusals for missing rights, cross-site requests turned away and every action in the panel. Never trimmed (gzip archives, removed after the retention period); a copy goes to the local syslog and — when set — to a remote server (UDP or TCP). View and chain state: Settings → Accounts → Audit trail; in the container `adminupdater audit verify`.
+- **My account:** change password, set up or move TOTP to a new phone, new recovery codes (shown once). A required TOTP cannot be turned off.
+- **Lost phone:** type a recovery code instead of the 6 digits (each works once), or ask an administrator to reset TOTP.
+- **Sessions:** where and when you are signed in; end any, or “Sign out my other sessions”. Administrators see all accounts' sessions.
 
-### Logging in over HTTP
+## Audit trail
 
-Passwords are accepted over HTTPS only (directly or through a trusted proxy); the exception is the appliance itself. Older panels without HTTPS and without a proxy keep working after the update until an administrator switches it in Settings → Connection. Emergency, in the container: `adminupdater tls allow-http on`.
+An append-only log with tamper detection: sign-ins (failed and blocked too), sign-outs and expiries, re-authentication, account and policy changes, refusals, rejected cross-site requests and every panel action. Never trimmed before its retention ends; copied to local syslog and, if set, to a remote server (UDP or TCP). View and integrity: Settings → Accounts → Audit trail, or `adminupdater audit verify`.
 
-### Installing and upgrading
+## Logging in over HTTP
 
-- The first administrator is created on the first-run page with the one-time setup code from the VM console (Panel access); TOTP is required from the start.
-- When updating to 3.5 the old settings become accounts by themselves: allowed Proxmox users (e.g. `root@pam`) → Proxmox accounts with the Administrator role, local accounts → panel accounts with the Administrator role. Nobody loses access.
-- In an emergency: VM console → Panel access (a new password or a new TOTP activation code for an account); with break-glass SSH, as root: `adminupdater user list`, `user add NAME [--role …] [--source local|pve]`, `user passwd`, `user totp-off` (prints a new activation code), `user enroll NAME`, `user role NAME admin`, `user enable`, `auth policy --idle 10 --require-totp off`.
+Passwords are accepted over HTTPS only (directly or through a trusted proxy). Older setups without HTTPS keep working until an administrator switches it in Settings → Connection; in an emergency `adminupdater tls allow-http on` over break-glass SSH.
+
+## Emergency access
+
+- Console → **1 Panel access**: set a new password or issue a new TOTP activation code for an account.
+- Over break-glass SSH as root: `adminupdater user list`, `user add NAME [--role …] [--source local|pve]`, `user passwd`, `user totp-off` (prints a new activation code), `user enroll NAME`, `user role NAME admin`, `user enable`, `auth policy --idle 10 --require-totp off`.
+
+When updating to 3.5, the old settings became accounts by themselves (allowed Proxmox users and local accounts → Administrator role); nobody lost access.
+
+**See also:** [AdminUpdaterOS](AdminUpdaterOS.md) · [Security and NIS2](Security.md) · [Troubleshooting](Troubleshooting.md)
 
 ---
-← [Infrastructure: hosts and groups](Infrastructure-hosts-and-sites.md) · [Contents](README.md) · [Notifications](Notifications.md) →
+[Contents](README.md)

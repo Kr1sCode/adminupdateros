@@ -1,61 +1,69 @@
 # Kopie zapasowe: Veeam
 
-Hyper-V nie ma własnego harmonogramu kopii, a na Proxmoksie kopie często robi Veeam, nie vzdump. Dlatego panel czyta zadania prosto z serwera **Veeam Backup & Replication** (VBR) — menu **Kopie zapasowe** — i nie układa aktualizacji ani migawek w ich oknach.
+Panel czyta zadania serwera **Veeam Backup & Replication** (VBR) — menu **Kopie zapasowe** — i nie układa aktualizacji ani migawek w ich oknach.
 
-### Dwie drogi odczytu serwera VBR
+## Dwie drogi odczytu serwera VBR
 
-**PowerShell przez SSH** (zalecana) — działa w **każdej wersji, także w Community Edition**.
+| Droga | Wersje | Konto |
+|---|---|---|
+| **PowerShell przez SSH** (zalecana) | każda wersja, także Community Edition | jednorazowy skrypt bramki; potem klucz tylko do odczytu |
+| **REST API** (port 9419) | VBR 12/13 (także Veeam Software Appliance 13), tylko licencja płatna lub próbna — Community Edition odpowiada „License restrictions apply” | konto Veeama z rolą **Backup Viewer** |
 
-- Kopie zapasowe → „Dodaj serwer Veeam” → *PowerShell przez SSH*: adres, konto Windows (administrator serwera Veeam), „Pobierz” klucz SSH hosta i porównaj jego odcisk z serwerem (`ssh-keygen -lf C:\ProgramData\ssh\ssh_host_ed25519_key.pub`).
-- „Pokaż komendę do wklejenia” i uruchom ją **raz** na serwerze VBR, w PowerShellu **jako Administrator**. Komenda w razie potrzeby włącza wbudowany serwer OpenSSH, zapisuje skrypt tylko do odczytu w `C:\ProgramData\AdminUpdater` (ze sprawdzeniem SHA-256, dostęp tylko Administratorzy i SYSTEM) i dodaje **jeden** wpis dla **osobnego klucza SSH panelu do Veeama**: ten klucz może uruchomić wyłącznie skrypt odczytu (bez powłoki, bez przekierowań) i tylko z adresu panelu, gdy jest ustawiony w Infrastruktura → „Ogranicz do adresu panelu” (bez niego okno ostrzega, że klucz działałby z każdego adresu).
-- Skrypt wypisuje zadania, harmonogramy, łańcuchy „po zadaniu”, obiekty, sesje i trwające zadania; w Veeamie niczego nie zmienia.
+## PowerShell przez SSH
 
-**REST API** (port 9419) — VBR 12 lub 13 (także Veeam Software Appliance 13), tylko z **licencją płatną lub próbną**. Community Edition blokuje REST API i odpowiada „License restrictions apply”.
+Kopie zapasowe → **Dodaj serwer Veeam** → *PowerShell przez SSH*:
 
-- Wystarczy konto Veeama z rolą **Backup Viewer** — może czytać, niczego nie zmieni. Poza logowaniem panel wysyła wyłącznie zapytania GET.
-- „Pobierz” odcisk certyfikatu (SHA-256) i porównaj go z certyfikatem w konsoli Veeama (albo w przeglądarce pod `https://<adres>:9419`). Panel ufa tylko temu przypiętemu odciskowi.
-- Hasło zostaje na zaszyfrowanym dysku danych urządzenia i nigdy nie wraca do przeglądarki.
+1. **Adres panelu** — wykryty z trasy do serwera VBR; zmień go, jeśli po drodze jest NAT.
+2. **„Utwórz skrypt bramki”** — wklej go **raz** do PowerShella **jako Administrator** na serwerze VBR.
+3. **„Pobierz”** klucz SSH hosta i porównaj go z odciskiem wypisanym przez skrypt.
 
-### Odczyt
+Co robi skrypt — każdy krok wypisuje `[ OK ]` albo `[FAIL]` z powodem:
 
-Pełny odczyt co 15 minut (do zmiany, 5–1440 min; historia sesji 7–120 dni, domyślnie 30), stan „co trwa teraz” co 1–2 minuty. Zakładka Źródła: stan, ostatni odczyt i akcje **Testuj**, **Odczytaj teraz**, **Ustawienia…**, **Wstrzymaj / Wznów**, **Usuń źródło**.
+- sprawdza uprawnienia Administratora i moduł PowerShell Veeama (Windows PowerShell albo PowerShell 7);
+- zapisuje **kolektor tylko do odczytu** w `C:\ProgramData\AdminUpdater` (sprawdzony; katalog tylko dla SYSTEM i Administratorów);
+- instaluje **serwer OpenSSH**, jeśli go brak (funkcja Windows; bez Windows Update albo internetu zainstaluj MSI OpenSSH-Win64 z [github.com/PowerShell/Win32-OpenSSH](https://github.com/PowerShell/Win32-OpenSSH)). Świeżo zainstalowany sshd przyjmuje tylko klucze, bez haseł i przekierowań; istniejący sshd zostaje bez zmian;
+- dodaje regułę zapory **`AdminUpdater-Veeam-SSH`**: TCP 22 tylko z adresu panelu (ogólna reguła OpenSSH jest wyłączana tylko wtedy, gdy sshd zainstalowano teraz);
+- dodaje **jeden** wpis `authorized_keys` `adminupdater-veeam`: może uruchomić tylko kolektor, bez powłoki, przekierowań i terminala, tylko z adresu panelu;
+- na końcu robi próbny odczyt (liczba zadań) i wypisuje odcisk klucza hosta.
 
-Zakładka **Dziennik komunikacji** wypisuje każde zapytanie do serwerów Veeam: czas, zapytanie, kod HTTP, czas odpowiedzi, błąd. Hasła ani tokeny nie są zapisywane.
+Kolektor niczego w Veeamie nie zmienia. **Cofnięcie**, w PowerShellu jako Administrator:
 
-### Zadania stają się oknami tygodnia
+```powershell
+Remove-NetFirewallRule -Name AdminUpdater-Veeam-SSH
+# usuń linię 'adminupdater-veeam' z C:\ProgramData\ssh\administrators_authorized_keys
+Remove-Item -Recurse C:\ProgramData\AdminUpdater
+```
 
-- Z **harmonogramu** zadania (codziennie, dni tygodnia, miesięcznie, co N godzin albo dni, ciągle).
-- Z łańcucha **„po zadaniu X”**: okno zaczyna się tam, gdzie kończą się przebiegi X.
-- Gdy harmonogramu nie da się odczytać: **z historii sesji**.
-- **Długość** = 90. percentyl (p90) prawdziwych przebiegów z ostatnich 30 dni **+ 10 minut**; zadanie, którego nigdy nie widziano w działaniu, liczy się jako godzina.
-- Godziny są przeliczane ze strefy czasowej serwera VBR na strefę panelu.
+## REST API
 
-### Co blokuje okno (zakres dla każdego zadania)
+- **„Pobierz”** odcisk certyfikatu i porównaj go z konsolą Veeama (albo `https://<adres>:9419` w przeglądarce); panel ufa tylko temu certyfikatowi.
+- Panel tylko czyta. Hasło zostaje na zaszyfrowanym dysku urządzenia i nigdy nie wraca do przeglądarki.
 
-Zakładka Zadania, ostatnia kolumna:
+## Odczyt
 
-- **maszyny z zadania** — domyślnie dla kopii, replik i zadań agentów: czekają tylko aktualizacje i migawki tych maszyn;
-- **wszystko w lokalizacji** — w oknie zadania nic nie rusza w grupach hostów, na których są maszyny z zadania (jak okno vzdump);
-- **nic — tylko podgląd** — domyślnie dla kopii kopii, które czytają tylko repozytorium.
+- Pełny odczyt co **15 minut** (do zmiany, 5–1440 min; historia sesji 7–120 dni, domyślnie 30); „co trwa teraz” co **1–2 minuty**.
+- Zakładka **Źródła**: stan, ostatni odczyt; **Testuj**, **Odczytaj teraz**, **Ustawienia…**, **Wstrzymaj / Wznów**, **Usuń źródło**. Źródło, które przestało odpowiadać, trafia do [Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md).
+- Zakładka **Dziennik komunikacji**: każde zapytanie — czas, zapytanie, kod, czas trwania, błąd. Bez haseł i tokenów.
 
-### Dopasowanie maszyn
+## Zadania stają się oknami tygodnia
 
-Zakładka Dopasowanie maszyn: obiekty Veeama są dopasowywane do maszyn panelu — **Hyper-V** po identyfikatorze maszyny (VMId), **Proxmox** po numerze VMID, inaczej po **nazwie** i hoście.
+- Z harmonogramu zadania (codziennie, dni tygodnia, miesięcznie, co N godzin albo dni, ciągle), z łańcucha **„po zadaniu X”** albo z historii sesji.
+- **Długość** = 90. percentyl przebiegów z ostatnich 30 dni **+ 10 minut**; zadanie nigdy niewidziane w działaniu liczy się jako godzina. Godziny są przeliczane na strefę panelu.
+- **Zakres** (zakładka Zadania, ostatnia kolumna): **maszyny z zadania** (domyślnie dla kopii, replik, zadań agentów) · **wszystko w lokalizacji** (w tych grupach hostów nic nie rusza) · **nic — tylko podgląd** (domyślnie dla kopii kopii).
 
-- Pewne dopasowanie działa od razu. Dopasowanie **tylko po nazwie** czeka na **„Potwierdź”** — do tego czasu i tak chroni maszynę (odłożona aktualizacja jest bezpieczniejsza niż kolizja z kopią).
-- Obiekt można ręcznie **przypiąć** do innej maszyny albo oznaczyć jako **„nie nasza maszyna”**. „Dopasowanie automatyczne” cofa ręczny wybór.
+## Dopasowanie maszyn
 
-### Tuż przed startem
+- Hyper-V po identyfikatorze maszyny, Proxmox po VMID, inaczej po **nazwie** i hoście.
+- Pewne dopasowanie działa od razu; dopasowanie **tylko po nazwie** czeka na **„Potwierdź”**, ale do tego czasu i tak chroni maszynę.
+- Obiekt można ręcznie **przypiąć** do innej maszyny albo oznaczyć jako **„nie nasza maszyna”**; „Dopasowanie automatyczne” to cofa.
 
-Panel sprawdza stan na żywo: jeśli sesja Veeama pracuje akurat na tej maszynie (np. kopia trwa dłużej niż zwykle), aktualizacja **czeka**, a w Zdarzeniach pojawia się „aktualizacja odłożona do końca kopii”. Zakładka **Teraz** pokazuje trwające sesje i przetwarzane maszyny.
+## Tuż przed startem
 
-### Na wykresie tygodnia
+Jeśli sesja Veeama pracuje akurat na tej maszynie, aktualizacja **czeka** (Zdarzenia: „aktualizacja odłożona do końca kopii”). Zakładka **Teraz** pokazuje trwające sesje. Na [wykresie tygodnia](PL-Plan-tygodnia-i-planer.md) okna Veeama są zielone.
 
-Harmonogram pokazuje okna Veeama **na zielono**. Zaplanowaną aktualizację, która koliduje z oknem jej maszyny, panel wypisuje nad wykresem; planer układa nowe terminy poza tymi oknami.
+Jeszcze nie: **zadania na taśmę**.
 
-### Jeszcze nie
-
-**Zadania na taśmę** nie są jeszcze odczytywane.
+**Zobacz też:** [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md) · [Hosty Hyper-V](PL-Hosty-Hyper-V.md) · [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md)
 
 ---
-← [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md) · [Spis treści](PL-Start.md) · [Przebieg aktualizacji](PL-Przebieg-aktualizacji.md) →
+[Spis treści](PL-Start.md)

@@ -89,7 +89,7 @@ Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/rele
 - Ustawienia → Wersja: instalacja nowej wersji systemu z panelu (do 0.5.0; od 0.5.1 automatycznie).
 
 ## 0.4.4 — 2026-12-17
-- **Bez białej listy hosta**: nowy host pozwala panelowi sięgnąć do wszystkich swoich maszyn; o tym, które są aktualizowane, decydujesz tylko w panelu. Starsze hosty pokazują jednorazowe „Zezwól na wszystkie maszyny…”. Zob. [Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md).
+- **Bez białej listy hosta**: nowy host pozwala panelowi sięgnąć do wszystkich swoich maszyn; o tym, które są aktualizowane, decydujesz tylko w panelu. Starsze hosty pokazują jednorazowe „Zezwól na wszystkie maszyny…”. Zob. [Biała lista hosta (usunięta)](PL-Rozwiazywanie-problemow.md).
 - Kreator **Pierwsze kroki** po pierwszym zalogowaniu (host, maszyny, okno serwisowe z ułożonym harmonogramem, licencja); „Uruchom kreator ponownie” w Ustawieniach.
 - Dodanie hosta: jasne potwierdzenie „dodany i połączony”; host, który wymaga kodu TOTP, od razu kończy się jasnym komunikatem.
 - Instalator: sieć (statyczna albo DHCP) i pierwszy administrator z TOTP jako kodem QR. Konsola: zablokowana hasłem administratora + TOTP (albo kluczem odzyskiwania dysku), wylogowanie po 5 minutach bezczynności; osobna pozycja „Serwery DNS”.

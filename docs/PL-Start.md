@@ -1,46 +1,43 @@
-# adminupdater — wiki po polsku
+# adminupdater — dokumentacja po polsku
 
-**Aktualizacje według harmonogramu dla całej floty Proxmoksa i Hyper-V** — LXC i QEMU (Linux i Windows), maszyny Hyper-V — z jednego panelu: migawka przed, test działania po, powrót przy błędzie, planer omijający kopie zapasowe. Na hostach nic nie jest instalowane.
+**Aktualizacje według harmonogramu dla całej floty Proxmoksa i Hyper-V** — LXC i QEMU (Linux i Windows), maszyny Hyper-V — z jednego panelu na zamkniętym urządzeniu AdminUpdaterOS: migawka przed, test działania po, powrót przy błędzie, pierścienie aktualizacji, planer omijający kopie zapasowe. Na hostach nic nie jest instalowane.
 
 > English: **[Contents](README.md)**
 
-## Wdrożenie
+Strona **Pomoc → Dokumentacja** w panelu prowadzi do tych rozdziałów; **Pierwsze kroki** i **Rozwiązywanie problemów** są też w samym panelu, dostępne bez internetu.
 
-- [Instalacja i wdrożenie](PL-Instalacja.md) — plik .iso AdminUpdaterOS, dodawanie hostów, HTTPS, aktualizacja, usuwanie
-- [AdminUpdaterOS](PL-AdminUpdaterOS.md) — panel jako zamknięta maszyna wirtualna, która sama się aktualizuje (Proxmox, Hyper-V)
+## 1. Start
 
-## Dokumentacja
+- [Czym jest adminupdater](PL-Czym-jest-adminupdater.md) — funkcje i zasada działania
+- [AdminUpdaterOS: instalacja i konsola](PL-AdminUpdaterOS.md) — wymagania, instalator, pierwszy start, menu konsoli, wiersz poleceń
+- [Pierwsze kroki](PL-Pierwsze-kroki.md) — kreator Pierwsze kroki
 
-Te same rozdziały są wbudowane w panel (Pomoc → Dokumentacja).
+## 2. Codzienna praca
 
-- [Czym jest adminupdater](PL-Czym-jest-adminupdater.md)
-- [Jak to działa](PL-Jak-to-dziala.md)
-- [Pierwsze kroki](PL-Pierwsze-kroki.md)
-- [Maszyny](PL-Maszyny.md)
-- [Polityka i harmonogram maszyny](PL-Polityka-i-harmonogram-maszyny.md)
-- [Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md) — maszyny wybierasz teraz w panelu
-- [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md)
-- [Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md)
-- [Przebieg aktualizacji](PL-Przebieg-aktualizacji.md)
-- [Migawki](PL-Migawki.md)
-- [Aktualizacja i restart hostów](PL-Aktualizacja-i-restart-hostow.md)
-- [Hosty Hyper-V](PL-Hosty-Hyper-V.md)
-- [Panel i jego repliki](PL-Panel-i-jego-repliki.md)
-- [Infrastruktura: hosty i grupy](PL-Infrastruktura-hosty-i-lokalizacje.md)
-- [Konta, role i logowanie](PL-Konta-role-i-logowanie.md)
-- [Powiadomienia](PL-Powiadomienia.md)
-- [Ustawienia](PL-Ustawienia.md)
-- [Dziennik techniczny](PL-Dziennik-techniczny.md)
+- [Zdarzenia i Wymaga uwagi](PL-Zdarzenia-i-wymaga-uwagi.md) — menu, co wymaga reakcji, lista zdarzeń
+- [Maszyny](PL-Maszyny.md) — tabela, polityka i harmonogram, pierścienie aktualizacji, poprawki bezpieczeństwa
+- [Plan tygodnia i planer](PL-Plan-tygodnia-i-planer.md) — okno serwisowe, planer, restart hostów
+- [Przebieg aktualizacji](PL-Przebieg-aktualizacji.md) — kroki, wycofanie, migawki
+- [Infrastruktura: hosty i grupy](PL-Infrastruktura-hosty-i-lokalizacje.md) — dodawanie hostów Proxmox, ustawienia hosta
+- [Hosty Hyper-V](PL-Hosty-Hyper-V.md) — dodawanie hostów, aktualizacja gości Windows, poświadczenia gości
+- [Kopie zapasowe: Veeam](PL-Kopie-zapasowe-Veeam.md) — zadania VBR jako okna kopii
+- [Powiadomienia i raport okresowy](PL-Powiadomienia.md) — e-mail i raport PDF
+
+## 3. Administracja
+
+- [Ustawienia](PL-Ustawienia.md) — opcje globalne, kopia ustawień
+- [Konta, role i logowanie](PL-Konta-role-i-logowanie.md) — MFA, role, sesje, dziennik audytu
+- [Dziennik techniczny](PL-Dziennik-techniczny.md) — wyszukiwanie, retencja, zgłaszanie błędów
+- [Aktualizacja panelu](PL-Aktualizacja-panelu.md) — urządzenie, które samo się aktualizuje
 - [Licencja i wersje](PL-Licencja.md)
-- [Aktualizacja panelu](PL-Aktualizacja-panelu.md)
-- [Bezpieczeństwo](PL-Bezpieczenstwo.md)
-- [NIS2: środki i analiza ryzyka](PL-NIS2-srodki-i-analiza-ryzyka.md)
-- [Wiersz poleceń](PL-Wiersz-polecen.md)
+
+## 4. Bezpieczeństwo i zgodność
+
+- [Bezpieczeństwo i NIS2](PL-Bezpieczenstwo.md) — zabezpieczenia, art. 21 NIS2, analiza ryzyka
+
+## 5. Pomoc
+
 - [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md)
-
-## Projekt
-
 - [Historia zmian](PL-Historia-zmian.md)
-- [Współpraca, bezpieczeństwo, zasady](Contributing-and-security.md)
-- [Klucze (Keys)](Keys.md) · [Licencja (License)](License.md)
+- [Klucze (Keys)](Keys.md) · [Licencja (License)](License.md) · [Współpraca, bezpieczeństwo, zasady](Contributing-and-security.md)
 - [Wydania](https://github.com/Kr1sCode/adminupdateros/releases) · [README](../README.md)

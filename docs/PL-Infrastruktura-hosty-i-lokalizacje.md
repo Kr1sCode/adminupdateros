@@ -1,41 +1,65 @@
 # Infrastruktura: hosty i grupy
 
-Infrastruktura to lista hostów Proxmox i Hyper-V, którymi panel zarządza po SSH. **Lokalizacji nie ma już czym zarządzać** (od wersji 0.5.2): panel sam grupuje hosty.
+Infrastruktura to lista hostów Proxmox i Hyper-V, którymi panel zarządza po SSH; grupuje je według klastra i przechowuje sposób wejścia oraz ustawienia każdego hosta.
 
-### Grupy
+## Grupy
 
-- Hosty są grupowane **automatycznie według klastra Proxmoksa**: nowy host trafia do własnej grupy, a po pierwszym kontakcie dołącza do grupy pozostałych węzłów swojego klastra (tylko jeśli ten klaster naprawdę ma go na liście węzłów — dwa klastry o tej samej nazwie nie są łączone).
-- **Samodzielny host** (i każdy host Hyper-V) jest osobną grupą.
-- Grupa jest pokazywana pod **nazwą klastra** („klaster …”) albo **nazwą hosta** — w Infrastrukturze, w Maszynach (kolumna „Klaster / host”), w Harmonogramie i gdzie indziej.
-- Każda grupa ma własną numerację maszyn (dwa klastry mogą mieć maszynę 102), polityki, historię i okno serwisowe.
+- Hosty są grupowane **automatycznie według klastra Proxmoksa**: nowy host zaczyna we własnej grupie i po pierwszym kontakcie dołącza do grupy swojego klastra (tylko jeśli klaster naprawdę ma go na liście węzłów — dwa klastry o tej samej nazwie nie są łączone).
+- Samodzielny host i każdy host Hyper-V to osobna grupa.
+- Grupa jest pokazywana pod nazwą klastra albo hosta (Infrastruktura, kolumna „Klaster / host” w Maszynach, Harmonogram).
+- Każda grupa ma własną numerację maszyn, polityki, historię i okno serwisowe.
+- **Puste grupy są ukryte** w przełączniku grup, w Maszynach i w Infrastrukturze. Pierwszy host dowolnej platformy zajmuje pustą grupę domyślną świeżej instalacji (urządzenie z samymi hostami Hyper-V nie pokazuje pustej grupy „AdminUpdaterOS”).
 
-### Dodanie hosta
+## Dodanie hosta
 
-Infrastruktura → **Dodaj host Proxmox** (albo **Dodaj host Hyper-V**). Kreator pyta tylko o **adres** i **sposób wejścia**:
+Infrastruktura → **Dodaj host Proxmox** (Hyper-V: [Hosty Hyper-V](PL-Hosty-Hyper-V.md)).
 
-1. **Adres.** Panel sam pobiera klucz hosta (do 20 s) i pokazuje jego odcisk. Porównaj go z hostem (Proxmox → węzeł → Shell: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) i zaznacz „odcisk się zgadza” — potwierdzasz go **raz**, zanim cokolwiek zostanie wysłane. Gdy pobranie się nie uda: panel łączy się z portem 22 hosta ze swojego adresu, więc routing i zapory po drodze (np. przez VPN) muszą przepuszczać ruch panel → host:22.
+1. **Adres.** Panel pobiera klucz hosta (do 20 s). Porównaj odcisk z hostem (Proxmox → węzeł → Shell: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`) i potwierdź go **raz**. Panel łączy się z portem 22 ze swojego adresu — zapory i VPN po drodze muszą przepuszczać ruch panel → host:22.
 2. **Sposób wejścia:**
-   - **Pobierz i wklej skrypt na hoście** (zalecane) — skopiuj albo pobierz skrypt i wklej go w Proxmox → węzeł → Shell jako root. **Host nie musi widzieć panelu w sieci**; potem panel sam łączy się z hostem po SSH.
-   - **Login i hasło roota** — panel loguje się raz i resztę robi sam; hasło nie jest nigdzie zapisywane. **Nie działa**, gdy SSH hosta wymaga kodu TOTP albo nie przyjmuje hasła. Powtarzane nieudane logowania mogą sprawić, że narzędzia takie jak CrowdSec czy fail2ban **zablokują** adres panelu — w razie wątpliwości użyj skryptu.
-   - **Inne sposoby:** **krótka komenda** — host pobiera skrypt z panelu (jednorazowa, ważna 30 min, ze sprawdzeniem SHA-256; działa tylko, gdy host widzi panel w sieci); **klucz już jest na hoście** — np. kolejny węzeł klastra, w którym `authorized_keys` roota jest wspólny.
-3. **Dodaj host** → „Uruchomione — sprawdź połączenie”. Pierwsza inwentaryzacja i zadania pojawią się w ciągu minuty. W klastrze panel proponuje **pozostałe węzły** i dodaje je jednym kliknięciem.
 
-Aktualizacja i restart samego hosta oraz pozostałe ustawienia hosta są w kreatorze w części **Zaawansowane** (później: Ustawienia… przy hoście).
+   | Sposób | Kiedy |
+   |---|---|
+   | **Pobierz i wklej skrypt na hoście** (zalecane) | Wklej w Proxmox → węzeł → Shell jako root. Host nie musi widzieć panelu. |
+   | **Login i hasło roota** | Użyte raz, nigdzie niezapisywane. Nie działa, gdy SSH wymaga TOTP albo nie przyjmuje hasła; powtarzane błędy mogą zablokować panel (CrowdSec, fail2ban) — wtedy użyj skryptu. |
+   | **Krótka komenda** | Jednorazowa linia (30 min); host pobiera skrypt z panelu, więc musi go widzieć. |
+   | **Klucz już jest** | Np. kolejny węzeł tego samego klastra (`authorized_keys` roota jest wspólny); panel tylko testuje połączenie. |
 
-### Tabela hostów
+3. **Dodaj host** → „Uruchomione — sprawdź połączenie”. Pierwszy inwentarz pojawi się w ciągu minuty; pozostałe węzły klastra panel proponuje dodać jednym kliknięciem.
 
-Kolumny: host, klaster / grupa, adres, węzeł, stan, **Nowe maszyny**, bramka, teraz, klucz hosta. Przycisk **☰** na końcu wiersza nagłówka wybiera kolumny; przeciągnięcie krawędzi kolumny zmienia jej szerokość (zapamiętane w tej przeglądarce, osobno dla każdego użytkownika). Strona **Hosty Proxmox** pokazuje wszystkie hosty naraz; **Hosty Hyper-V** są zawsze w menu.
+## Tabela hostów
 
-- **Nowe maszyny** — co panel robi z maszyną, która pojawi się na tym hoście: od razu do harmonogramu, tylko monitoruj albo **jak w ustawieniach** (Ustawienia → Nowe maszyny). Zmiana działa od razu, bez potwierdzania na hoście.
-- **Zatwierdź wersję** — nowa wersja panelu może przynieść nową bramkę; hosty używają zatwierdzonej, dopóki nie zatwierdzisz nowej.
-- **Ustawienia… → Zaawansowane** — ustawienia zapisane na hoście: włączanie wyłączonych maszyn na czas aktualizacji, dozwolone prefiksy i limity migawek (Hyper-V: najwięcej RAM dla aktualizacji, rezerwa RAM hosta, czas na restart gościa, punkt kontrolny Standard). Puste pole zostawia wartość hosta; zapis wymaga zgody hosta.
-- **Zezwól na wszystkie maszyny…** — tylko dla hostów dodanych przed 0.4.4, które mają jeszcze ograniczenie maszyn ([Biała lista hosta (usunięta)](PL-Biala-lista-hosta.md)).
-- **Test**, **Włącz / Wyłącz**, **Nowy klucz…** (zmieniony klucz hosta blokuje połączenie, dopóki go nie zaakceptujesz), **Wpuść ponownie…** (host zgubił wpis klucza, np. po dołączeniu do klastra).
-- **Usuń z panelu** zdejmuje klucz panelu z hosta (w klastrze dopiero z ostatnim węzłem). Host, który nie odpowiada, można mimo to usunąć z panelu — wtedy usuń wpis ręcznie z `/root/.ssh/authorized_keys`.
+Kolumny: host, klaster / grupa, adres, węzeł, stan, **Nowe maszyny**, bramka, teraz, klucz hosta (☰ wybiera kolumny, przeciągnięcie zmienia szerokość). **Hosty Proxmox** pokazują wszystkie hosty naraz; **Hosty Hyper-V** są zawsze w menu.
 
-### Połączenie panelu z hostami (zaawansowane)
+| Akcja | Co robi |
+|---|---|
+| **Nowe maszyny** | Od razu do harmonogramu, tylko monitoruj albo jak w ustawieniach — dla maszyn, które pojawią się na tym hoście. Działa od razu. |
+| **Zatwierdź wersję** | Nowe wydanie panelu może przynieść nową bramkę; hosty używają zatwierdzonej, dopóki nie zatwierdzisz nowej. |
+| **Ustawienia… → Zaawansowane** | Ustawienia hosta (niżej); zapis wymaga zgody hosta. |
+| **Test**, **Włącz / Wyłącz** | Test połączenia; wstrzymanie albo wznowienie hosta. |
+| **Nowy klucz…** | Zmieniony klucz hosta blokuje połączenie, dopóki go nie zaakceptujesz. |
+| **Wpuść ponownie…** | Host zgubił wpis klucza panelu (np. po dołączeniu do klastra) albo zmienił się adres panelu. |
+| **Zezwól na wszystkie maszyny…** | Tylko dla hostów dodanych przed 0.4.4, które mają jeszcze ograniczenie maszyn ([Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md)). |
+| **Usuń z panelu** | Zdejmuje klucz panelu z hosta (w klastrze z ostatnim węzłem). Host, który nie odpowiada, też można usunąć — wtedy usuń linię panelu z `/root/.ssh/authorized_keys` ręcznie. |
 
-Zwinięta sekcja na dole: klucz SSH panelu i jego odcisk, **Ogranicz do adresu panelu** (`from=` we wpisie klucza, np. `10.0.0.5`; bez tego nowy host odmówi instalacji) i **adres panelu widziany z hostów**.
+## Ustawienia hosta
+
+Zapisane **na hoście**; panel może tylko poprosić. Zmiana wymaga zgody hosta (skrypt wypisuje „było → będzie”) albo `adminupdater host-script --set klucz=wartość` przez SSH awaryjne.
+
+| Ustawienie | Domyślnie | Znaczenie |
+|---|---|---|
+| `allow_power_on` | `off` | Czy panel może **włączyć** wyłączoną maszynę na czas aktualizacji: `off`, `on` albo numery maszyn. Chroni repliki DR i zapasowe kontrolery domeny. |
+| `snapshot_prefixes` | `preupd,auto` | Które migawki panel może tworzyć i usuwać; pozostałe są nietykalne. |
+| `max_managed_snapshots` | 10 | Na maszynę i prefiks; przy limicie najpierw znika najstarsza migawka panelu. |
+| `snapshot_min_interval_min` | 5 | Host odmawia migawki (i czyszczenia) wcześniej niż po tylu minutach od poprzedniej. |
+| aktualizacja / restart hosta | wyłączone | Zgoda na aktualizację i restart samego hosta ([Plan tygodnia](PL-Plan-tygodnia-i-planer.md#aktualizacja-i-restart-hostów)). |
+
+Hosty Hyper-V mają kilka dodatkowych (limity RAM, czas na restart gościa, punkt kontrolny Standard) — zob. [Hosty Hyper-V](PL-Hosty-Hyper-V.md#ustawienia-hosta).
+
+## Połączenie panelu z hostami (zaawansowane)
+
+Zwinięta sekcja na dole: klucz SSH panelu i jego odcisk, **Ogranicz do adresu panelu** (wymagane — bez tego nowy host odmówi instalacji) i **adres panelu widziany z hostów**.
+
+**Zobacz też:** [Hosty Hyper-V](PL-Hosty-Hyper-V.md) · [Maszyny](PL-Maszyny.md) · [Bezpieczeństwo i NIS2](PL-Bezpieczenstwo.md)
 
 ---
-← [Panel i jego repliki](PL-Panel-i-jego-repliki.md) · [Spis treści](PL-Start.md) · [Konta, role i logowanie](PL-Konta-role-i-logowanie.md) →
+[Spis treści](PL-Start.md)

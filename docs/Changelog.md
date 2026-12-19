@@ -89,7 +89,7 @@ Full notes and images: [Releases](https://github.com/Kr1sCode/adminupdateros/rel
 - Settings → Version: installing a new system version from the panel (until 0.5.0; automatic from 0.5.1).
 
 ## 0.4.4 — 2026-12-17
-- **No host whitelist**: a new host lets the panel reach all of its machines; which ones get updated is chosen only in the panel. Older hosts show a one-time "Allow all machines…". See [Host whitelist (removed)](Host-whitelist.md).
+- **No host whitelist**: a new host lets the panel reach all of its machines; which ones get updated is chosen only in the panel. Older hosts show a one-time "Allow all machines…". See [Troubleshooting](Troubleshooting.md).
 - **First steps** wizard after the first sign-in (host, machines, maintenance window with a laid-out schedule, licence); "Run the wizard again" in Settings.
 - Add host: a clear "added and connected" confirmation; a host that asks for a TOTP code fails at once with a clear message.
 - Installer: network (static or DHCP) and the first administrator with TOTP shown as a QR code. Console: locked behind the administrator's password + TOTP (or the disk recovery key), signed out after 5 minutes idle; its own DNS servers entry.

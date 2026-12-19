@@ -1,26 +1,27 @@
 # Czym jest adminupdater
 
-**adminupdater** aktualizuje według harmonogramu całą flotę **Proxmox VE i Hyper-V** — kontenery LXC, maszyny QEMU i maszyny Hyper-V, z Linuksem i Windows — z jednego panelu, dla dowolnej liczby hostów i klastrów.
+adminupdater aktualizuje według harmonogramu całą flotę **Proxmox VE i Hyper-V** — maszyny LXC, QEMU i Hyper-V, z Linuksem i Windows — z jednego panelu, który działa jako zamknięte urządzenie [AdminUpdaterOS](PL-AdminUpdaterOS.md).
 
-**Aktualizacje**
-- Łatki systemu (apt, apk, pacman, dnf, Windows Update) i aktualizacje aplikacji (przepisy trzymane na hoście albo `update` z community-scripts).
-- Przed każdą aktualizacją **migawka / punkt kontrolny Production**, po niej **test działania** (stan systemu, usługa albo adres HTTP; na Hyper-V także heartbeat i port TCP), a przy błędzie opcjonalny **powrót** (na Hyper-V nigdy automatycznie dla kontrolera domeny).
-- Tymczasowe **zwiększenie RAM** na czas aktualizacji, **ochrona miejsca na dysku**, codzienne **sprawdzanie oczekujących aktualizacji**.
-- Aktualizacja i restart **samych hostów**, jeśli host na to pozwala.
+## Funkcje
 
-**Planowanie**
-- **Plan tygodnia** z oknami kopii zapasowych (vzdump/PBS z wyuczonym czasem trwania oraz zadania **Veeam Backup & Replication**), oknem serwisowym i pracami na hoście; **planer** proponuje terminy, które to wszystko omijają.
-- **Migawki według harmonogramu** (jak autosnap) z retencją; **powiadomienia e-mail** wysyłane przez sam panel przez Twój serwer SMTP.
-- Nowe maszyny są wykrywane same i trafiają **od razu do harmonogramu** (albo są tylko monitorowane, jeśli tak wybierzesz).
+| Obszar | Co dostajesz |
+|---|---|
+| Aktualizacje | Poprawki systemu (apt, apk, pacman, dnf, Windows Update) i przepisy aplikacji; najpierw **migawka / punkt kontrolny Production**, potem **test działania**, opcjonalnie **powrót** (nigdy automatycznie dla kontrolera domeny); więcej RAM na czas aktualizacji, ochrona miejsca na dysku, codzienne sprawdzanie oczekujących; aktualizacja i restart hostów, jeśli host na to pozwala. |
+| Wdrażanie | **Pierścienie aktualizacji** Test → Pilot → Produkcja: zaplanowana aktualizacja w wyższym pierścieniu czeka na udaną w niższym. |
+| Poprawki bezpieczeństwa | Oczekujące **poprawki bezpieczeństwa** oznaczone przy każdym pakiecie (Debian/Ubuntu, Windows), ustalane bez wysyłania danych; aktualizacje jądra oznaczone. |
+| Planowanie | **Plan tygodnia** z oknami kopii (vzdump/PBS, **Veeam**), oknem serwisowym i pracami hosta; **planer**, który układa terminy poza nimi; migawki według harmonogramu; nowe maszyny trafiają od razu do harmonogramu albo są tylko monitorowane. |
+| Nadzór | **Zdarzenia** z listą **Wymaga uwagi**, powiadomienia e-mail przez Twój serwer SMTP, **okresowy raport PDF** z sekcją NIS2. |
+| Bezpieczeństwo | Na hostach nic nie jest instalowane; MFA dla każdego konta (pierwszego administratora tworzy instalator); role; dziennik audytu tylko do dopisywania, z wykrywaniem manipulacji, wysyłany do syslogu/SIEM; podpisane wydania i podpisane urządzenie, które samo się aktualizuje. |
 
-**Bezpieczeństwo**
-- **Na hostach nic nie jest instalowane**: panel łączy się po SSH przez jeden ograniczony wpis klucza; host uruchamia tylko zatwierdzoną przez siebie wersję bramki (SHA-256) przyjmuje tylko nazwane czynności i trzyma własne zgody i limity — panel może poprosić, nigdy wymusić.
-- **Obowiązkowe MFA**: konta panelu zawsze mają TOTP (pierwsze ustawienie wymaga jednorazowego kodu aktywacyjnego), konta Proxmoksa używają TFA Proxmoksa albo TOTP panelu; role (administrator, operator, tylko odczyt), wylogowanie po bezczynności.
-- **Dziennik audytu** tylko do dopisywania, z łańcuchem SHA-256, przekazywany do syslogu/SIEM; rozdział o środkach i analizie ryzyka **NIS2**.
-- **Podpisane wydania** (Ed25519) i pomocnik z prawami roota, który instaluje tylko sprawdzone aktualizacje; sam panel działa bez uprawnień.
+## Jak to działa
 
-**Gdzie działa**
-- **[AdminUpdaterOS](PL-AdminUpdaterOS.md)** — zamknięta maszyna wirtualna dla Proxmoksa i Hyper-V, która sama się aktualizuje.
+- Panel łączy się z każdym hostem po **SSH** przez **jeden ograniczony wpis klucza**, tylko z adresu panelu. Na hoście nic nie jest instalowane jako program.
+- Host uruchamia tylko zatwierdzoną przez siebie wersję **bramki**; nową wersję zatwierdzasz jednym kliknięciem w Infrastrukturze („Zatwierdź wersję”). Panel wysyła tylko nazwane czynności (np. „aktualizuj”, „migawka”), nigdy dowolne polecenia.
+- Zgody i limity hosta (włączanie maszyn, aktualizacja i restart hosta, limity migawek) są zapisane **na hoście** — panel może poprosić, nigdy wymusić.
+- Zadania biegną na hoście w tle, jedna partia naraz na host. Zerwane połączenie niczego nie psuje; panel zbiera wynik przy następnej wizycie.
+- Co minutę panel zbiera wyniki, odświeża inwentarz i stan hostów oraz przekazuje bezczynnym hostom kolejne zadania.
+
+**Zobacz też:** [AdminUpdaterOS](PL-AdminUpdaterOS.md) · [Pierwsze kroki](PL-Pierwsze-kroki.md) · [Bezpieczeństwo i NIS2](PL-Bezpieczenstwo.md)
 
 ---
-[Spis treści](PL-Start.md) · [Jak to działa](PL-Jak-to-dziala.md) →
+[Spis treści](PL-Start.md)
