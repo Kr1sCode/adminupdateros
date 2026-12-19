@@ -4,6 +4,12 @@
 
 Pełne opisy i obrazy: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases). Od 0.4.0 wydania to obrazy systemu AdminUpdaterOS (jeden numer wersji dla systemu i panelu, sumy kontrolne podpisane OpenPGP); urządzenie instaluje tylko podpisane obrazy. Wcześniejsze wydania (0.4.0.4 i starsze) były paczkami panelu podpisanymi Ed25519.
 
+## 0.7.3.1 — 2026-12-19
+- **Raport okresowy (PDF)** — Ustawienia → Powiadomienia → Raport okresowy: co zaktualizowano (per maszyna i pierścień), co się nie udało albo zostało odłożone i dlaczego, oczekujące poprawki bezpieczeństwa, logowania i łańcuch dziennika audytu oraz dowody do NIS2 art. 21. **Pobierz teraz** za wybrany okres (poprzedni/bieżący miesiąc, poprzedni tydzień, ostatnie 7/30 dni) albo **wysyłka e-mailem** co miesiąc lub co tydzień w wybrany dzień i o wybranej godzinie, do własnych odbiorców, z nazwą firmy lub klienta, po polsku albo po angielsku. Generowany w appliance (reportlab i czcionki DejaVu są teraz w obrazie).
+- **Powiadomienia** przeniesione w menu pod Ustawienia.
+- **Wymaga uwagi** przeniesione z Pulpitu do **Zdarzeń** (licznik w menu też); lista ostatnich zdarzeń zniknęła z Pulpitu — wszystko jest w Zdarzeniach.
+- **Zdarzenia**: filtry po wyniku, węźle i zakresie dat, „Wyczyść filtry”, wybór kolumn i zmiana ich szerokości, wyraźniejszy przycisk eksportu CSV.
+
 ## 0.7.3 — 2026-12-18
 - **Poprawki bezpieczeństwa wśród oczekujących aktualizacji** (offline — bez bazy CVE, nic nie wychodzi z appliance). Debian i Ubuntu: po źródle pakietu (*-security); Windows: po tytułach aktualizacji (definicje Defendera liczone osobno). Alpine, Arch i Fedora/RHEL nie oznaczają poprawek bezpieczeństwa na swoich listach: pokazywane jako nieznane, nigdy zgadywane. Aktualizacje jądra są oznaczone (wymagają restartu).
 - Maszyny: liczba poprawek bezpieczeństwa i znacznik jądra w kolumnie Oczekujące, filtr **Bezpieczeństwo**; strona maszyny pokazuje poprawki bezpieczeństwa na górze listy. Pulpit: liczba poprawek bezpieczeństwa na kaflu Oczekujące; „Wymaga uwagi” pokazuje maszyny tylko monitorowane z poprawkami bezpieczeństwa i maszyny, których najbliższa aktualizacja jest za ponad 7 dni.
