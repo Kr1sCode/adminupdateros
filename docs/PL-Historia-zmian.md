@@ -1,0 +1,41 @@
+# Historia zmian
+
+Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
+
+## 0.9.6
+**Bezpieczeństwo**
+- Hosty odrzucają starszą bramkę, gdy przyjęły już nowszą; wpis klucza Windows zostawia więcej miejsca na ustawienia hosta. **Uruchom jeszcze raz skrypt hosta na każdym hoście** (Infrastruktura → **Ustawienia…** przy hoście → Zapisz na hoście → skrypt), aby włączyć tę ochronę; ustawienia hosta zostają bez zmian.
+- Hyper-V: klucz SSH gościa Linux można ustawić z panelu tylko dla maszyny, którą sam Hyper-V zgłasza jako Linux, pod jej własnym adresem; poświadczeń zapisanych na hoście panel nigdy nie zastępuje.
+- Panel pokazuje wartości zgłaszane przez hosty wyłącznie jako tekst; przywracana kopia ustawień jest sprawdzana tak jak hosty dodawane ręcznie; folder kolektora Veeam jest zabezpieczany przed zapisaniem kolektora.
+- Konsola maszyny zostaje zablokowana, gdy nie da się odczytać listy kont; wyłączenie SSH awaryjnego kończy też otwarte sesje.
+
+**Poprawki**
+- Goście Debian i Ubuntu dostają też nowe pakiety jądra (dotąd były wstrzymywane, a aktualizacja nadal wisiała jako oczekująca).
+- Maszyna uruchomiona tylko na czas aktualizacji jest potem poprawnie zamykana, a nie zatrzymywana.
+- Blokada migawki nie jest zdejmowana, gdy Proxmox wciąż usuwa migawkę.
+- Nieczytelny plik konfiguracji zatrzymuje planer z błędem, zamiast zostać zastąpiony ustawieniami domyślnymi.
+- Jeden host z nietypową odpowiedzią nie zatrzymuje już planowania dla pozostałych.
+- Aktualizacje systemu instaluje tylko własna aktualizacja panelu albo konsola, zawsze ze sprawdzeniem integralności; druga, niesprawdzana droga, która mogła je instalować w nocy, jest wyłączona.
+- Sekcja NIS2 raportu PDF podaje to, co jest faktycznie ustawione (migawki, powrót, testy działania, TOTP).
+- Bramki: Proxmox 0.3.6, Hyper-V 0.2.8 (instalują się same na hostach z automatyczną aktualizacją bramki).
+
+**Licencja i dokumentacja**
+- Warunki licencji 2.2, także po polsku; instalator zapisuje zaakceptowaną wersję, a Ustawienia → Licencja jednorazowo proszą administratora o akceptację nowych warunków.
+- Każde wydanie wymienia swoje składniki (SBOM, SOURCES.txt) z pisemną ofertą udostępnienia źródeł GPL/LGPL.
+- Nowe: połączenia wychodzące i zasady zgłaszania podatności na stronie Bezpieczeństwo; aktualizacje bezpieczeństwa co najmniej do 31 grudnia 2031.
+
+## 0.9.5
+- Kontrolery domeny na Hyper-V: po restarcie aktualizacji test działania czeka na SYSVOL i NETLOGON do 15 minut (po aktualizacji zbiorczej pojawiają się później), zamiast zgłaszać ich brak po 3 minutach.
+- Bramka Hyper-V 0.2.7 (instaluje się sama na hostach z automatyczną aktualizacją bramki).
+
+## 0.9.4
+- Hosty Hyper-V: po uruchomieniu skryptu hosta z 0.9.2 lub nowszej panel sam łączy się ponownie; dotąd mógł tracić kontakt jeszcze przez kilka godzin, a sam panel w tym czasie zwalniał.
+- Usuwanie hosta Hyper-V, który nie odpowiada, wskazuje właściwy plik klucza w Windows.
+
+## 0.9.3
+- **Poprawka do 0.9.2**: po uruchomieniu skryptu hosta Hyper-V z 0.9.2 host nie odczytywał swoich ustawień („host ma jeszcze stare ograniczenie maszyn”, automatyczne aktualizacje bramki wyłączone). Uruchom skrypt hosta jeszcze raz z 0.9.3 (Infrastruktura → **Ustawienia…** → Zapisz na hoście → skrypt). Wcześniejsze ustawienia wrócą same.
+
+## 0.9.2
+- **Hosty Hyper-V tracące kontakt co kilka minut** („brak odpowiedzi”, kod wyjścia 255): naprawione. Uruchom jeszcze raz skrypt hosta na każdym hoście Hyper-V: Infrastruktura → **Ustawienia…** przy hoście → Zapisz na hoście → skrypt, wklejony w PowerShellu jako administrator. Ustawienia hosta zostają bez zmian.
+- Odrzucony klucz Hyper-V wskazuje teraz Infrastruktura → Ustawienia zaawansowane dla ograniczenia adresu.
+- Bramka Hyper-V 0.2.6.

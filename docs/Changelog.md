@@ -1,0 +1,41 @@
+# Changelog
+
+Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
+
+## 0.9.6
+**Security**
+- Hosts refuse an older gate once they have taken a newer one; the Windows key entry leaves more room for the host's settings. **Run the host script once more on each host** (Infrastructure → **Settings…** next to the host → Save on the host → script) to get this protection; the host's settings stay as they are.
+- Hyper-V: an SSH key for a Linux guest can be set from the panel only for a VM that Hyper-V itself reports as Linux, at its own address; credentials stored on the host are never replaced from the panel.
+- The panel shows values reported by hosts only as text; a restored settings backup is checked like hosts added by hand; the Veeam collector's folder is secured before the collector is written.
+- The VM console stays locked when the account list cannot be read; switching break-glass SSH off also ends sessions that are still open.
+
+**Fixes**
+- Debian and Ubuntu guests also get new kernel packages (until now they were held back and the update still showed as pending).
+- A machine started only for its update is shut down cleanly afterwards instead of being stopped.
+- A snapshot lock is no longer cleared while Proxmox is still deleting the snapshot.
+- An unreadable configuration file stops the scheduler with an error instead of being replaced by defaults.
+- One host with an odd answer no longer stops planning for the others.
+- System updates are installed only by the panel's own update or from the console, always with their integrity checks; a second, unchecked way that could install them at night is switched off.
+- The PDF report's NIS2 section states what is actually configured (snapshots, rollback, health checks, TOTP).
+- Gates: Proxmox 0.3.6, Hyper-V 0.2.8 (install themselves on hosts with automatic gate updates).
+
+**Licence and documentation**
+- Licence terms 2.2, also in Polish; the installer records the version accepted, and Settings → Licence asks an administrator to accept the new terms once.
+- Each release lists its components (SBOM, SOURCES.txt) with a written offer for the GPL/LGPL sources.
+- New: outgoing connections and the vulnerability policy on the Security page; security updates at least until 31 December 2031.
+
+## 0.9.5
+- Domain controllers on Hyper-V: after the update's restart the health check waits up to 15 minutes for SYSVOL and NETLOGON (they come up late after a cumulative update) instead of reporting them missing after 3 minutes.
+- Hyper-V gate 0.2.7 (installs itself on hosts with automatic gate updates).
+
+## 0.9.4
+- Hyper-V hosts: after the host script from 0.9.2 or newer, the panel connects again by itself; until now it could keep losing contact for several hours, and the panel itself slowed down meanwhile.
+- Removing a Hyper-V host that does not answer points to the right key file on Windows.
+
+## 0.9.3
+- **Fix for 0.9.2**: after running the Hyper-V host script from 0.9.2 the host read none of its settings (“the host still has an old machine limit”, automatic gate updates off). Run the host script once more from 0.9.3 (Infrastructure → **Settings…** → Save on the host → script). The earlier settings come back by themselves.
+
+## 0.9.2
+- **Hyper-V hosts losing contact every few minutes** (“no answer”, exit code 255): fixed. Run the host script once more on each Hyper-V host: Infrastructure → **Settings…** next to the host → Save on the host → script, pasted into PowerShell as administrator. The host's settings stay as they are.
+- A refused Hyper-V key now points to Infrastructure → Advanced settings for the address restriction.
+- Hyper-V gate 0.2.6.
