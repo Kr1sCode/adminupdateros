@@ -37,7 +37,7 @@ Strona **Hosty Hyper-V** (pod Infrastrukturą) pokazuje wersję Windows Server, 
 
 - Każda maszyna dostaje stały numer, taki sam na każdym węźle klastra.
 - Tagi to słowa `#tag` w **notatkach** maszyny w Menedżerze funkcji Hyper-V (np. `#au`).
-- Przed aktualizacją panel tworzy punkt kontrolny **Production**. Punkt **Standard** jest używany tylko wtedy, gdy zezwolisz na to w ustawieniach hosta, gość nie ma VSS i nie jest kontrolerem domeny.
+- Przed aktualizacją panel tworzy punkt kontrolny **Production**. Punkt **Standard** jest używany tylko wtedy, gdy zezwolisz na to w ustawieniach hosta, gość nie ma VSS i nie jest kontrolerem domeny. Gość Linux z dostępem SSH, bez usług integracji Hyper-V, dostaje punkt Standard sam (chyba że ustawisz `never`).
 - Panel rusza tylko swoje punkty kontrolne.
 
 ## Aktualizacja gościa Windows
@@ -134,7 +134,7 @@ Oprócz [wspólnych ustawień hosta](PL-Infrastruktura-hosty-i-lokalizacje.md#us
 
 | Ustawienie | Domyślnie | Znaczenie |
 |---|---|---|
-| `allow_standard_checkpoint` | off | Zezwala na punkty kontrolne Standard (zob. wyżej). |
+| `allow_standard_checkpoint` | off | Zezwala na punkty kontrolne Standard (zob. wyżej): `on`, numery maszyn albo `never` (nigdy, także dla gości Linux bez usług integracji). |
 | `ram_boost_max_mb` | 8192 | Najwięcej RAM dodawanego na aktualizację; 0 = bez dodawania. |
 | `ram_boost_host_reserve_mb` | 2048 | RAM, który host zawsze zostawia wolny; przy braku miejsca RAM dodawany jest mniej albo wcale. |
 | `guest_reboot_wait_min` | 60 | Jak długo czekać na powrót gościa po restarcie. |

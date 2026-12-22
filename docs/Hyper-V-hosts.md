@@ -37,7 +37,7 @@ The **Hyper-V hosts** page (under Infrastructure) shows the Windows Server versi
 
 - Each VM gets a stable machine number, the same on every cluster node.
 - Tags are `#tag` words in the VM's **notes** in Hyper-V Manager (e.g. `#au`).
-- Before an update the panel takes a **Production** checkpoint. A **Standard** checkpoint is used only if you allow it in the host settings, the guest has no VSS and it is not a domain controller.
+- Before an update the panel takes a **Production** checkpoint. A **Standard** checkpoint is used only if you allow it in the host settings, the guest has no VSS and it is not a domain controller. A Linux guest with SSH access and no Hyper-V integration services gets a Standard one by itself (unless you set `never`).
 - The panel touches only its own checkpoints.
 
 ## Updating a Windows guest
@@ -134,7 +134,7 @@ Besides the [common host settings](Infrastructure-hosts-and-sites.md#host-settin
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `allow_standard_checkpoint` | off | Allow Standard checkpoints (see above). |
+| `allow_standard_checkpoint` | off | Allow Standard checkpoints (see above): `on`, machine numbers or `never` (not even for Linux guests without integration services). |
 | `ram_boost_max_mb` | 8192 | Most RAM added for an update; 0 = no RAM boost. |
 | `ram_boost_host_reserve_mb` | 2048 | RAM the host always keeps free; with too little room less or no RAM is added. |
 | `guest_reboot_wait_min` | 60 | How long to wait for a guest to come back after a reboot. |

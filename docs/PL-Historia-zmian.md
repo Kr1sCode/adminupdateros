@@ -2,6 +2,15 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.9
+**Hyper-V**
+- Gość Linux bez usług integracji Hyper-V dostaje przed aktualizacją zwykły punkt kontrolny (Standard), gdy spójny (Production) jest niemożliwy. Nie trzeba niczego instalować w gościu ani zmieniać ustawień hosta. Kto tego nie chce, ustawia w hoście „Punkt kontrolny Standard” na `never`.
+- Taki gość jest pokazywany jako Linux, a nie Windows.
+
+**Aktualizacja systemu**
+- Urządzenie instaluje nową wersję dopiero wtedy, gdy wszystkie jej pliki są już do pobrania; wcześniej mogło trafić na niedokończone wydanie i czekać kilka godzin na ponowienie.
+- Bramka Hyper-V 0.2.11.
+
 ## 0.9.8
 **Poprawki**
 - Hyper-V: ustawienie dostępu do gościa Linux kontem i hasłem działa (w 0.9.7 kończyło się błędem „gość nie przyjął klucza bramki”).

@@ -2,6 +2,15 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.9
+**Hyper-V**
+- A Linux guest without Hyper-V integration services gets a regular (Standard) checkpoint before an update when a consistent (Production) one is impossible. Nothing to install in the guest, no host setting to change. To turn it off, set the host's “Standard checkpoint” to `never`.
+- Such a guest is shown as Linux, not Windows.
+
+**System update**
+- The appliance installs a new version only once all of its files can be downloaded; before, it could catch a release still being uploaded and wait hours for the retry.
+- Hyper-V gate 0.2.11.
+
 ## 0.9.8
 **Fixes**
 - Hyper-V: setting access into a Linux guest with an account and its password works (in 0.9.7 it ended with “the guest refused the gate key”).
