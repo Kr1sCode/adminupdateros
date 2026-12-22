@@ -2,6 +2,13 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.8
+**Fixes**
+- Hyper-V: setting access into a Linux guest with an account and its password works (in 0.9.7 it ended with “the guest refused the gate key”).
+- Hyper-V: **Test** and update checks of Linux guests work again (in 0.9.7 they ended with an error).
+- When the host’s key does not get saved in the guest, the panel says so plainly.
+- Hyper-V gate 0.2.10 (installs itself on hosts with automatic gate updates).
+
 ## 0.9.7
 **Hyper-V: Linux guests without effort**
 - Access into a Linux guest is set with an account and its password: the host logs in once, checks that it is the right machine, adds its own key and from then on uses the key only. The password is stored nowhere. Nothing has to be pasted in the guest.

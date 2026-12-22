@@ -2,6 +2,13 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.8
+**Poprawki**
+- Hyper-V: ustawienie dostępu do gościa Linux kontem i hasłem działa (w 0.9.7 kończyło się błędem „gość nie przyjął klucza bramki”).
+- Hyper-V: przycisk **Testuj** i sprawdzanie aktualizacji gości Linux znów działają (w 0.9.7 kończyły się błędem).
+- Gdy klucz hosta nie zapisze się w gościu, panel mówi to wprost.
+- Bramka Hyper-V 0.2.10 (instaluje się sama na hostach z automatyczną aktualizacją bramki).
+
 ## 0.9.7
 **Hyper-V: goście Linux bez wysiłku**
 - Dostęp do gościa Linux ustawiasz kontem i hasłem: host loguje się raz, sprawdza, że to właściwa maszyna, dodaje swój klucz i dalej używa tylko klucza. Hasło nie jest nigdzie zapisywane. Nie trzeba niczego wklejać w gościu.
