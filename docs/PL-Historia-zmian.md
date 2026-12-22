@@ -2,6 +2,17 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.7
+**Hyper-V: goście Linux bez wysiłku**
+- Dostęp do gościa Linux ustawiasz kontem i hasłem: host loguje się raz, sprawdza, że to właściwa maszyna, dodaje swój klucz i dalej używa tylko klucza. Hasło nie jest nigdzie zapisywane. Nie trzeba niczego wklejać w gościu.
+- Usługi integracji Hyper-V (`hyperv-daemons`) w gościu Linux nie są już wymagane: adres jest wykrywany w sieci hosta albo wpisywany w panelu, a każde połączenie sprawdza tożsamość maszyny.
+- Kilka maszyn Linux naraz: zaznacz je na liście Maszyny i ustaw dostęp jednym kontem.
+- Ponowne ustawienie dostępu usuwa z gościa poprzedni klucz hosta.
+
+**Poprawki**
+- Przycisk **Testuj** dla gościa Linux na Hyper-V nie zawiesza się już na hostach Windows Server.
+- Bramka Hyper-V 0.2.9 (instaluje się sama na hostach z automatyczną aktualizacją bramki).
+
 ## 0.9.6
 **Bezpieczeństwo**
 - Hosty odrzucają starszą bramkę, gdy przyjęły już nowszą; wpis klucza Windows zostawia więcej miejsca na ustawienia hosta. **Uruchom jeszcze raz skrypt hosta na każdym hoście** (Infrastruktura → **Ustawienia…** przy hoście → Zapisz na hoście → skrypt), aby włączyć tę ochronę; ustawienia hosta zostają bez zmian.

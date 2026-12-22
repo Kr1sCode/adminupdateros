@@ -8,7 +8,7 @@ The panel manages **Hyper-V** hosts the same way as Proxmox hosts: over SSH, wit
 - The built-in **OpenSSH server** turned on.
 - TCP port 22 open from the panel's address to the host (firewalls and VPNs on the way included).
 - An administrator account on the host (`Administrator` or `DOMAIN\admin`) for adding the host.
-- In every guest: Hyper-V integration services (Heartbeat). Linux guests also need `hyperv-daemons`.
+- In every guest: Hyper-V integration services (Heartbeat). In Linux guests `hyperv-daemons` (on Ubuntu `linux-cloud-tools`) helps but is not required.
 
 ## Adding a host
 
@@ -58,7 +58,7 @@ Every step is in the job result; the run is in Events and the audit trail.
 
 The host reaches a Linux guest **over SSH** with a key the host generated itself. Supported: Debian/Ubuntu, RHEL/Rocky/Alma/Fedora, Alpine, Arch and SUSE.
 
-1. The VM must be running and the host must have its SSH key. The guest's address comes from Hyper-V (needs `hyperv-daemons` in the guest) unless you stored one.
+1. The VM must be running and the host must have access to it. Hyper-V reports the guest's address (with `hyperv-daemons` in the guest), the host finds it on its network, or you enter it. Every connection checks that this very machine answers.
 2. There must be enough free space on `/` (at least 1 GB by default).
 3. Production checkpoint (needs `hyperv-daemons`), optional RAM boost.
 4. Packages are updated as root (directly or with `sudo` without a password) and the guest is rebooted if required and allowed.
@@ -74,7 +74,7 @@ What the guest account needs:
 | Guest | Account |
 |---|---|
 | Windows | A **local** administrator of the guest (e.g. `.\Administrator`). Domain accounts are refused. For a domain controller use a dedicated account with a long password. |
-| Linux | `root`, or a user with `sudo` without a password; the host's public key in that user's `~/.ssh/authorized_keys`. |
+| Linux | An account with `sudo` (or `root`) and its password — used once, stored nowhere. The host adds its own key and from then on logs in with it only. |
 
 ### From the panel
 
@@ -82,9 +82,10 @@ Administrators only; every change is confirmed with your password and TOTP code.
 
 - **One machine:** the machine page → *Access into the guest* → **Set credentials…**
   - Windows: enter account and password. The panel tests the login and stores them only if the account is an administrator of the guest.
-  - Linux: the panel shows one command to paste in the guest (it adds the host's key). This works only for a VM Hyper-V itself reports as Linux (integration services / `hyperv-daemons` in the guest), at an address Hyper-V reports for it; otherwise set the key with the script on the host.
+  - Linux: choose *Linux — SSH from the host*, enter an account in the guest (with `sudo`, or `root`) and its password. The host logs in once, checks that it is the right machine, adds its key and shows every step. The password is stored nowhere. The address is found automatically; if not, enter it in *IP address*. Without a password the panel shows a command to paste in the guest.
+  - If the guest's SSH refuses root, the host stays on the given account and adds a passwordless `sudo` rule for it in `/etc/sudoers.d`.
   - **Test** checks the login; **Remove own** deletes the machine's own entry.
-- **Several Windows machines:** Machines → select them → **Hyper-V credentials…** — one account and password for all; each is checked by a login.
+- **Several machines:** Machines → select them → **Hyper-V credentials…** — one account and password for all (Windows or Linux, up to 16 Linux machines at once); each is checked by a login.
 - **Global for a host:** *Hyper-V hosts* → the host's card — one local Windows account and one SSH key used for every guest of that host that has no own credential. A machine's own credential always wins. Typical use: a local administrator created on all servers by GPO, and one key added to all Linux guests. Domain accounts are refused here.
 
 Credentials stored with the script on the host are never replaced from the panel. If the host refuses credential changes from the panel, it has `guestcred_panel = off` in its settings — use the script below, or change that setting.
@@ -153,9 +154,11 @@ Change them in the panel (Infrastructure → **Settings… → Advanced**) and a
 | Setting credentials from the panel is not offered or is refused | Old gate version on the host, or `guestcred_panel = off`. | **Approve version**; or use the script on the host. |
 | A domain account is refused | Only local guest accounts are accepted. | Create a local administrator in the guest (e.g. by GPO). |
 | Windows guest skipped or not answering | VM off, on another node, or Heartbeat not OK. | Start the VM; check integration services in the guest. |
-| Linux guest: no address | `hyperv-daemons` missing in the guest. | Install `hyperv-daemons`, or store the address with `-Address`. |
+| Linux guest: no address | Hyper-V does not know the address (no `hyperv-daemons`) and the host does not see the guest on its network. | Enter the address in *IP address*, or install `hyperv-daemons` (Ubuntu: `linux-cloud-tools-virtual`). |
+| Linux guest: “another machine answers” | Another system than this machine is at the address. | Correct the address and set access again. |
+| Linux guest: “refused the password” | Wrong password, or `root` without password login. | Check the password; use an ordinary account with `sudo` instead of `root`. |
 | Linux guest: host key changed | The guest was reinstalled or its SSH keys regenerated. | Check the fingerprint in the guest, then `SetSsh -KeepKey`. |
-| Linux guest: sudo fails | The user needs a password for `sudo`. | Allow `sudo` without a password for that user, or use `root`. |
+| Linux guest: sudo fails | The account may not use `sudo`. | Add it to the `sudo`/`wheel` group, or use another account. |
 | Checkpoint fails, update does not start | VSS or integration services problem in the guest. | Fix VSS in the guest; if appropriate allow Standard checkpoints. |
 
 More: [Troubleshooting](Troubleshooting.md).

@@ -2,6 +2,17 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.7
+**Hyper-V: Linux guests without effort**
+- Access into a Linux guest is set with an account and its password: the host logs in once, checks that it is the right machine, adds its own key and from then on uses the key only. The password is stored nowhere. Nothing has to be pasted in the guest.
+- Hyper-V integration services (`hyperv-daemons`) are no longer required in a Linux guest: the address is found on the host's network or entered in the panel, and every connection checks the machine's identity.
+- Several Linux machines at once: select them in the Machines list and set access with one account.
+- Setting access again removes the host's previous key from the guest.
+
+**Fixes**
+- **Test** for a Linux guest on Hyper-V no longer hangs on Windows Server hosts.
+- Hyper-V gate 0.2.9 (installs itself on hosts with automatic gate updates).
+
 ## 0.9.6
 **Security**
 - Hosts refuse an older gate once they have taken a newer one; the Windows key entry leaves more room for the host's settings. **Run the host script once more on each host** (Infrastructure → **Settings…** next to the host → Save on the host → script) to get this protection; the host's settings stay as they are.

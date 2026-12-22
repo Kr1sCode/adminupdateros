@@ -8,7 +8,7 @@ Panel zarządza hostami **Hyper-V** tak samo jak hostami Proxmox: po SSH, bez in
 - Włączony wbudowany **serwer OpenSSH**.
 - Otwarty port TCP 22 z adresu panelu do hosta (także na zaporach i VPN po drodze).
 - Konto administratora hosta (`Administrator` albo `DOMENA\admin`) do dodania hosta.
-- W każdym gościu: usługi integracji Hyper-V (Heartbeat). Goście Linux potrzebują też `hyperv-daemons`.
+- W każdym gościu: usługi integracji Hyper-V (Heartbeat). W gościach Linux `hyperv-daemons` (w Ubuntu `linux-cloud-tools`) jest przydatne, ale niewymagane.
 
 ## Dodanie hosta
 
@@ -58,7 +58,7 @@ Każdy krok jest w wyniku zadania; przebieg w Zdarzeniach i w audycie.
 
 Host łączy się z gościem Linux **przez SSH**, kluczem, który sam wygenerował. Obsługiwane: Debian/Ubuntu, RHEL/Rocky/Alma/Fedora, Alpine, Arch i SUSE.
 
-1. Maszyna musi działać, a host musi mieć jej klucz SSH. Adres gościa podaje Hyper-V (wymaga `hyperv-daemons` w gościu), chyba że zapisano stały.
+1. Maszyna musi działać, a host musi mieć do niej dostęp. Adres gościa podaje Hyper-V (gdy w gościu jest `hyperv-daemons`), host znajduje go w swojej sieci albo podajesz go sam. Przy każdym połączeniu host sprawdza, że odpowiada właśnie ta maszyna.
 2. Na `/` musi być dość wolnego miejsca (domyślnie co najmniej 1 GB).
 3. Punkt kontrolny Production (wymaga `hyperv-daemons`), opcjonalnie dodanie RAM.
 4. Pakiety są aktualizowane jako root (bezpośrednio albo przez `sudo` bez hasła), a gość jest restartowany, jeśli to wymagane i dozwolone.
@@ -74,7 +74,7 @@ Czego wymaga konto w gościu:
 | Gość | Konto |
 |---|---|
 | Windows | **Lokalny** administrator gościa (np. `.\Administrator`). Konta domenowe są odrzucane. Dla kontrolera domeny użyj dedykowanego konta z długim hasłem. |
-| Linux | `root` albo użytkownik z `sudo` bez hasła; klucz publiczny hosta w `~/.ssh/authorized_keys` tego użytkownika. |
+| Linux | Konto z `sudo` (albo `root`) i jego hasło — użyte raz, nigdzie niezapisywane. Host sam dodaje swój klucz i dalej loguje się tylko nim. |
 
 ### Z panelu
 
@@ -82,9 +82,10 @@ Tylko administratorzy; każdą zmianę potwierdzasz swoim hasłem i kodem TOTP. 
 
 - **Jedna maszyna:** strona maszyny → *Dostęp do gościa* → **Ustaw poświadczenia…**
   - Windows: podaj konto i hasło. Panel sprawdza logowanie i zapisuje je tylko wtedy, gdy konto jest administratorem gościa.
-  - Linux: panel pokazuje jedno polecenie do wklejenia w gościu (dodaje klucz hosta). Działa tylko dla maszyny, którą sam Hyper-V zgłasza jako Linux (usługi integracji / `hyperv-daemons` w gościu), pod adresem, który Hyper-V dla niej podaje; w innym przypadku ustaw klucz skryptem na hoście.
+  - Linux: wybierz *Linux — SSH z hosta*, podaj konto w gościu (z `sudo` albo `root`) i jego hasło. Host loguje się raz, sprawdza, że to właściwa maszyna, dodaje swój klucz i pokazuje każdy krok. Hasło nie jest nigdzie zapisywane. Adres jest wykrywany sam; jeśli się nie uda, wpisz go w polu *Adres IP*. Bez hasła panel pokaże polecenie do wklejenia w gościu.
+  - Jeśli SSH w gościu nie wpuszcza roota, host zostaje na podanym koncie i dodaje dla niego regułę `sudo` bez hasła w `/etc/sudoers.d`.
   - **Testuj** sprawdza logowanie; **Usuń własne** kasuje wpis maszyny.
-- **Kilka maszyn Windows:** Maszyny → zaznacz je → **Poświadczenia Hyper-V…** — jedno konto i hasło dla wszystkich; każda sprawdzana logowaniem.
+- **Kilka maszyn:** Maszyny → zaznacz je → **Poświadczenia Hyper-V…** — jedno konto i hasło dla wszystkich (Windows albo Linux, do 16 maszyn Linux naraz); każda sprawdzana logowaniem.
 - **Globalne dla hosta:** *Hosty Hyper-V* → karta hosta — jedno lokalne konto Windows i jeden klucz SSH dla każdego gościa tego hosta, który nie ma własnych poświadczeń. Własne poświadczenia maszyny zawsze mają pierwszeństwo. Typowo: lokalny administrator założony na wszystkich serwerach przez GPO i jeden klucz dodany do wszystkich gości Linux. Konta domenowe są tu odrzucane.
 
 Poświadczeń zapisanych skryptem na hoście panel nigdy nie zastępuje. Jeśli host odrzuca zmiany poświadczeń z panelu, ma w ustawieniach `guestcred_panel = off` — użyj skryptu poniżej albo zmień to ustawienie.
@@ -153,9 +154,11 @@ Zmieniasz je w panelu (Infrastruktura → **Ustawienia… → Zaawansowane**) i 
 | Ustawianie poświadczeń z panelu niedostępne albo odrzucane | Stara wersja bramki na hoście albo `guestcred_panel = off`. | **Zatwierdź wersję**; albo użyj skryptu na hoście. |
 | Konto domenowe jest odrzucane | Przyjmowane są tylko lokalne konta gościa. | Załóż lokalnego administratora w gościu (np. przez GPO). |
 | Gość Windows pominięty albo nie odpowiada | Maszyna wyłączona, na innym węźle albo Heartbeat nie jest OK. | Włącz maszynę; sprawdź usługi integracji w gościu. |
-| Gość Linux: brak adresu | Brak `hyperv-daemons` w gościu. | Zainstaluj `hyperv-daemons` albo zapisz adres przez `-Address`. |
+| Gość Linux: brak adresu | Hyper-V nie zna adresu (brak `hyperv-daemons`), a host nie widzi gościa w swojej sieci. | Wpisz adres w polu *Adres IP* albo zainstaluj `hyperv-daemons` (Ubuntu: `linux-cloud-tools-virtual`). |
+| Gość Linux: „odpowiada inna maszyna” | Pod adresem jest inny system niż ta maszyna. | Popraw adres i ustaw dostęp ponownie. |
+| Gość Linux: „odrzucił hasło” | Złe hasło albo `root` bez logowania hasłem. | Sprawdź hasło; podaj zwykłe konto z `sudo` zamiast `root`. |
 | Gość Linux: zmieniony klucz hosta | Gość został przeinstalowany albo ma nowe klucze SSH. | Sprawdź odcisk w gościu, potem `SetSsh -KeepKey`. |
-| Gość Linux: sudo nie działa | Użytkownik musi podać hasło do `sudo`. | Zezwól temu użytkownikowi na `sudo` bez hasła albo użyj `root`. |
+| Gość Linux: sudo nie działa | Konto nie ma prawa do `sudo`. | Dodaj konto do grupy `sudo`/`wheel` albo podaj inne konto. |
 | Punkt kontrolny się nie udaje, aktualizacja nie rusza | Problem z VSS albo usługami integracji w gościu. | Napraw VSS w gościu; jeśli to właściwe, zezwól na punkty kontrolne Standard. |
 
 Więcej: [Rozwiązywanie problemów](PL-Rozwiazywanie-problemow.md).
