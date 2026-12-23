@@ -2,6 +2,16 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.10
+**Linux guests**
+- Debian and Ubuntu guests on Hyper-V get a new kernel too; before, an update left the kernel packages pending and the same number of updates stayed visible.
+- New per-machine choice **Linux patches**: *full* (including a new kernel, usually followed by a restart) or *without a new kernel*. Available in the machine's policy and in the bulk change.
+- More distributions recognised and shown by name: Red Hat, Rocky Linux, AlmaLinux, Oracle Linux, Amazon Linux, SUSE / openSUSE and Debian derivatives.
+
+**Windows**
+- A domain controller is marked as such in the Machines list and on its page.
+- Hyper-V gate 0.2.12, Proxmox gate 0.3.7.
+
 ## 0.9.9
 **Hyper-V**
 - A Linux guest without Hyper-V integration services gets a regular (Standard) checkpoint before an update when a consistent (Production) one is impossible. Nothing to install in the guest, no host setting to change. To turn it off, set the host's “Standard checkpoint” to `never`.

@@ -2,6 +2,16 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.10
+**Goście Linux**
+- Goście Debian i Ubuntu na Hyper-V dostają także nowe jądro; wcześniej aktualizacja zostawiała pakiety jądra i wciąż było widać tyle samo aktualizacji do zrobienia.
+- Nowy wybór dla maszyny **Poprawki Linux**: *pełne* (także nowe jądro, zwykle z restartem) albo *bez nowego jądra*. Dostępny w polityce maszyny i w zmianie hurtowej.
+- Więcej rozpoznawanych dystrybucji, pokazywanych z nazwy: Red Hat, Rocky Linux, AlmaLinux, Oracle Linux, Amazon Linux, SUSE / openSUSE i pochodne Debiana.
+
+**Windows**
+- Kontroler domeny jest oznaczony na liście Maszyny i na swojej stronie.
+- Bramka Hyper-V 0.2.12, bramka Proxmox 0.3.7.
+
 ## 0.9.9
 **Hyper-V**
 - Gość Linux bez usług integracji Hyper-V dostaje przed aktualizacją zwykły punkt kontrolny (Standard), gdy spójny (Production) jest niemożliwy. Nie trzeba niczego instalować w gościu ani zmieniać ustawień hosta. Kto tego nie chce, ustawia w hoście „Punkt kontrolny Standard” na `never`.
