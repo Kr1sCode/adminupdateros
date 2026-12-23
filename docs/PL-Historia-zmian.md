@@ -2,6 +2,12 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.13
+**Goście Windows na Hyper-V**
+- Dodano obsługę Windows LAPS: maszynę Windows można teraz obsługiwać kontem, którego hasłem zarządza LAPS w Active Directory, zamiast stałego hasła zapisanego na hoście — bramka odczytuje aktualne hasło w chwili zadania, więc rotacja hasła przez LAPS nie odcina dostępu. Wybierasz to w oknie „Dostęp do gościa” na stronie maszyny (albo jako domyślne dla hosta).
+- LAPS można czytać dedykowanym kontem czytającym w AD (zalecane — host Hyper-V nie potrzebuje wtedy dodatkowych uprawnień) albo uprawnieniami samego hosta. Dotychczasowa metoda ze stałym hasłem działa dalej bez zmian. Żadne hasło gościa nie jest przechowywane.
+- Wymaga Windows LAPS (Windows Server 2019 lub nowszy) i jego modułu na hoście.
+
 ## 0.9.12
 **Panel**
 - Potwierdzenie zapisu albo błąd miga teraz na pasku stopki na całą szerokość (zielono przy zapisie, czerwono przy błędzie), zamiast łatwego do przeoczenia komunikatu w rogu.

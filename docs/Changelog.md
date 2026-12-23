@@ -2,6 +2,12 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.13
+**Windows guests on Hyper-V**
+- Added Windows LAPS support: a Windows machine can now be reached with the account whose password LAPS manages in Active Directory, instead of a static password stored on the host — the gate reads the current password at the moment of a job, so a LAPS rotation never cuts off access. Choose it in the "Access into the guest" dialog on the machine page (or as the host's default).
+- LAPS can be read with a dedicated AD reader account (recommended — the Hyper-V host then needs no extra rights) or with the host's own rights. The existing static-password method keeps working unchanged. No guest password is stored.
+- Needs Windows LAPS (Windows Server 2019 or newer) and its PowerShell module on the host.
+
 ## 0.9.12
 **Panel**
 - A save confirmation or an error now flashes across the full-width footer bar (green for saved, red for an error) instead of a corner message that was easy to miss.
