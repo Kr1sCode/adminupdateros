@@ -2,6 +2,23 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.11
+**Hyper-V**
+- A powered-off machine is started for its update when the host allows it (“Starting powered-off machines”) and the machine's “When the machine is off” setting asks for it; with *start, update, stop* it is shut down again afterwards, also when the update fails. A Windows machine is never switched off hard.
+- Windows guests are checked for free disk space before an update, like Linux guests.
+- The checkpoint limit accepts the same range as the panel (up to 1000; Hyper-V itself keeps at most 50 checkpoints per machine).
+- Host update, host restart and notifications are not offered for Hyper-V hosts (they are not supported there).
+
+**Panel**
+- Removing snapshots is offered to administrators only.
+- The advanced host settings are the same on Proxmox and Hyper-V; the host memory reserve for the temporary RAM raise now works on Proxmox too.
+- Missing English messages added.
+
+**Security**
+- The appliance firewall opens only port 443.
+- The installer never puts the administrator password on a command line.
+- Hyper-V gate 0.2.13, Proxmox gate 0.3.8.
+
 ## 0.9.10
 **Linux guests**
 - Debian and Ubuntu guests on Hyper-V get a new kernel too; before, an update left the kernel packages pending and the same number of updates stayed visible.

@@ -2,6 +2,23 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.11
+**Hyper-V**
+- Wyłączona maszyna jest włączana na czas aktualizacji, gdy host na to pozwala („Włączanie wyłączonych maszyn”), a ustawienie maszyny „Gdy maszyna jest wyłączona” tego wymaga. W trybie *włącz, zaktualizuj, wyłącz* po aktualizacji jest z powrotem wyłączana, także gdy aktualizacja się nie uda. Maszyna Windows nigdy nie jest wyłączana na twardo.
+- Goście Windows mają przed aktualizacją sprawdzane wolne miejsce na dysku, tak jak goście Linux.
+- Limit punktów kontrolnych przyjmuje ten sam zakres co panel (do 1000; sam Hyper-V trzyma najwyżej 50 punktów na maszynę).
+- Aktualizacja hosta, restart hosta i powiadomienia nie są oferowane dla hostów Hyper-V (nie są tam obsługiwane).
+
+**Panel**
+- Usuwanie migawek jest dostępne tylko dla administratora.
+- Zaawansowane ustawienia hosta są takie same dla Proxmoksa i Hyper-V; rezerwa pamięci hosta przy tymczasowym zwiększeniu RAM działa teraz także na Proxmoksie.
+- Uzupełnione brakujące komunikaty po angielsku.
+
+**Bezpieczeństwo**
+- Zapora urządzenia otwiera tylko port 443.
+- Instalator nigdy nie przekazuje hasła administratora w linii poleceń.
+- Bramka Hyper-V 0.2.13, bramka Proxmox 0.3.8.
+
 ## 0.9.10
 **Goście Linux**
 - Goście Debian i Ubuntu na Hyper-V dostają także nowe jądro; wcześniej aktualizacja zostawiała pakiety jądra i wciąż było widać tyle samo aktualizacji do zrobienia.
