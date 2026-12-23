@@ -2,6 +2,12 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.12
+**Panel**
+- A save confirmation or an error now flashes across the full-width footer bar (green for saved, red for an error) instead of a corner message that was easy to miss.
+- A machine whose patches installed and stayed, but whose post-update health check did not pass, is shown amber as "Up to date · check HC" instead of a red problem — the update succeeded, only the health check needs a look. A machine that was rolled back, or where a patch itself failed, stays a real problem.
+- The machine OS label shows "Windows" again, without the "· domain controller" suffix (the domain-controller protection itself is unchanged).
+
 ## 0.9.11
 **Hyper-V**
 - A powered-off machine is started for its update when the host allows it (“Starting powered-off machines”) and the machine's “When the machine is off” setting asks for it; with *start, update, stop* it is shut down again afterwards, also when the update fails. A Windows machine is never switched off hard.

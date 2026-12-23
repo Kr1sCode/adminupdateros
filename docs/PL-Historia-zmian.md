@@ -2,6 +2,12 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.12
+**Panel**
+- Potwierdzenie zapisu albo błąd miga teraz na pasku stopki na całą szerokość (zielono przy zapisie, czerwono przy błędzie), zamiast łatwego do przeoczenia komunikatu w rogu.
+- Maszyna, której poprawki się zainstalowały i zostały, a nie przeszedł tylko test działania po aktualizacji, jest pokazywana na pomarańczowo jako „Aktualne · sprawdź HC”, a nie jako czerwony problem — aktualizacja się udała, trzeba tylko zajrzeć w test działania. Maszyna wycofana albo taka, gdzie padła sama aktualizacja, dalej jest problemem.
+- Etykieta systemu znów pokazuje „Windows”, bez dopisku „· kontroler domeny” (sama ochrona kontrolera domeny bez zmian).
+
 ## 0.9.11
 **Hyper-V**
 - Wyłączona maszyna jest włączana na czas aktualizacji, gdy host na to pozwala („Włączanie wyłączonych maszyn”), a ustawienie maszyny „Gdy maszyna jest wyłączona” tego wymaga. W trybie *włącz, zaktualizuj, wyłącz* po aktualizacji jest z powrotem wyłączana, także gdy aktualizacja się nie uda. Maszyna Windows nigdy nie jest wyłączana na twardo.
