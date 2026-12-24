@@ -2,6 +2,13 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.14
+**Panel**
+- The panel now fills the whole width of the screen (wide monitors and 4K included) instead of hugging the left edge; the cards reflow responsively from a phone to a 4K screen.
+- A new A− / A+ control in the top bar changes the size of the whole interface (kept per account; double-click restores the default).
+- The dashboard is now yours to arrange: "Edit layout" lets you drag the widgets, stretch them to a wider or narrower column and hide the ones you do not need; "Default" restores the original layout. The layout and the interface size are saved to your account and follow you to any device.
+- The login field no longer briefly shows "root@pam" when you refresh the page.
+
 ## 0.9.13
 **Windows guests on Hyper-V**
 - Added Windows LAPS support: a Windows machine can now be reached with the account whose password LAPS manages in Active Directory, instead of a static password stored on the host — the gate reads the current password at the moment of a job, so a LAPS rotation never cuts off access. Choose it in the "Access into the guest" dialog on the machine page (or as the host's default).

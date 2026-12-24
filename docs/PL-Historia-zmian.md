@@ -2,6 +2,13 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.14
+**Panel**
+- Panel wypełnia teraz całą szerokość ekranu (także na szerokich monitorach i 4K), zamiast trzymać się lewej krawędzi; karty układają się responsywnie od telefonu po 4K.
+- Nowa kontrolka „A− / A+” na górnym pasku zmienia wielkość całego interfejsu (zapamiętana przy koncie; dwuklik przywraca domyślną).
+- Pulpit można teraz układać samemu: „Edytuj układ” pozwala przeciągać widgety, rozciągać je na szerszą lub węższą kolumnę i chować niepotrzebne; „Domyślny” przywraca pierwotny układ. Układ i wielkość interfejsu są zapisane przy koncie i wędrują z Tobą na każde urządzenie.
+- Pole logowania nie miga już „root@pam” przy odświeżeniu strony.
+
 ## 0.9.13
 **Goście Windows na Hyper-V**
 - Dodano obsługę Windows LAPS: maszynę Windows można teraz obsługiwać kontem, którego hasłem zarządza LAPS w Active Directory, zamiast stałego hasła zapisanego na hoście — bramka odczytuje aktualne hasło w chwili zadania, więc rotacja hasła przez LAPS nie odcina dostępu. Wybierasz to w oknie „Dostęp do gościa” na stronie maszyny (albo jako domyślne dla hosta).
