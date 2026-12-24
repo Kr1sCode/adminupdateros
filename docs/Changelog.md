@@ -2,6 +2,13 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.15
+**Clock / NTP (new)**
+- You can now set the time server (NTP) and the time zone — during installation, on the machine's console (Network → Clock / NTP) and in the panel (Settings → Clock / NTP). A correct clock is needed for TOTP and the certificate. In a network without access to the public NTP pool, enter your own server; automatic (DHCP / the pool) stays the default.
+
+**Panel**
+- The top bar and the footer (www.krzysztofgawkowski.pl) now stay in place — only the content area scrolls — so the footer no longer runs off the bottom of a long page and is always visible, also when the interface scale is turned up.
+
 ## 0.9.14
 **Panel**
 - The panel now fills the whole width of the screen (wide monitors and 4K included) instead of hugging the left edge; the cards reflow responsively from a phone to a 4K screen.

@@ -2,6 +2,13 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.15
+**Czas / NTP (nowość)**
+- Można teraz ustawić serwer czasu (NTP) i strefę czasową — przy instalacji, w konsoli maszyny (Sieć → Czas / NTP) i w panelu (Ustawienia → Czas / NTP). Poprawny zegar jest potrzebny do TOTP i certyfikatu. W sieci bez dostępu do publicznej puli NTP podaj własny serwer; domyślnie zostaje automatyczny (DHCP / pula).
+
+**Panel**
+- Pasek górny i stopka (www.krzysztofgawkowski.pl) są teraz na stałe — przewija się tylko obszar treści — więc stopka nie ucieka już na dół długiej strony i jest zawsze widoczna, także przy powiększonej skali interfejsu.
+
 ## 0.9.14
 **Panel**
 - Panel wypełnia teraz całą szerokość ekranu (także na szerokich monitorach i 4K), zamiast trzymać się lewej krawędzi; karty układają się responsywnie od telefonu po 4K.
