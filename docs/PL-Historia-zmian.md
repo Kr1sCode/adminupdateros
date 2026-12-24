@@ -2,6 +2,10 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.16
+**Ustawienia**
+- Nowa „Historia zmian” (pod Ustawieniami): każdy zapis ustawień — globalnych, powiadomień i zasad logowania — jest zapisywany: co, kto i kiedy, z możliwością przywrócenia do wybranego punktu w czasie jednym kliknięciem. Samo przywrócenie też trafia do historii i jest odwracalne. Host logowania Proxmoksa (z odciskiem certyfikatu) i hasło SMTP są celowo poza historią i przywracaniem.
+
 ## 0.9.15
 **Czas / NTP (nowość)**
 - Można teraz ustawić serwer czasu (NTP) i strefę czasową — przy instalacji, w konsoli maszyny (Sieć → Czas / NTP) i w panelu (Ustawienia → Czas / NTP). Poprawny zegar jest potrzebny do TOTP i certyfikatu. W sieci bez dostępu do publicznej puli NTP podaj własny serwer; domyślnie zostaje automatyczny (DHCP / pula).

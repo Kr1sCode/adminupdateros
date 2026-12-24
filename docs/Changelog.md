@@ -2,6 +2,10 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.16
+**Settings**
+- New "Change history" (under Settings): every settings save — global settings, notifications and the login policy — is logged: what, who and when, with a one-click restore to a chosen point in time. A restore is itself recorded and reversible. The Proxmox login host (with its certificate fingerprint) and the SMTP password are deliberately kept out of the history and the restore.
+
 ## 0.9.15
 **Clock / NTP (new)**
 - You can now set the time server (NTP) and the time zone — during installation, on the machine's console (Network → Clock / NTP) and in the panel (Settings → Clock / NTP). A correct clock is needed for TOTP and the certificate. In a network without access to the public NTP pool, enter your own server; automatic (DHCP / the pool) stays the default.
