@@ -2,6 +2,13 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.17
+**Proxmox / LXC**
+- Nowe wykrywanie braku pamięci (OOM) w kontenerach LXC: po aktualizacji i na bieżąco między aktualizacjami AdminUpdater sprawdza, czy jądro nie zabija procesów w kontenerze z braku pamięci — np. po wadliwej aktualizacji aplikacji, która zaczęła przeciekać (typowa przyczyna usługi, która co jakiś czas pada). Taka sytuacja pojawia się w „Wymaga uwagi” z krótką podpowiedzią (podnieś limit RAM albo poszukaj wycieku). Włączone domyślnie dla każdego LXC, można wyłączyć per maszyna w jej ustawieniach.
+
+**Wygląd**
+- Poprawki układu na szerokich monitorach (2K/4K) i przy powiększonej czcionce („Aaa”): karty „Moje konto” i „Sesje” wypełniają całą szerokość, przyciski dni tygodnia w harmonogramie zawijają się zamiast wychodzić na sąsiedni panel, a lista maszyn sięga do stopki niezależnie od skali. Dodatkowo w ustawieniach żadna karta nie rozcina się między kolumnami.
+
 ## 0.9.16
 **Ustawienia**
 - Nowa „Historia zmian” (pod Ustawieniami): każdy zapis ustawień — globalnych, powiadomień i zasad logowania — jest zapisywany: co, kto i kiedy, z możliwością przywrócenia do wybranego punktu w czasie jednym kliknięciem. Samo przywrócenie też trafia do historii i jest odwracalne. Host logowania Proxmoksa (z odciskiem certyfikatu) i hasło SMTP są celowo poza historią i przywracaniem.

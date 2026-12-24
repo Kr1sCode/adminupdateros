@@ -2,6 +2,13 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.17
+**Proxmox / LXC**
+- New out-of-memory (OOM) detection for LXC containers: after an update and on an ongoing basis between updates, AdminUpdater checks whether the kernel is killing processes in a container for lack of memory — e.g. after a faulty app update that started leaking (a classic cause of a service that dies every so often). It shows up under "Needs attention" with a short hint (raise the RAM limit or look for a leak). On by default for every LXC, and can be turned off per machine in its settings.
+
+**Appearance**
+- Layout fixes on wide monitors (2K/4K) and at a larger font scale ("Aaa"): the My account and Sessions cards fill the full width, the schedule's weekday buttons wrap instead of spilling onto the next panel, and the machine list reaches the footer at any scale. In Settings, no card splits across columns any more.
+
 ## 0.9.16
 **Settings**
 - New "Change history" (under Settings): every settings save — global settings, notifications and the login policy — is logged: what, who and when, with a one-click restore to a chosen point in time. A restore is itself recorded and reversible. The Proxmox login host (with its certificate fingerprint) and the SMTP password are deliberately kept out of the history and the restore.
