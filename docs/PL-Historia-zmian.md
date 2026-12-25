@@ -2,6 +2,10 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.18
+**Proxmox / LXC**
+- Nowe pilnowanie zapełnienia dysku w kontenerach LXC: AdminUpdater sprawdza, jak bardzo zapełniony jest główny system plików kontenera, i ostrzega w „Wymaga uwagi”, zanim się zapełni — przy 90% (pilniej przy 95%). Dzięki temu powoli rosnący dysk (logi, puchnąca baza, aplikacja pisząca więcej niż trzeba) jest wychwycony, zanim zablokuje usługi albo aktualizację. Odczyt jest host-side z API Proxmoksa, więc nic nie uruchamia się w kontenerze. Włączone domyślnie dla każdego LXC, można wyłączyć per maszyna w jej ustawieniach.
+
 ## 0.9.17
 **Proxmox / LXC**
 - Nowe wykrywanie braku pamięci (OOM) w kontenerach LXC: po aktualizacji i na bieżąco między aktualizacjami AdminUpdater sprawdza, czy jądro nie zabija procesów w kontenerze z braku pamięci — np. po wadliwej aktualizacji aplikacji, która zaczęła przeciekać (typowa przyczyna usługi, która co jakiś czas pada). Taka sytuacja pojawia się w „Wymaga uwagi” z krótką podpowiedzią (podnieś limit RAM albo poszukaj wycieku). Włączone domyślnie dla każdego LXC, można wyłączyć per maszyna w jej ustawieniach.

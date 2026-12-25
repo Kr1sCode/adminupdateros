@@ -2,6 +2,10 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.18
+**Proxmox / LXC**
+- New disk-fill watch for LXC containers: AdminUpdater checks how full each container's root filesystem is and warns under "Needs attention" before it fills up — at 90% (more urgently at 95%). A slowly filling disk (logs, a growing database, an app writing more than expected) is caught before it wedges services or an update. The reading is taken host-side from the Proxmox API, so nothing runs inside the container. On by default for every LXC, and can be turned off per machine in its settings.
+
 ## 0.9.17
 **Proxmox / LXC**
 - New out-of-memory (OOM) detection for LXC containers: after an update and on an ongoing basis between updates, AdminUpdater checks whether the kernel is killing processes in a container for lack of memory — e.g. after a faulty app update that started leaking (a classic cause of a service that dies every so often). It shows up under "Needs attention" with a short hint (raise the RAM limit or look for a leak). On by default for every LXC, and can be turned off per machine in its settings.
