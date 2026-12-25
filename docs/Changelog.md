@@ -2,6 +2,10 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.20
+**Monitoring**
+- Send the log to an external collector / SIEM: AdminUpdater can now forward its activity to Wazuh, OpenObserve or a plain syslog server. Two streams, each turned on separately — the operational events (update results, out-of-memory, disk-fill, missed windows, newly found machines, host updates) and the audit trail (who did what, when). Messages are standard syslog (RFC 5424) with a JSON body, over UDP, TCP or TLS, so a SIEM parses them straight away. You set the destination under Settings → SIEM / external log, with a "Test" button and a minimum-severity filter so a busy fleet only sends what matters; events carry no secrets. This consolidates the old "audit trail → syslog" field (existing setups keep working).
+
 ## 0.9.19
 **Monitoring**
 - New "Event history" tab: after each LXC container update, AdminUpdater shows how hard it taxed the machine — a CPU, memory and disk timeline from just before the snapshot to after the health check, with markers for each stage (snapshot, update, health check). It makes a memory spike or a long burst of disk writes during patching easy to spot, so a machine that is "barely coping" stands out. The panel keeps the last 10 runs per machine, and the chart can be downloaded as PNG or PDF (e.g. for a report). The reading is taken host-side, so nothing runs inside the container.

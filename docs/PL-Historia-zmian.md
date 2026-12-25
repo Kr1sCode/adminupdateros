@@ -2,6 +2,10 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.20
+**Monitorowanie**
+- Wysyłka dziennika do zewnętrznego kolektora / SIEM: AdminUpdater może teraz przekazywać swoją aktywność do Wazuha, OpenObserve albo zwykłego serwera syslog. Dwa strumienie, każdy włączany osobno — zdarzenia operacyjne (wyniki aktualizacji, brak pamięci, zapełnienie dysku, pominięte okna, nowo wykryte maszyny, aktualizacje hosta) oraz dziennik audytu (kto, co i kiedy). Wiadomości to standardowy syslog (RFC 5424) z treścią JSON, przez UDP, TCP lub TLS, więc SIEM rozpoznaje je od razu. Adres odbiorcy ustawisz w Ustawienia → SIEM / dziennik zewnętrzny, z przyciskiem „Testuj" i filtrem minimalnej ważności, żeby duża flota wysyłała tylko to, co istotne; zdarzenia nie zawierają sekretów. Zastępuje to dawne pole „dziennik audytu → syslog" (dotychczasowe ustawienia działają dalej).
+
 ## 0.9.19
 **Monitorowanie**
 - Nowa zakładka „Historia zdarzeń”: po każdej aktualizacji kontenera LXC AdminUpdater pokazuje, jak bardzo obciążyła ona maszynę — wykres procesora, pamięci i dysku od chwili przed migawką aż po test działania, ze znacznikami poszczególnych etapów (migawka, aktualizacja, test). Widać na nim np. skok zużycia pamięci albo długie zapisy na dysk podczas instalacji poprawek, co ułatwia wyłapanie maszyny, która „ledwo daje radę”. Panel trzyma ostatnie 10 przebiegów każdej maszyny, a wykres można pobrać jako PNG lub PDF (np. do raportu). Odczyt jest host-side, więc nic nie uruchamia się w kontenerze.
