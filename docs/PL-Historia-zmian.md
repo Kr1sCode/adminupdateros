@@ -2,6 +2,13 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.19
+**Monitorowanie**
+- Nowa zakładka „Historia zdarzeń”: po każdej aktualizacji kontenera LXC AdminUpdater pokazuje, jak bardzo obciążyła ona maszynę — wykres procesora, pamięci i dysku od chwili przed migawką aż po test działania, ze znacznikami poszczególnych etapów (migawka, aktualizacja, test). Widać na nim np. skok zużycia pamięci albo długie zapisy na dysk podczas instalacji poprawek, co ułatwia wyłapanie maszyny, która „ledwo daje radę”. Panel trzyma ostatnie 10 przebiegów każdej maszyny, a wykres można pobrać jako PNG lub PDF (np. do raportu). Odczyt jest host-side, więc nic nie uruchamia się w kontenerze.
+
+**Aktualizacje**
+- Rozpoznawanie braku dostępu do repozytoriów: jeśli maszyna nie może pobrać list pakietów (brak internetu/DNS, padnięte lustro), aktualizacja kończy się teraz czytelnym „brak dostępu do repozytoriów / internetu — aktualizacja wstrzymana” zamiast mylącego błędu. Co ważne, sama aktualizacja w ogóle nie rusza (nic nie jest instalowane ani cofane), więc nie obciąża maszyny po próżnicy. Dotyczy apt/dnf/zypper/apk na Linuksie oraz Windows Update.
+
 ## 0.9.18
 **Proxmox / LXC**
 - Nowe pilnowanie zapełnienia dysku w kontenerach LXC: AdminUpdater sprawdza, jak bardzo zapełniony jest główny system plików kontenera, i ostrzega w „Wymaga uwagi”, zanim się zapełni — przy 90% (pilniej przy 95%). Dzięki temu powoli rosnący dysk (logi, puchnąca baza, aplikacja pisząca więcej niż trzeba) jest wychwycony, zanim zablokuje usługi albo aktualizację. Odczyt jest host-side z API Proxmoksa, więc nic nie uruchamia się w kontenerze. Włączone domyślnie dla każdego LXC, można wyłączyć per maszyna w jej ustawieniach.

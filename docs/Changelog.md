@@ -2,6 +2,13 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.19
+**Monitoring**
+- New "Event history" tab: after each LXC container update, AdminUpdater shows how hard it taxed the machine — a CPU, memory and disk timeline from just before the snapshot to after the health check, with markers for each stage (snapshot, update, health check). It makes a memory spike or a long burst of disk writes during patching easy to spot, so a machine that is "barely coping" stands out. The panel keeps the last 10 runs per machine, and the chart can be downloaded as PNG or PDF (e.g. for a report). The reading is taken host-side, so nothing runs inside the container.
+
+**Updates**
+- Recognising when the repositories can't be reached: if a machine cannot download its package lists (no internet/DNS, a mirror down), the update now ends with a clear "no access to the repositories / internet — update held" instead of a confusing error. Importantly the update itself does not even start (nothing is installed or rolled back), so it does not tax the machine for nothing. Covers apt/dnf/zypper/apk on Linux and Windows Update.
+
 ## 0.9.18
 **Proxmox / LXC**
 - New disk-fill watch for LXC containers: AdminUpdater checks how full each container's root filesystem is and warns under "Needs attention" before it fills up — at 90% (more urgently at 95%). A slowly filling disk (logs, a growing database, an app writing more than expected) is caught before it wedges services or an update. The reading is taken host-side from the Proxmox API, so nothing runs inside the container. On by default for every LXC, and can be turned off per machine in its settings.
