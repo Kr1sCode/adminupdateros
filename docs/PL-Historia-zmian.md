@@ -2,6 +2,10 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.21
+**Monitorowanie**
+- Oś czasu wydajności aktualizacji przeniosła się na maszynę, której dotyczy: wejdź w maszynę → „Historia zdarzeń", a pod listą zdarzeń masz teraz wykres procesora / pamięci / dysku dla każdej aktualizacji kontenera, z rozwijanym wyborem przebiegu. Osobnej pozycji „Historia zdarzeń" w menu głównym już nie ma — wydajność maszyny jest tam, gdzie reszta jej danych. Wykres dopasowuje się do motywu panelu (ciemny przy ciemnym), a eksport PNG/PDF pozostaje jasny, żeby ładnie wyszedł na wydruku w raporcie.
+
 ## 0.9.20
 **Monitorowanie**
 - Wysyłka dziennika do zewnętrznego kolektora / SIEM: AdminUpdater może teraz przekazywać swoją aktywność do Wazuha, OpenObserve albo zwykłego serwera syslog. Dwa strumienie, każdy włączany osobno — zdarzenia operacyjne (wyniki aktualizacji, brak pamięci, zapełnienie dysku, pominięte okna, nowo wykryte maszyny, aktualizacje hosta) oraz dziennik audytu (kto, co i kiedy). Wiadomości to standardowy syslog (RFC 5424) z treścią JSON, przez UDP, TCP lub TLS, więc SIEM rozpoznaje je od razu. Adres odbiorcy ustawisz w Ustawienia → SIEM / dziennik zewnętrzny, z przyciskiem „Testuj" i filtrem minimalnej ważności, żeby duża flota wysyłała tylko to, co istotne; zdarzenia nie zawierają sekretów. Zastępuje to dawne pole „dziennik audytu → syslog" (dotychczasowe ustawienia działają dalej).
