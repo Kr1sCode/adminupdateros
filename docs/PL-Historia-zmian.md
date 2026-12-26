@@ -2,6 +2,10 @@
 
 Wymienione są tylko ostatnie wersje. Wydania: [Wydania](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.22
+**Monitorowanie**
+- Wyłap oprogramowanie, które nigdy nie zostanie załatane: AdminUpdater oznacza teraz pakiety na maszynie z Linuksem, które nie mają źródła aktualizacji — `.deb` lub `.rpm` doinstalowany ręcznie albo pochodzący z repozytorium, które później zniknęło. Menedżer pakietów po cichu pomija je przy każdej aktualizacji, więc podatna wersja może tam tkwić niezauważona; teraz każda taka maszyna pojawia się w „Wymaga uwagi" z dokładną listą, a Ty decydujesz (dograj repozytorium, podmień na utrzymywany pakiet albo zaakceptuj ryzyko). Pakiety świadomie wstrzymane też są pokazane, osobno, jako zamierzony stan. Domyślnie włączone, per maszyna, dla kontenerów i maszyn wirtualnych z Linuksem.
+
 ## 0.9.21
 **Monitorowanie**
 - Oś czasu wydajności aktualizacji przeniosła się na maszynę, której dotyczy: wejdź w maszynę → „Historia zdarzeń", a pod listą zdarzeń masz teraz wykres procesora / pamięci / dysku dla każdej aktualizacji kontenera, z rozwijanym wyborem przebiegu. Osobnej pozycji „Historia zdarzeń" w menu głównym już nie ma — wydajność maszyny jest tam, gdzie reszta jej danych. Wykres dopasowuje się do motywu panelu (ciemny przy ciemnym), a eksport PNG/PDF pozostaje jasny, żeby ładnie wyszedł na wydruku w raporcie.

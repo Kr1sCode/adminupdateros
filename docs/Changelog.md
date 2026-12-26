@@ -2,6 +2,10 @@
 
 Only the latest versions are listed. Releases: [Releases](https://github.com/Kr1sCode/adminupdateros/releases).
 
+## 0.9.22
+**Monitoring**
+- Spot software that will never be patched: AdminUpdater now flags packages on a Linux machine that have no update source — a `.deb` or `.rpm` installed by hand, or one from a repository that later went away. The package manager silently skips these on every update, so a vulnerable version can sit there unnoticed; now each such machine shows up under "Needs attention" with the exact list, and you decide (add a repository, replace it with a maintained package, or accept the risk). Packages you have deliberately held back are shown too, separately, as the intended state they are. On by default, per machine, for containers and Linux VMs.
+
 ## 0.9.21
 **Monitoring**
 - The update performance timeline moved onto the machine it belongs to: open a machine → "Event history", and under its event list you now get the CPU / memory / disk chart for each container update, with a dropdown to pick which run to view. The separate top-level "Event history" menu entry is gone — a machine's performance lives with everything else about that machine. The chart follows the panel's theme (dark on the dark theme); a PNG/PDF export stays light so it prints cleanly in a report.
